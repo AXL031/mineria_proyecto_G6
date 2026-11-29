@@ -41,3 +41,8 @@ Thumbs.db
 
 # Resúmenes JSON de cierre (pequeños, sin datos personales): se versionan para la demo desplegada.
 !/artifacts/reports/insights/*.json
+
+# Paquete de despliegue generado (scripts/build_deploy_bundle.py)
+/deploy/bundle/*
+!/deploy/bundle/.gitkeep
+/deploy/bundle.tar.gz
