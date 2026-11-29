@@ -1,7 +1,7 @@
 """Tópicos (NMF vs LDA), términos relacionados y rasgos de las narrativas de reclamos.
 
 Uso:
-    python scripts/build_text_topics.py --sample-size 30000 --topics 10
+    python scripts/build_text_topics.py --sample-size 12000 --topics 10
 """
 
 import argparse
@@ -20,7 +20,7 @@ from bankshield.models.text_topics import (ASPECTS, NEGATIVE_TERMS, STOPWORDS, f
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=ROOT / "data/silver/complaints/complaints.parquet")
-    parser.add_argument("--sample-size", type=int, default=30_000)
+    parser.add_argument("--sample-size", type=int, default=12_000)
     parser.add_argument("--topics", type=int, default=10)
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()

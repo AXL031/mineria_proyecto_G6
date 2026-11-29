@@ -39,6 +39,7 @@ SEED_TERMS = ("credit", "payment", "account", "fraud", "loan", "card", "debt", "
 
 def normalize_text(text):
     text = str(text).lower()
+    text = re.sub(r"<(fecha|monto|censurado)>", " ", text)  # marcadores de anonimización de Silver
     text = re.sub(r"x{2,}", " ", text)
     text = re.sub(r"[^a-z\s]", " ", text)
     return re.sub(r"\s+", " ", text).strip()

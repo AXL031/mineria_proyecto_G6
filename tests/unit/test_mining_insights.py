@@ -66,6 +66,7 @@ class TextTopicTests(unittest.TestCase):
         frame = complaints_frame()
         frame["text"] = frame.narrative_clean.map(normalize_text)
         self.assertNotIn("xxxx", frame.text.iloc[0])
+        self.assertEqual(normalize_text("Paid <monto> on <fecha> to <censurado> bank"), "paid on to bank")
         models, tfidf, X = fit_topics(frame, n_topics=4)
         self.assertEqual(len(models["nmf"]["topics"]), 4)
         self.assertEqual(len(models["lda"]["topics"]), 4)
