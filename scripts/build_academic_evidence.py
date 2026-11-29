@@ -59,7 +59,7 @@ def build(root=ROOT):
         REPORTS["fraud"], "Cueva", "métrica técnica")
     kpi("K03", "¿Qué proporción de préstamos tiene clase positiva asumida?", "100 * loan_status=1 / registros",
         "%", "Crédito Bronze completo; sin fecha disponible", 100 * float(credit.loan_status.eq(1).mean()),
-        str(credit_path.relative_to(root)), "Sevan", "descriptivo; semántica de copia pendiente")
+        str(credit_path.relative_to(root)), "Sevan", "descriptivo; loan_status 1 = impago según el catálogo del publicador")
     kpi("K04", "¿Qué proporción de reclamos tiene narrativa publicada?", "100 * narrativas no vacías / reclamos",
         "%", "Copia CFPB completa, 2011–2016", 100 * narratives / total_complaints,
         str(complaint_path.relative_to(root)), "Angel", "cobertura de datos")

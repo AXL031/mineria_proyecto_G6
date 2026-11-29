@@ -38,7 +38,7 @@ Los saldos pueden reflejar el mecanismo de cancelación de fraude del simulador;
 | loan_grade | categoría A–G | Grado asignado por prestamista. | Excluido del modelo principal por disponibilidad posterior. |
 | loan_amnt | decimal >0 | Monto solicitado/registrado; moneda no verificada. | Predictor; no es una recomendación de límite. |
 | loan_int_rate | decimal | Tasa de interés publicada; escala porcentual de la fuente. | 3,116 vacíos; excluida del modelo principal, incluida solo en variante descriptiva comparativa. |
-| loan_status | entero 0/1 | Catálogo público: 0 sin impago, 1 impago. | Objetivo; correspondencia/procedencia exacta de la copia pendiente, por eso el producto conserva «impago asumido». |
+| loan_status | entero 0/1 | Catálogo público: 0 sin impago, 1 impago. | Objetivo; semántica según el catálogo del publicador (Kaggle laotse) y OpenML (CC0). |
 | loan_percent_income | decimal | Razón monto/ingreso. | Silver la recalcula desde loan_amnt/person_income; no copiar inconsistencias originales. |
 | cb_person_default_on_file | categoría Y/N | Registro de incumplimiento previo. | Predictor conocido previamente; distinto del resultado actual loan_status. |
 | cb_person_cred_hist_length | entero ≥0 | Longitud del historial crediticio en años. | Predictor con controles de coherencia respecto de edad. |

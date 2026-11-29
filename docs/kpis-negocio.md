@@ -30,7 +30,7 @@ Las metas de negocio no están validadas. Las métricas técnicas no se presenta
 ## K03 — ¿Qué proporción de préstamos tiene clase positiva asumida?
 
 - Encargado: Sevan.
-- Clase: descriptivo; semántica de copia pendiente.
+- Clase: descriptivo; loan_status 1 = impago según el catálogo del publicador.
 - Fórmula: `100 * loan_status=1 / registros`.
 - Unidad: %.
 - Población/periodo: Crédito Bronze completo; sin fecha disponible.
