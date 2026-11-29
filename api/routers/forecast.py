@@ -13,7 +13,9 @@ import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from bankshield.services.forecast import (
+    build_forecast_comparison,
     build_forecast_projection,
+    load_forecast_series,
     monitoring_summary,
 )
 
@@ -23,11 +25,12 @@ logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_GOLD = ROOT / "data/gold/forecast/transactions_hourly.parquet"
 DEFAULT_MONITORING = ROOT / "artifacts/reports/forecast_monitoring.json"
+DEFAULT_COMPARISON = ROOT / "artifacts/reports/forecast_comparison.json"
 
 
 @lru_cache(maxsize=1)
 def _load_series(path: str, modified: int, size: int) -> pd.DataFrame:
-    return pd.read_parquet(path)
+    return load_forecast_series(Path(path))
 
 
 def get_series() -> pd.DataFrame:
@@ -44,7 +47,7 @@ def get_series() -> pd.DataFrame:
 
 
 @lru_cache(maxsize=1)
-def _load_monitoring(path: str, modified: int, size: int) -> dict[str, object]:
+def _load_report(path: str, modified: int, size: int) -> dict[str, object]:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
@@ -54,13 +57,23 @@ def get_monitoring_report() -> dict[str, object]:
     )
     try:
         stat = path.stat()
-        return _load_monitoring(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+        return _load_report(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
     except Exception as exc:
         logger.exception("No se pudo cargar el reporte de monitoreo temporal")
         raise HTTPException(
             503,
             "Monitoreo temporal no disponible; ejecutar monitor_forecast_shift.py.",
         ) from exc
+
+
+def get_comparison_report() -> dict[str, object]:
+    path = Path(os.environ.get("BANKSHIELD_FORECAST_COMPARISON", str(DEFAULT_COMPARISON)))
+    try:
+        stat = path.stat()
+        return _load_report(str(path.resolve()), stat.st_mtime_ns, stat.st_size)
+    except (OSError, ValueError) as exc:
+        logger.exception("No se pudo cargar la comparación SARIMA")
+        raise HTTPException(503, "Comparación SARIMA no disponible; ejecutar prepare_forecast_comparison.py.") from exc
 
 
 @router.get("/projection")
@@ -87,3 +100,20 @@ def monitoring(report: dict[str, object] = Depends(get_monitoring_report)):
         return monitoring_summary(report)
     except ValueError as exc:
         raise HTTPException(503, "El reporte de monitoreo no es compatible.") from exc
+
+
+@router.get("/comparison")
+def forecast_comparison(
+    target: Literal["transaction_count", "total_amount"] = "transaction_count",
+    horizon: int = Query(default=24, ge=1, le=168),
+    history_steps: int = Query(default=168, ge=24, le=718),
+    series: pd.DataFrame = Depends(get_series),
+    report: dict[str, object] = Depends(get_comparison_report),
+):
+    try:
+        return build_forecast_comparison(
+            series, report, target=target, horizon=horizon, history_steps=history_steps,
+        )
+    except (KeyError, TypeError, ValueError) as exc:
+        logger.warning("Comparación SARIMA incompatible: %s", exc)
+        raise HTTPException(503, "Comparación SARIMA incompatible; ejecutar prepare_forecast_comparison.py.") from exc

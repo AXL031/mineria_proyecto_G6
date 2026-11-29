@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
-from api.routers.forecast import get_series, monitoring, projection, router
+from api.routers.forecast import get_comparison_report, get_series, monitoring, projection, router
 
 
 class ForecastAPITests(unittest.TestCase):
@@ -91,11 +91,32 @@ class ForecastAPITests(unittest.TestCase):
                 "BANKSHIELD_FORECAST_GOLD": missing,
                 "BANKSHIELD_FORECAST_MONITORING": missing,
             }), TestClient(self.app) as client:
-                for endpoint in ("projection", "monitoring"):
+                for endpoint in ("projection", "comparison", "monitoring"):
                     with self.subTest(endpoint=endpoint):
                         response = client.get("/api/forecast/" + endpoint)
                         self.assertEqual(response.status_code, 503)
                         self.assertIn("no disponible", response.json()["detail"])
+
+    def test_http_comparison_uses_prepared_sarima_and_the_same_cutoff_for_naive(self):
+        self.series.attrs["source_sha256"] = "test-data"
+        artifact = {
+            "schema_version": 1, "source_sha256": "test-data", "cutoff_step": 199,
+            "order": [1, 1, 0], "seasonal_order": [1, 0, 0, 24],
+            "predictions": {"transaction_count": [123.0, 124.0], "total_amount": [500.0, 600.0]},
+        }
+        self.app.dependency_overrides[get_comparison_report] = lambda: artifact
+        with TestClient(self.app) as client:
+            response = client.get("/api/forecast/comparison", params={"target": "total_amount", "horizon": 2})
+            self.assertEqual(response.status_code, 200)
+            body = response.json()
+            self.assertEqual(body["cutoff_step"], 199)
+            self.assertEqual(body["history"][-1], {"step": 199, "value": 1990.0})
+            self.assertEqual(body["forecast"], [
+                {"step": 200, "naive": 1990.0, "sarima": 500.0},
+                {"step": 201, "naive": 1990.0, "sarima": 600.0},
+            ])
+            artifact["source_sha256"] = "old-data"
+            self.assertEqual(client.get("/api/forecast/comparison?horizon=2").status_code, 503)
 
     def test_http_incompatible_monitoring_returns_503(self):
         with tempfile.TemporaryDirectory() as directory:

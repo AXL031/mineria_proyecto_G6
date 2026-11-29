@@ -30,9 +30,11 @@ $env:MKL_NUM_THREADS = '2'
 $env:BANKSHIELD_FRAUD_MODEL = Join-Path $projectRoot 'artifacts/models/fraud-silver/model.joblib'
 $env:BANKSHIELD_API_URL = "http://127.0.0.1:$ApiPort"
 $env:BANKSHIELD_GRAPH_SAMPLE = '10000'
-foreach ($name in @('BANKSHIELD_CREDIT_MODEL', 'BANKSHIELD_FORECAST_GOLD', 'BANKSHIELD_FORECAST_MONITORING', 'BANKSHIELD_SEGMENTS_PARQUET', 'BANKSHIELD_SEGMENTS_REPORT', 'BANKSHIELD_COMPLAINTS_MODEL', 'BANKSHIELD_COMPLAINTS_SILVER', 'BANKSHIELD_COMPLAINTS_EXAMPLES')) {
+foreach ($name in @('BANKSHIELD_CREDIT_MODEL', 'BANKSHIELD_FORECAST_GOLD', 'BANKSHIELD_FORECAST_MONITORING', 'BANKSHIELD_FORECAST_COMPARISON', 'BANKSHIELD_SEGMENTS_PARQUET', 'BANKSHIELD_SEGMENTS_REPORT', 'BANKSHIELD_COMPLAINTS_MODEL', 'BANKSHIELD_COMPLAINTS_SILVER', 'BANKSHIELD_COMPLAINTS_EXAMPLES')) {
     Remove-Item "Env:$name" -ErrorAction SilentlyContinue
 }
+& $demoPython (Join-Path $projectRoot 'scripts/prepare_forecast_comparison.py')
+if ($LASTEXITCODE -ne 0) { throw 'No se pudo preparar la comparación temporal con SARIMA.' }
 $started = @()
 try {
     $api = Start-Process -FilePath $demoPython -ArgumentList @('-m','uvicorn','api.main:app','--host','127.0.0.1','--port',"$ApiPort") -WorkingDirectory $projectRoot -WindowStyle Hidden -RedirectStandardOutput (Join-Path $reportRoot 'api.stdout.log') -RedirectStandardError (Join-Path $reportRoot 'api.stderr.log') -PassThru

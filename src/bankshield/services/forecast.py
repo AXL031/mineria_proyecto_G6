@@ -3,14 +3,25 @@
 from __future__ import annotations
 
 from collections.abc import Mapping
+from hashlib import sha256
+from io import BytesIO
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-from bankshield.models.forecast import naive_forecast
+from bankshield.models.forecast import arima_forecast, naive_forecast
 
 
 TARGETS = ("transaction_count", "total_amount")
+COMPARISON_SCHEMA_VERSION = 1
+
+
+def load_forecast_series(path: Path) -> pd.DataFrame:
+    data = path.read_bytes()
+    series = pd.read_parquet(BytesIO(data))
+    series.attrs["source_sha256"] = sha256(data).hexdigest()
+    return series
 
 
 def _validated_series(series: pd.DataFrame, target: str) -> pd.DataFrame:
@@ -46,6 +57,21 @@ def _positive_integer(name: str, value: object, maximum: int) -> int:
     if isinstance(value, bool) or not isinstance(value, int) or not 1 <= value <= maximum:
         raise ValueError(f"{name} debe estar entre 1 y {maximum}")
     return value
+
+
+def _history_rows(selected: pd.DataFrame, target: str, history_steps: int) -> list[dict]:
+    return [
+        {"step": int(row.step), "value": float(getattr(row, target))}
+        for row in selected.tail(history_steps).itertuples(index=False)
+    ]
+
+
+def _through_cutoff(series: pd.DataFrame, target: str, cutoff_step: int) -> pd.DataFrame:
+    selected = _validated_series(series, target)
+    selected = selected.loc[selected["step"] <= cutoff_step]
+    if selected.empty or selected["step"].iloc[-1] != cutoff_step:
+        raise ValueError("La serie no contiene el paso de corte operativo")
+    return selected
 
 
 def _empirical_change_interval(
@@ -89,11 +115,6 @@ def build_forecast_projection(
     prediction = naive_forecast(values, horizon)
     lower, upper = _empirical_change_interval(values, prediction)
     last_step = int(selected["step"].iloc[-1])
-    visible = selected.tail(min(history_steps, len(selected)))
-    history = [
-        {"step": int(row.step), "value": float(getattr(row, target))}
-        for row in visible.itertuples(index=False)
-    ]
     forecast = [
         {
             "step": last_step + offset,
@@ -109,7 +130,7 @@ def build_forecast_projection(
         "last_observed_step": last_step,
         "last_observed_value": float(values[-1]),
         "horizon": horizon,
-        "history": history,
+        "history": _history_rows(selected, target, history_steps),
         "forecast": forecast,
         "uncertainty": {
             "method": "empirical_horizon_change_quantiles",
@@ -123,6 +144,69 @@ def build_forecast_projection(
             "El intervalo resume cambios históricos y no tiene cobertura calibrada.",
             "Los steps son horas simuladas de PaySim, no fechas reales.",
         ],
+    }
+
+
+def prepare_sarima_comparison(
+    series: pd.DataFrame,
+    *,
+    cutoff_step: int,
+    horizon: int,
+    order: list[int],
+    seasonal_order: list[int],
+) -> dict[str, object]:
+    """Ajusta SARIMA offline con ambos objetivos y conserva las proyecciones."""
+    predictions = {}
+    for target in TARGETS:
+        selected = _through_cutoff(series, target, cutoff_step)
+        predictions[target] = arima_forecast(
+            selected[target].to_numpy(), horizon, order=order, seasonal_order=seasonal_order,
+        ).tolist()
+    return {
+        "schema_version": COMPARISON_SCHEMA_VERSION,
+        "source_sha256": series.attrs["source_sha256"],
+        "cutoff_step": cutoff_step,
+        "order": order,
+        "seasonal_order": seasonal_order,
+        "predictions": predictions,
+    }
+
+
+def build_forecast_comparison(
+    series: pd.DataFrame,
+    comparison: Mapping[str, object],
+    *,
+    target: str,
+    horizon: int,
+    history_steps: int,
+) -> dict[str, object]:
+    """Sirve Naive y el SARIMA preparado sobre el mismo corte operativo."""
+    horizon = _positive_integer("horizon", horizon, 168)
+    history_steps = _positive_integer("history_steps", history_steps, 718)
+    if (comparison["schema_version"] != COMPARISON_SCHEMA_VERSION
+            or comparison["source_sha256"] != series.attrs["source_sha256"]):
+        raise ValueError("La comparación SARIMA pertenece a otra versión de la serie Gold")
+    cutoff_step = comparison["cutoff_step"]
+    selected = _through_cutoff(series, target, cutoff_step)
+    sarima = np.asarray(comparison["predictions"][target][:horizon], dtype="float64")
+    if sarima.shape != (horizon,) or not np.isfinite(sarima).all() or (sarima < 0).any():
+        raise ValueError("La comparación SARIMA no cubre el horizonte solicitado")
+    naive = naive_forecast(selected[target].to_numpy(), horizon)
+    order = tuple(comparison["order"])
+    seasonal_order = tuple(comparison["seasonal_order"])
+
+    return {
+        "target": target,
+        "cutoff_step": int(cutoff_step),
+        "last_observed_value": float(selected[target].iloc[-1]),
+        "horizon": horizon,
+        "sarima_order": f"SARIMA{order}{seasonal_order}".replace(" ", ""),
+        "history": _history_rows(selected, target, history_steps),
+        "forecast": [
+            {"step": int(cutoff_step) + offset, "naive": float(baseline), "sarima": float(candidate)}
+            for offset, (baseline, candidate) in enumerate(zip(naive, sarima), start=1)
+        ],
+        "simulation_data": True,
     }
 
 

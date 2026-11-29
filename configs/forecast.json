@@ -128,6 +128,11 @@
     "windows": {"train_start_step": 1, "first_train_end_step": 466, "folds": 6},
     "report_json": "artifacts/reports/forecast_extended_alternate_origins.json"
   },
+  "demo_comparison": {
+    "model": "sarima_110_100_24",
+    "horizon": 168,
+    "report_json": "artifacts/reports/forecast_comparison.json"
+  },
   "monitoring": {
     "experiment_id": "forecast-historical-monitoring-v1",
     "reference_period": {

@@ -2,6 +2,7 @@
 
 import os
 
+import altair as alt
 import pandas as pd
 import requests
 import streamlit as st
@@ -12,10 +13,6 @@ API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("
 configure_page(page_title="Pronósticos | BankShield", page_icon="📈", layout="wide")
 st.title("Pronósticos y monitoreo transaccional")
 st.caption("Demostración académica sobre horas simuladas de PaySim.")
-st.info(
-    "El modelo seleccionado es Naive porque obtuvo el menor MAE frente a Naive "
-    "estacional y Holt-Winters. Los intervalos son descriptivos y no están calibrados."
-)
 
 
 def call_api(endpoint: str, params: dict | None = None):
@@ -26,16 +23,32 @@ def call_api(endpoint: str, params: dict | None = None):
             timeout=30,
         )
         if response.status_code == 503:
-            st.error(
-                "El artefacto temporal no está disponible. Ejecuta la construcción "
-                "Gold y el monitoreo antes de iniciar la API."
-            )
+            if endpoint == "comparison":
+                st.error("La comparación no está disponible. Reinicia la demo para preparar SARIMA.")
+            else:
+                st.error("El reporte de monitoreo no está disponible. Ejecuta monitor_forecast_shift.py.")
             return None
         response.raise_for_status()
         return response.json()
     except (requests.RequestException, ValueError):
         st.error("No se pudo consultar la API temporal. Comprueba que esté iniciada.")
         return None
+
+
+def projection_chart(history, prediction, *, color, x_domain, y_domain, y_title):
+    x = alt.X("step:Q", title="Hora simulada", scale=alt.Scale(domain=x_domain, nice=False),
+              axis=alt.Axis(format="d", tickMinStep=1))
+    y = alt.Y("value:Q", title=y_title, scale=alt.Scale(domain=y_domain, nice=False),
+              axis=alt.Axis(format="~s"))
+    observed = alt.Chart(history).mark_line(color="#94a3b8").encode(
+        x=x, y=y, tooltip=[alt.Tooltip("step:Q", title="Paso", format="d"),
+                           alt.Tooltip("value:Q", title="Observado", format=",.2f")],
+    )
+    projected = alt.Chart(prediction).mark_line(color=color, strokeWidth=2.5, point=True).encode(
+        x=x, y=y, tooltip=[alt.Tooltip("step:Q", title="Paso", format="d"),
+                           alt.Tooltip("value:Q", title="Pronóstico", format=",.2f")],
+    )
+    return (observed + projected).properties(height=280)
 
 
 left, middle, right = st.columns(3)
@@ -48,23 +61,17 @@ target = (
 )
 horizon = middle.slider("Horizonte (steps)", min_value=1, max_value=72, value=24)
 history_steps = right.slider(
-    "Historia visible (steps)", min_value=24, max_value=336, value=168, step=24
+    "Historia visible (steps)", min_value=24, max_value=336, value=48, step=24
 )
 
+parameters = {"target": target, "horizon": horizon, "history_steps": history_steps}
 if st.button("Generar proyección", type="primary"):
-    parameters = {"target": target, "horizon": horizon, "history_steps": history_steps}
-    result = call_api(
-        "projection",
-        parameters,
-    )
-    st.session_state["forecast_projection"] = result
-    st.session_state["forecast_projection_parameters"] = parameters
+    st.session_state["forecast_comparison"] = call_api("comparison", parameters)
+    st.session_state["forecast_comparison_parameters"] = parameters
 
-projection = st.session_state.get("forecast_projection")
+projection = st.session_state.get("forecast_comparison")
 if projection:
-    if st.session_state.get("forecast_projection_parameters") != {
-        "target": target, "horizon": horizon, "history_steps": history_steps,
-    }:
+    if st.session_state.get("forecast_comparison_parameters") != parameters:
         st.warning(
             "La proyección mostrada corresponde a controles anteriores. "
             "Pulsa Generar proyección para actualizarla."
@@ -75,25 +82,28 @@ if projection:
         "Último valor observado",
         format(projection["last_observed_value"], value_format),
     )
-    metrics[1].metric("Último step", projection["last_observed_step"])
-    metrics[2].metric("Modelo seleccionado", projection["selected_model"])
+    metrics[1].metric("Corte operativo", projection["cutoff_step"])
+    metrics[2].metric("Horizonte", f"{projection['horizon']} h")
 
-    history = pd.DataFrame(projection["history"]).rename(columns={"value": "Historia"})
-    forecast = pd.DataFrame(projection["forecast"]).rename(
-        columns={"prediction": "Pronóstico", "lower": "Límite inferior", "upper": "Límite superior"}
-    )
-    chart = history.set_index("step").join(
-        forecast.set_index("step")[["Pronóstico", "Límite inferior", "Límite superior"]],
-        how="outer",
-    )
-    st.line_chart(chart)
+    history = pd.DataFrame(projection["history"])
+    forecast = pd.DataFrame(projection["forecast"])
+    x_domain = [int(history["step"].iloc[0]), int(forecast["step"].iloc[-1])]
+    y_domain = [0, max(1.0, float(history["value"].max()), float(forecast[["naive", "sarima"]].max().max()))]
+    y_title = "Transacciones" if projection["target"] == "transaction_count" else "Monto simulado"
     st.caption(
-        "Los límites utilizan los percentiles 10 y 90 de cambios históricos para "
-        "cada horizonte. No son intervalos probabilísticos calibrados."
+        "Ambos gráficos usan la misma escala. En gris se muestra el historial hasta el corte operativo. "
+        "El monitoreo histórico muestra el tramo observado después del corte."
     )
-    with st.expander("Limitaciones del pronóstico"):
-        for limitation in projection["limitations"]:
-            st.write(f"- {limitation}")
+    for column, key, title, color in zip(
+        st.columns(2), ("naive", "sarima"), ("Naive", projection["sarima_order"]),
+        ("#3b82f6", "#14b8a6"),
+    ):
+        with column:
+            st.subheader(title)
+            st.altair_chart(projection_chart(
+                history, forecast[["step", key]].rename(columns={key: "value"}),
+                color=color, x_domain=x_domain, y_domain=y_domain, y_title=y_title,
+            ))
 
 st.divider()
 st.subheader("Cambio histórico del tramo final")

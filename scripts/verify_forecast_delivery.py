@@ -64,7 +64,7 @@ def verify(api_url, output, pages=True):
         ).strip())
         report["code_sha256"] = {
             path: sha256(ROOT / path) for path in (
-                "scripts/verify_forecast_delivery.py", "api/routers/forecast.py",
+                "scripts/verify_forecast_delivery.py", "scripts/prepare_forecast_comparison.py", "api/routers/forecast.py",
                 "src/bankshield/services/forecast.py", "dashboard/pages/04_pronosticos.py",
                 "configs/forecast.json",
             )
@@ -109,7 +109,7 @@ def verify(api_url, output, pages=True):
         check("Integración central: forecast registrado", "forecast" in get("/")["modules"])
         paths = get("/openapi.json")["paths"]
         check("OpenAPI: endpoints temporales", all(
-            "/api/forecast/" + endpoint in paths for endpoint in ("projection", "monitoring")
+            "/api/forecast/" + endpoint in paths for endpoint in ("projection", "comparison", "monitoring")
         ))
         report["projections"] = []
         for target in ("transaction_count", "total_amount"):
@@ -130,6 +130,18 @@ def verify(api_url, output, pages=True):
         for params in ({"target": "fraud_count"}, {"horizon": 0}, {"horizon": 169},
                        {"horizon": "abc"}, {"history_steps": 23}, {"history_steps": 719}):
             get("/api/forecast/projection", params, expected=422)
+        artifact = json.loads((ROOT / "artifacts/reports/forecast_comparison.json").read_text(encoding="utf-8"))
+        check("Comparación: mismo Gold y corte operativo", artifact["source_sha256"] == gold_sha
+              and artifact["cutoff_step"] == 718)
+        for target in ("transaction_count", "total_amount"):
+            for horizon in (1, 24, 72):
+                body = get("/api/forecast/comparison", {"target": target, "horizon": horizon, "history_steps": 24})
+                points = body["forecast"]
+                check(f"Comparación {target}/{horizon}: historial y proyecciones alineadas",
+                      body["cutoff_step"] == body["history"][-1]["step"] == 718
+                      and [point["step"] for point in points] == list(range(719, 719 + horizon))
+                      and [point["naive"] for point in points] == [body["history"][-1]["value"]] * horizon
+                      and [point["sarima"] for point in points] == artifact["predictions"][target][:horizon])
         monitoring = get("/api/forecast/monitoring")
         local = json.loads((ROOT / "artifacts/reports/forecast_monitoring.json").read_text(encoding="utf-8"))
         check("Monitoreo: mismo artefacto local", all(monitoring[key] == value for key, value in local.items()
@@ -175,7 +187,9 @@ def verify(api_url, output, pages=True):
                         page.slider[0].set_value(horizon).run()
                         page.button[0].click().run()
                         check(f"Página: {target}/{horizon}", not page.exception and not page.error
-                              and page.metric[2].value == "naive")
+                              and [heading.value for heading in page.subheader[:2]]
+                              == ["Naive", "SARIMA(1,1,0)(1,0,0,24)"]
+                              and len(page.get("vega_lite_chart")) + len(page.get("arrow_vega_lite_chart")) == 2)
                 page.button[1].click().run()
                 check("Página: monitoreo real", not page.exception and not page.error
                       and any("6 indicadores" in item.value for item in page.warning))

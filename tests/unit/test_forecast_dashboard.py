@@ -19,19 +19,17 @@ def response(status, payload):
     return result
 
 
-PROJECTION = {
+COMPARISON = {
     "target": "transaction_count",
-    "selected_model": "naive",
-    "last_observed_step": 743,
+    "sarima_order": "SARIMA(1,1,0)(1,0,0,24)",
+    "cutoff_step": 718,
     "last_observed_value": 8.0,
     "horizon": 2,
-    "history": [{"step": 742, "value": 14.0}, {"step": 743, "value": 8.0}],
+    "history": [{"step": 717, "value": 14.0}, {"step": 718, "value": 8.0}],
     "forecast": [
-        {"step": 744, "prediction": 8.0, "lower": 0.0, "upper": 20.0},
-        {"step": 745, "prediction": 8.0, "lower": 0.0, "upper": 25.0},
+        {"step": 719, "naive": 8.0, "sarima": 21.0},
+        {"step": 720, "naive": 8.0, "sarima": 11.0},
     ],
-    "uncertainty": {"calibrated": False},
-    "limitations": ["Intervalo no calibrado."],
 }
 
 MONITORING = {
@@ -69,14 +67,23 @@ class ForecastDashboardTests(unittest.TestCase):
         # El arranque en frío importa pandas/Arrow y carga los recursos locales.
         return AppTest.from_file(str(PAGE), default_timeout=30).run()
 
-    def test_requests_projection_and_displays_metrics(self):
+    def test_displays_both_projections_on_the_same_scale(self):
         app = self.page()
-        with patch("requests.get", return_value=response(200, PROJECTION)) as request:
+        with patch("requests.get", return_value=response(200, COMPARISON)) as request:
             app.button[0].click().run()
 
         self.assertFalse(app.exception)
+        self.assertTrue(request.call_args.args[0].endswith("/api/forecast/comparison"))
         self.assertEqual(request.call_args.kwargs["params"]["target"], "transaction_count")
-        self.assertEqual([metric.value for metric in app.metric], ["8", "743", "naive"])
+        self.assertEqual([metric.value for metric in app.metric], ["8", "718", "2 h"])
+        self.assertEqual([heading.value for heading in app.subheader[:2]], ["Naive", COMPARISON["sarima_order"]])
+        charts = [*app.get("vega_lite_chart"), *app.get("arrow_vega_lite_chart")]
+        specs = [json.loads(chart.proto.spec) for chart in charts]
+        self.assertEqual(len(specs), 2)
+        for spec in specs:
+            for layer in spec["layer"]:
+                self.assertEqual(layer["encoding"]["x"]["scale"]["domain"], [717, 720])
+                self.assertEqual(layer["encoding"]["y"]["scale"]["domain"], [0, 21.0])
 
     def test_requests_monitoring_and_handles_unavailable_artifact(self):
         app = self.page()
@@ -101,7 +108,7 @@ class ForecastDashboardTests(unittest.TestCase):
         app.selectbox[0].select("Monto total").run()
         app.slider[0].set_value(72).run()
         app.slider[1].set_value(24).run()
-        with patch("requests.get", return_value=response(200, {**PROJECTION, "target": "total_amount"})) as request:
+        with patch("requests.get", return_value=response(200, {**COMPARISON, "target": "total_amount"})) as request:
             app.button[0].click().run()
         self.assertFalse(app.exception)
         self.assertEqual(request.call_args.kwargs["params"], {
@@ -128,7 +135,7 @@ class ForecastDashboardTests(unittest.TestCase):
 
     def test_changed_horizon_warns_that_projection_is_stale(self):
         app = self.page()
-        with patch("requests.get", return_value=response(200, PROJECTION)):
+        with patch("requests.get", return_value=response(200, COMPARISON)):
             app.button[0].click().run()
         app.slider[0].set_value(72).run()
         self.assertFalse(app.exception)

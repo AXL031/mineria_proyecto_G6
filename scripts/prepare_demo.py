@@ -52,6 +52,10 @@ def stages_for(root=ROOT, scope="current"):
         dependencies=("transactions-silver",), inputs=(SILVER,),
         outputs=("data/gold/forecast/transactions_hourly.parquet", "artifacts/reports/forecast_gold.json"),
         configs=("configs/forecast.json",), sources=("src/bankshield/transforms/temporal_transactions.py",))
+    add("forecast-comparison", "prepare_forecast_comparison.py", dependencies=("forecast-gold",),
+        inputs=("data/gold/forecast/transactions_hourly.parquet",),
+        outputs=("artifacts/reports/forecast_comparison.json",), configs=("configs/forecast.json",),
+        sources=("src/bankshield/services/forecast.py", "src/bankshield/models/forecast.py"))
     add("forecast-monitoring", "monitor_forecast_shift.py", arguments=md("forecast-monitoring"),
         dependencies=("transactions-silver",), inputs=(SILVER,), outputs=("artifacts/reports/forecast_monitoring.json",),
         configs=("configs/forecast.json",), sources=("src/bankshield/models/monitoring.py",))
