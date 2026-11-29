@@ -12,6 +12,7 @@ from api.routers.forecast import router as forecast_router
 from api.routers.segments import router as segments_router
 from api.routers.complaints import router as complaints_router
 from api.routers.regression import router as regression_router
+from api.routers.insights import router as insights_router
 
 app = FastAPI(
     title="BankShield Analytics API",
@@ -40,6 +41,7 @@ app.include_router(forecast_router, prefix="/api")
 app.include_router(segments_router, prefix="/api")
 app.include_router(complaints_router, prefix="/api")
 app.include_router(regression_router, prefix="/api")
+app.include_router(insights_router, prefix="/api")
 
 
 @app.exception_handler(RequestValidationError)

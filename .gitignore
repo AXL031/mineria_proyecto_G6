@@ -38,3 +38,6 @@ entrega_clustering/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Resúmenes JSON de cierre (pequeños, sin datos personales): se versionan para la demo desplegada.
+!/artifacts/reports/insights/*.json
