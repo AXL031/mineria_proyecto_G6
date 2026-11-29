@@ -33,7 +33,7 @@ status_notice(
 st.subheader(":material/apps: Módulos de la plataforma")
 module_cards([
     {"icon": "shield", "tone": "red", "title": "Detección de fraude",
-     "text": "Evalúa una operación con el modelo supervisado, su umbral y sus métricas."},
+     "text": "Evalúa una operación con el modelo supervisado, su umbral, sus métricas y las asociaciones descubiertas."},
     {"icon": "credit-card", "tone": "blue", "title": "Riesgo crediticio",
      "text": "Probabilidad calibrada de impago y factores que explican cada solicitud."},
     {"icon": "network", "tone": "green", "title": "Redes de transacciones",
@@ -57,6 +57,7 @@ with col_steps:
         2. **Ajusta los parámetros** de la página (muestra, umbrales, formulario) y consulta los resultados.
         3. **Revisa los avisos** de cada módulo: indican el alcance y los límites de los datos.
         4. **Contrasta** las métricas con la documentación en `docs/` antes de interpretarlas.
+        5. En **Fraude** consulta las asociaciones descubiertas (Apriori, FP-Growth y ECLAT); en **Regresión**, la comparación de candidatos.
         """
     )
 with col_tip:
