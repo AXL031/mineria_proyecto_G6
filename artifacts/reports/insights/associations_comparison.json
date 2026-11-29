@@ -1,0 +1,1326 @@
+{
+  "schema_version": 1,
+  "name": "associations_comparison",
+  "description": "Apriori, FP-Growth y ECLAT sobre las mismas cestas de train.",
+  "generated_at_utc": "2026-11-29T21:20:41.261016+00:00",
+  "dataset": {
+    "source_sha256": "47c786d91fd92d81842bbd83bba86b5d39fc94f43f9928315884c6e118c2e46c",
+    "dataset_sha256": "a4c6f55ec8dbb5351b8f2b6f5b8be59e8c4c4696fbc4815f22b6cdc1234960ea",
+    "discretization_sha256": "54685f5bdba5360600b74e4539ab13fb76faae2bad4d062a2cdb60eab1ad9386",
+    "partitions": {
+      "train": [
+        1,
+        323
+      ],
+      "validation": [
+        324,
+        378
+      ],
+      "test": [
+        379,
+        718
+      ],
+      "stress": [
+        719,
+        743
+      ]
+    },
+    "rows": {
+      "train": 4463587,
+      "validation": 980416,
+      "test": 918321,
+      "stress": 296
+    }
+  },
+  "partition_mined": "train",
+  "partition_evaluated": "test",
+  "config": {
+    "comparison_min_support": 0.0002,
+    "comparison_row_sample": 100000,
+    "comparison_max_len": 4,
+    "comparison_min_confidence": 0.3,
+    "comparison_min_lift": 1.1,
+    "comparison_top_rules": 40
+  },
+  "transactions": 4463587,
+  "distinct_baskets": 82,
+  "min_count": 893,
+  "runs": {
+    "apriori": {
+      "seconds": 0.028797463004593737,
+      "itemsets": 680,
+      "by_size": {
+        "1": 17,
+        "2": 96,
+        "3": 247,
+        "4": 320
+      },
+      "work": {
+        "candidates": 712,
+        "passes": 4
+      },
+      "rules": 773
+    },
+    "fp_growth": {
+      "seconds": 0.010557636996963993,
+      "itemsets": 680,
+      "by_size": {
+        "1": 17,
+        "2": 96,
+        "3": 247,
+        "4": 320
+      },
+      "work": {
+        "tree_nodes": 1119,
+        "conditional_trees": 264
+      },
+      "rules": 773
+    },
+    "eclat": {
+      "seconds": 0.01700263499515131,
+      "itemsets": 680,
+      "by_size": {
+        "1": 17,
+        "2": 96,
+        "3": 247,
+        "4": 320
+      },
+      "work": {
+        "intersections": 834
+      },
+      "rules": 773
+    }
+  },
+  "agreement": {
+    "apriori": {
+      "same_itemsets": true,
+      "same_counts": true
+    },
+    "fp_growth": {
+      "same_itemsets": true,
+      "same_counts": true
+    },
+    "eclat": {
+      "same_itemsets": true,
+      "same_counts": true
+    }
+  },
+  "total_rules": 773,
+  "unaggregated_sample": {
+    "transactions": 100000,
+    "min_count": 20,
+    "runs": {
+      "apriori": {
+        "seconds": 15.232953205995727,
+        "itemsets": 680,
+        "by_size": {
+          "1": 17,
+          "2": 96,
+          "3": 247,
+          "4": 320
+        },
+        "work": {
+          "candidates": 712,
+          "passes": 4
+        },
+        "rules": 778
+      },
+      "fp_growth": {
+        "seconds": 0.5288718939991668,
+        "itemsets": 680,
+        "by_size": {
+          "1": 17,
+          "2": 96,
+          "3": 247,
+          "4": 320
+        },
+        "work": {
+          "tree_nodes": 1006,
+          "conditional_trees": 264
+        },
+        "rules": 778
+      },
+      "eclat": {
+        "seconds": 1.2376860160002252,
+        "itemsets": 680,
+        "by_size": {
+          "1": 17,
+          "2": 96,
+          "3": 247,
+          "4": 320
+        },
+        "work": {
+          "intersections": 794
+        },
+        "rules": 778
+      }
+    },
+    "agreement": {
+      "apriori": {
+        "same_itemsets": true,
+        "same_counts": true
+      },
+      "fp_growth": {
+        "same_itemsets": true,
+        "same_counts": true
+      },
+      "eclat": {
+        "same_itemsets": true,
+        "same_counts": true
+      }
+    }
+  },
+  "top_rules": [
+    {
+      "antecedent": [
+        "isFraud=true",
+        "origin_balance_bin=b2",
+        "type=CASH_OUT"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.00034747838453692067,
+      "antecedent_support": 0.0003479264546652726,
+      "confidence": 0.9987121699935608,
+      "lift": 1249.7445076324777,
+      "joint_count": 1551,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1619,
+        "joint_count": 1619,
+        "support": 0.001763000083848676,
+        "confidence": 1.0,
+        "lift": 254.312101910828
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "isFraud=true",
+        "type=CASH_OUT"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.00040393522070926365,
+      "antecedent_support": 0.0004048313609659675,
+      "confidence": 0.9977863862755949,
+      "lift": 1248.5860225838867,
+      "joint_count": 1803,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1855,
+        "joint_count": 1845,
+        "support": 0.0020091013926502826,
+        "confidence": 0.9946091644204852,
+        "lift": 252.94114718354592
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "isFraud=true",
+        "type=CASH_OUT"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.0002834043561825948,
+      "antecedent_support": 0.0002863168120168824,
+      "confidence": 0.9898278560250391,
+      "lift": 1238.6270676734612,
+      "joint_count": 1265,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1342,
+        "joint_count": 1342,
+        "support": 0.00146136263899007,
+        "confidence": 1.0,
+        "lift": 254.312101910828
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "isFraud=true"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.0007991330739156647,
+      "antecedent_support": 0.000809662721931935,
+      "confidence": 0.98699501936912,
+      "lift": 1235.0821804095185,
+      "joint_count": 3567,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3710,
+        "joint_count": 3611,
+        "support": 0.003932176221604428,
+        "confidence": 0.9733153638814016,
+        "lift": 247.52587601078164
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "isFraud=true",
+        "origin_balance_bin=b2"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.0006862194015709787,
+      "antecedent_support": 0.0006960769443947211,
+      "confidence": 0.9858384293530738,
+      "lift": 1233.6348745054104,
+      "joint_count": 3063,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3248,
+        "joint_count": 3159,
+        "support": 0.003439973604001215,
+        "confidence": 0.9725985221674877,
+        "lift": 247.34357448777885
+      }
+    },
+    {
+      "antecedent": [
+        "isFraud=true",
+        "origin_balance_bin=b2"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.0006862194015709787,
+      "antecedent_support": 0.000696525014523073,
+      "confidence": 0.9852042457381794,
+      "lift": 1232.8412850074974,
+      "joint_count": 3063,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3248,
+        "joint_count": 3159,
+        "support": 0.003439973604001215,
+        "confidence": 0.9725985221674877,
+        "lift": 247.34357448777885
+      }
+    },
+    {
+      "antecedent": [
+        "isFraud=true",
+        "type=CASH_OUT"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.00040393522070926365,
+      "antecedent_support": 0.00041020820250619065,
+      "confidence": 0.9847078099399236,
+      "lift": 1232.2200670721372,
+      "joint_count": 1803,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1855,
+        "joint_count": 1845,
+        "support": 0.0020091013926502826,
+        "confidence": 0.9946091644204852,
+        "lift": 252.94114718354592
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "exceeds_origin_balance=false",
+        "isFraud=true"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.0005580713448623271,
+      "antecedent_support": 0.0005677048526218936,
+      "confidence": 0.9830307813733228,
+      "lift": 1230.1215072435677,
+      "joint_count": 2491,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 2694,
+        "joint_count": 2605,
+        "support": 0.002836698714284003,
+        "confidence": 0.9669636228656273,
+        "lift": 245.9105514022669
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "isFraud=true",
+        "origin_balance_bin=b2"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.0005580713448623271,
+      "antecedent_support": 0.0005679288876860695,
+      "confidence": 0.9826429980276135,
+      "lift": 1229.6362522111247,
+      "joint_count": 2491,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 2694,
+        "joint_count": 2605,
+        "support": 0.002836698714284003,
+        "confidence": 0.9669636228656273,
+        "lift": 245.9105514022669
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0007991330739156647,
+      "antecedent_support": 0.0007991330739156647,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 3567,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3611,
+        "joint_count": 3611,
+        "support": 0.003932176221604428,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "isFraud=true"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.0007991330739156647,
+      "antecedent_support": 0.0008161597387930379,
+      "confidence": 0.9791380730167445,
+      "lift": 1225.2503431237992,
+      "joint_count": 3567,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3710,
+        "joint_count": 3611,
+        "support": 0.003932176221604428,
+        "confidence": 0.9733153638814016,
+        "lift": 247.52587601078164
+      }
+    },
+    {
+      "antecedent": [
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0007991330739156647,
+      "antecedent_support": 0.0007991330739156647,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 3567,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3611,
+        "joint_count": 3611,
+        "support": 0.003932176221604428,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "origin_balance_bin=b2",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0006862194015709787,
+      "antecedent_support": 0.0006862194015709787,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 3063,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3159,
+        "joint_count": 3159,
+        "support": 0.003439973604001215,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "origin_balance_bin=b2",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0006862194015709787,
+      "antecedent_support": 0.0006862194015709787,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 3063,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3159,
+        "joint_count": 3159,
+        "support": 0.003439973604001215,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "exceeds_origin_balance=false",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0005580713448623271,
+      "antecedent_support": 0.0005580713448623271,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 2491,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 2605,
+        "joint_count": 2605,
+        "support": 0.002836698714284003,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "origin_balance_bin=b2",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0005580713448623271,
+      "antecedent_support": 0.0005580713448623271,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 2491,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 2605,
+        "joint_count": 2605,
+        "support": 0.002836698714284003,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0005580713448623271,
+      "antecedent_support": 0.0005580713448623271,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 2491,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 2605,
+        "joint_count": 2605,
+        "support": 0.002836698714284003,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "positive_amount_equals_balance=true",
+        "type=CASH_OUT"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.00040393522070926365,
+      "antecedent_support": 0.00040393522070926365,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1803,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1845,
+        "joint_count": 1845,
+        "support": 0.0020091013926502826,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "positive_amount_equals_balance=true",
+        "type=CASH_OUT"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.00040393522070926365,
+      "antecedent_support": 0.00040393522070926365,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1803,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1845,
+        "joint_count": 1845,
+        "support": 0.0020091013926502826,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "positive_amount_equals_balance=true",
+        "type=TRANSFER"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.00039519785320640106,
+      "antecedent_support": 0.00039519785320640106,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1764,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1766,
+        "joint_count": 1766,
+        "support": 0.0019230748289541457,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "positive_amount_equals_balance=true",
+        "type=TRANSFER"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.00039519785320640106,
+      "antecedent_support": 0.00039519785320640106,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1764,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1766,
+        "joint_count": 1766,
+        "support": 0.0019230748289541457,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "origin_balance_bin=b2",
+        "positive_amount_equals_balance=true",
+        "type=CASH_OUT"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.00034747838453692067,
+      "antecedent_support": 0.00034747838453692067,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1551,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1619,
+        "joint_count": 1619,
+        "support": 0.001763000083848676,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "origin_balance_bin=b2",
+        "positive_amount_equals_balance=true",
+        "type=TRANSFER"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.000338741017034058,
+      "antecedent_support": 0.000338741017034058,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1512,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1540,
+        "joint_count": 1540,
+        "support": 0.0016769735201525393,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "positive_amount_equals_balance=true",
+        "type=CASH_OUT"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0002834043561825948,
+      "antecedent_support": 0.0002834043561825948,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1265,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1342,
+        "joint_count": 1342,
+        "support": 0.00146136263899007,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "positive_amount_equals_balance=true",
+        "type=TRANSFER"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.00027466698867973223,
+      "antecedent_support": 0.00027466698867973223,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1226,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1263,
+        "joint_count": 1263,
+        "support": 0.0013753360752939332,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "isFraud=true"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.0005580713448623271,
+      "antecedent_support": 0.0005715134487128849,
+      "confidence": 0.9764798118384947,
+      "lift": 1221.9239119385343,
+      "joint_count": 2491,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 2694,
+        "joint_count": 2605,
+        "support": 0.002836698714284003,
+        "confidence": 0.9669636228656273,
+        "lift": 245.9105514022669
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "isFraud=true",
+        "type=TRANSFER"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.00039519785320640106,
+      "antecedent_support": 0.0004048313609659675,
+      "confidence": 0.9762036524626453,
+      "lift": 1221.5783382351506,
+      "joint_count": 1764,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1855,
+        "joint_count": 1766,
+        "support": 0.0019230748289541457,
+        "confidence": 0.952021563342318,
+        "lift": 242.1106048380174
+      }
+    },
+    {
+      "antecedent": [
+        "isFraud=true",
+        "type=TRANSFER"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.00039519785320640106,
+      "antecedent_support": 0.00040595153628684733,
+      "confidence": 0.9735099337748344,
+      "lift": 1218.2075370810799,
+      "joint_count": 1764,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1855,
+        "joint_count": 1766,
+        "support": 0.0019230748289541457,
+        "confidence": 0.952021563342318,
+        "lift": 242.1106048380174
+      }
+    },
+    {
+      "antecedent": [
+        "isFraud=true",
+        "origin_balance_bin=b2",
+        "type=TRANSFER"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.000338741017034058,
+      "antecedent_support": 0.00034859855985780046,
+      "confidence": 0.9717223650385605,
+      "lift": 1215.9706521433623,
+      "joint_count": 1512,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1629,
+        "joint_count": 1540,
+        "support": 0.0016769735201525393,
+        "confidence": 0.94536525475752,
+        "lift": 240.4178250108503
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "isFraud=true",
+        "type=TRANSFER"
+      ],
+      "consequent": "positive_amount_equals_balance=true",
+      "support": 0.00027466698867973223,
+      "antecedent_support": 0.00028519663669600255,
+      "confidence": 0.9630793401413983,
+      "lift": 1205.1551507215374,
+      "joint_count": 1226,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1352,
+        "joint_count": 1263,
+        "support": 0.0013753360752939332,
+        "confidence": 0.9341715976331361,
+        "lift": 237.57114253947913
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "exceeds_origin_balance=false",
+        "isFraud=true"
+      ],
+      "consequent": "type=TRANSFER",
+      "support": 0.0002843004964392987,
+      "antecedent_support": 0.0005677048526218936,
+      "confidence": 0.5007892659826362,
+      "lift": 6.0536995660901,
+      "joint_count": 1269,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 2694,
+        "joint_count": 1352,
+        "support": 0.001472252077432619,
+        "confidence": 0.5018559762435041,
+        "lift": 5.755559076841269
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "isFraud=true",
+        "origin_balance_bin=b2"
+      ],
+      "consequent": "type=TRANSFER",
+      "support": 0.0002843004964392987,
+      "antecedent_support": 0.0005679288876860695,
+      "confidence": 0.5005917159763313,
+      "lift": 6.051311518923989,
+      "joint_count": 1269,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 2694,
+        "joint_count": 1352,
+        "support": 0.001472252077432619,
+        "confidence": 0.5018559762435041,
+        "lift": 5.755559076841269
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "isFraud=true",
+        "origin_balance_bin=b2"
+      ],
+      "consequent": "type=TRANSFER",
+      "support": 0.0003483745247936245,
+      "antecedent_support": 0.0006960769443947211,
+      "confidence": 0.5004827808175089,
+      "lift": 6.049994676155001,
+      "joint_count": 1555,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3248,
+        "joint_count": 1629,
+        "support": 0.0017738895222912249,
+        "confidence": 0.5015394088669951,
+        "lift": 5.751928508862511
+      }
+    },
+    {
+      "antecedent": [
+        "isFraud=true",
+        "origin_balance_bin=b2"
+      ],
+      "consequent": "type=TRANSFER",
+      "support": 0.00034859855985780046,
+      "antecedent_support": 0.000696525014523073,
+      "confidence": 0.500482470247668,
+      "lift": 6.04999092188821,
+      "joint_count": 1556,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3248,
+        "joint_count": 1629,
+        "support": 0.0017738895222912249,
+        "confidence": 0.5015394088669951,
+        "lift": 5.751928508862511
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "isFraud=true"
+      ],
+      "consequent": "type=TRANSFER",
+      "support": 0.0004048313609659675,
+      "antecedent_support": 0.000809662721931935,
+      "confidence": 0.5,
+      "lift": 6.044158668428807,
+      "joint_count": 1807,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3710,
+        "joint_count": 1855,
+        "support": 0.0020199908310928314,
+        "confidence": 0.5,
+        "lift": 5.734273725225732
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "isFraud=true"
+      ],
+      "consequent": "type=TRANSFER",
+      "support": 0.00028519663669600255,
+      "antecedent_support": 0.0005715134487128849,
+      "confidence": 0.49901999215993725,
+      "lift": 6.03231202266552,
+      "joint_count": 1273,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 2694,
+        "joint_count": 1352,
+        "support": 0.001472252077432619,
+        "confidence": 0.5018559762435041,
+        "lift": 5.755559076841269
+      }
+    },
+    {
+      "antecedent": [
+        "isFraud=true"
+      ],
+      "consequent": "type=TRANSFER",
+      "support": 0.00040595153628684733,
+      "antecedent_support": 0.0008161597387930379,
+      "confidence": 0.49739225912709306,
+      "lift": 6.012635469224814,
+      "joint_count": 1812,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3710,
+        "joint_count": 1855,
+        "support": 0.0020199908310928314,
+        "confidence": 0.5,
+        "lift": 5.734273725225732
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "isFraud=true",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "type=TRANSFER",
+      "support": 0.00039519785320640106,
+      "antecedent_support": 0.0007991330739156647,
+      "confidence": 0.4945332211942809,
+      "lift": 5.978074511414867,
+      "joint_count": 1764,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3611,
+        "joint_count": 1766,
+        "support": 0.0019230748289541457,
+        "confidence": 0.48906120188313484,
+        "lift": 5.608821599971554
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "type=TRANSFER",
+      "support": 0.00039519785320640106,
+      "antecedent_support": 0.0007991330739156647,
+      "confidence": 0.4945332211942809,
+      "lift": 5.978074511414867,
+      "joint_count": 1764,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3611,
+        "joint_count": 1766,
+        "support": 0.0019230748289541457,
+        "confidence": 0.48906120188313484,
+        "lift": 5.608821599971554
+      }
+    },
+    {
+      "antecedent": [
+        "isFraud=true",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "type=TRANSFER",
+      "support": 0.00039519785320640106,
+      "antecedent_support": 0.0007991330739156647,
+      "confidence": 0.4945332211942809,
+      "lift": 5.978074511414867,
+      "joint_count": 1764,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3611,
+        "joint_count": 1766,
+        "support": 0.0019230748289541457,
+        "confidence": 0.48906120188313484,
+        "lift": 5.608821599971554
+      }
+    }
+  ],
+  "fraud_rules": [
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0007991330739156647,
+      "antecedent_support": 0.0007991330739156647,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 3567,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3611,
+        "joint_count": 3611,
+        "support": 0.003932176221604428,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0007991330739156647,
+      "antecedent_support": 0.0007991330739156647,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 3567,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3611,
+        "joint_count": 3611,
+        "support": 0.003932176221604428,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "origin_balance_bin=b2",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0006862194015709787,
+      "antecedent_support": 0.0006862194015709787,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 3063,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3159,
+        "joint_count": 3159,
+        "support": 0.003439973604001215,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "origin_balance_bin=b2",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0006862194015709787,
+      "antecedent_support": 0.0006862194015709787,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 3063,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 3159,
+        "joint_count": 3159,
+        "support": 0.003439973604001215,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "exceeds_origin_balance=false",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0005580713448623271,
+      "antecedent_support": 0.0005580713448623271,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 2491,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 2605,
+        "joint_count": 2605,
+        "support": 0.002836698714284003,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "origin_balance_bin=b2",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0005580713448623271,
+      "antecedent_support": 0.0005580713448623271,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 2491,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 2605,
+        "joint_count": 2605,
+        "support": 0.002836698714284003,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "positive_amount_equals_balance=true"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0005580713448623271,
+      "antecedent_support": 0.0005580713448623271,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 2491,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 2605,
+        "joint_count": 2605,
+        "support": 0.002836698714284003,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "positive_amount_equals_balance=true",
+        "type=CASH_OUT"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.00040393522070926365,
+      "antecedent_support": 0.00040393522070926365,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1803,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1845,
+        "joint_count": 1845,
+        "support": 0.0020091013926502826,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "positive_amount_equals_balance=true",
+        "type=CASH_OUT"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.00040393522070926365,
+      "antecedent_support": 0.00040393522070926365,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1803,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1845,
+        "joint_count": 1845,
+        "support": 0.0020091013926502826,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "exceeds_origin_balance=false",
+        "positive_amount_equals_balance=true",
+        "type=TRANSFER"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.00039519785320640106,
+      "antecedent_support": 0.00039519785320640106,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1764,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1766,
+        "joint_count": 1766,
+        "support": 0.0019230748289541457,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "positive_amount_equals_balance=true",
+        "type=TRANSFER"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.00039519785320640106,
+      "antecedent_support": 0.00039519785320640106,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1764,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1766,
+        "joint_count": 1766,
+        "support": 0.0019230748289541457,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "origin_balance_bin=b2",
+        "positive_amount_equals_balance=true",
+        "type=CASH_OUT"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.00034747838453692067,
+      "antecedent_support": 0.00034747838453692067,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1551,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1619,
+        "joint_count": 1619,
+        "support": 0.001763000083848676,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "origin_balance_bin=b2",
+        "positive_amount_equals_balance=true",
+        "type=TRANSFER"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.000338741017034058,
+      "antecedent_support": 0.000338741017034058,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1512,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1540,
+        "joint_count": 1540,
+        "support": 0.0016769735201525393,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "positive_amount_equals_balance=true",
+        "type=CASH_OUT"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.0002834043561825948,
+      "antecedent_support": 0.0002834043561825948,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1265,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1342,
+        "joint_count": 1342,
+        "support": 0.00146136263899007,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    },
+    {
+      "antecedent": [
+        "amount_bin=b2",
+        "positive_amount_equals_balance=true",
+        "type=TRANSFER"
+      ],
+      "consequent": "isFraud=true",
+      "support": 0.00027466698867973223,
+      "antecedent_support": 0.00027466698867973223,
+      "confidence": 1.0,
+      "lift": 1225.2503431237992,
+      "joint_count": 1226,
+      "test": {
+        "n": 918321,
+        "antecedent_count": 1263,
+        "joint_count": 1263,
+        "support": 0.0013753360752939332,
+        "confidence": 1.0,
+        "lift": 247.52587601078167
+      }
+    }
+  ],
+  "conclusion": "Los tres algoritmos encuentran exactamente los mismos conjuntos frecuentes y reglas; difieren solo en costo computacional.",
+  "limitations": [
+    "Cestas construidas con ítems discretos de D1; PaySim es simulado.",
+    "Las reglas son asociaciones, no causas; se minan en train y se miden en test.",
+    "Los tiempos dependen del equipo y se toman como el mínimo de tres corridas.",
+    "La corrida agregada pondera cestas idénticas; la muestra sin agregar mide el costo fila a fila."
+  ],
+  "git": {
+    "commit": "4cb0aaec605278f644a630f6633daaa3395c9acc",
+    "tree_dirty": false
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "code_sha256": {
+    "src/bankshield/models/association_algorithms.py": "70babc23cf5add181e7ae069d51e52c44906f3634f182d4d84815d489c6a9715",
+    "scripts/compare_association_algorithms.py": "930e9fef98d26d9428b8c05b2e3a1c3fc28909ef18d2f42b78f63e819fc0e505"
+  }
+}

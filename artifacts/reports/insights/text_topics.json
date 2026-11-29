@@ -1,0 +1,1306 @@
+{
+  "schema_version": 1,
+  "name": "text_topics",
+  "description": "Tópicos NMF/LDA, términos relacionados y rasgos de las narrativas de reclamos.",
+  "generated_at_utc": "2026-11-29T21:31:58.160665+00:00",
+  "narratives_available": 64938,
+  "sample_size": 12000,
+  "n_topics": 10,
+  "pipeline": [
+    "Narrativa",
+    "Eliminación de ruido (censura XXXX, signos)",
+    "Normalización (minúsculas)",
+    "Tokenización (palabras >= 2 letras, bigramas)",
+    "Stopwords (336 inglés + dominio)",
+    "Representación TF-IDF / conteos",
+    "NMF y LDA",
+    "Tópicos, aspectos y términos relacionados"
+  ],
+  "models": {
+    "nmf": {
+      "seconds": 0.9942921690089861,
+      "coherence_umass": -1.9268777143311304,
+      "diversity": 0.86,
+      "topics": [
+        {
+          "id": 0,
+          "terms": [
+            "debt",
+            "collection",
+            "agency",
+            "collection agency",
+            "collect",
+            "owe",
+            "company",
+            "letter",
+            "collector",
+            "debt collection",
+            "collect debt",
+            "debt collector"
+          ],
+          "share": 0.07291666666666667,
+          "coherence": -1.7241609662329191,
+          "label": "debt / collection / agency",
+          "top_products": {
+            "Debt collection": 0.8857,
+            "Credit reporting": 0.0629,
+            "Credit card": 0.0171
+          }
+        },
+        {
+          "id": 1,
+          "terms": [
+            "credit",
+            "report",
+            "credit report",
+            "reporting",
+            "equifax",
+            "experian",
+            "information",
+            "removed",
+            "accounts",
+            "remove",
+            "transunion",
+            "reports"
+          ],
+          "share": 0.18175,
+          "coherence": -1.6703750914934874,
+          "label": "credit / report / credit report",
+          "top_products": {
+            "Credit reporting": 0.6483,
+            "Debt collection": 0.2279,
+            "Credit card": 0.0454
+          }
+        },
+        {
+          "id": 2,
+          "terms": [
+            "account",
+            "closed",
+            "money",
+            "balance",
+            "checking",
+            "account closed",
+            "checking account",
+            "open",
+            "opened",
+            "funds",
+            "overdraft",
+            "closed account"
+          ],
+          "share": 0.12291666666666666,
+          "coherence": -2.085050709053769,
+          "label": "account / closed / money",
+          "top_products": {
+            "Bank account or service": 0.3085,
+            "Debt collection": 0.2156,
+            "Credit reporting": 0.1729
+          }
+        },
+        {
+          "id": 3,
+          "terms": [
+            "mortgage",
+            "home",
+            "modification",
+            "foreclosure",
+            "ocwen",
+            "sale",
+            "property",
+            "nationstar",
+            "house",
+            "escrow",
+            "insurance",
+            "mortgage company"
+          ],
+          "share": 0.10375,
+          "coherence": -1.9654464477897682,
+          "label": "mortgage / home / modification",
+          "top_products": {
+            "Mortgage": 0.898,
+            "Debt collection": 0.0458,
+            "Credit reporting": 0.0378
+          }
+        },
+        {
+          "id": 4,
+          "terms": [
+            "wells",
+            "fargo",
+            "wells fargo",
+            "fargo bank",
+            "home",
+            "fargo home",
+            "home mortgage",
+            "loan wells",
+            "money",
+            "funds",
+            "check",
+            "bank"
+          ],
+          "share": 0.03258333333333333,
+          "coherence": -1.8223735485521821,
+          "label": "wells / fargo / wells fargo",
+          "top_products": {
+            "Mortgage": 0.5473,
+            "Bank account or service": 0.2327,
+            "Consumer Loan": 0.0742
+          }
+        },
+        {
+          "id": 5,
+          "terms": [
+            "card",
+            "credit card",
+            "credit",
+            "chase",
+            "cards",
+            "capital",
+            "charge",
+            "balance",
+            "charges",
+            "card company",
+            "purchase",
+            "limit"
+          ],
+          "share": 0.08641666666666667,
+          "coherence": -2.330319300884206,
+          "label": "card / credit card / credit",
+          "top_products": {
+            "Credit card": 0.6702,
+            "Debt collection": 0.0964,
+            "Prepaid card": 0.0791
+          }
+        },
+        {
+          "id": 6,
+          "terms": [
+            "payment",
+            "late",
+            "payments",
+            "month",
+            "paid",
+            "pay",
+            "fee",
+            "fees",
+            "balance",
+            "late fee",
+            "monthly",
+            "statement"
+          ],
+          "share": 0.09975,
+          "coherence": -1.653836270348584,
+          "label": "payment / late / payments",
+          "top_products": {
+            "Mortgage": 0.3216,
+            "Credit card": 0.2055,
+            "Debt collection": 0.1562
+          }
+        },
+        {
+          "id": 7,
+          "terms": [
+            "phone",
+            "number",
+            "calls",
+            "calling",
+            "phone number",
+            "times",
+            "company",
+            "stop",
+            "work",
+            "cell",
+            "phone calls",
+            "person"
+          ],
+          "share": 0.12941666666666668,
+          "coherence": -1.782566171228211,
+          "label": "phone / number / calls",
+          "top_products": {
+            "Debt collection": 0.6594,
+            "Credit reporting": 0.0721,
+            "Consumer Loan": 0.0586
+          }
+        },
+        {
+          "id": 8,
+          "terms": [
+            "bank",
+            "america",
+            "bank america",
+            "check",
+            "money",
+            "funds",
+            "deposit",
+            "fee",
+            "overdraft",
+            "fees",
+            "boa",
+            "branch"
+          ],
+          "share": 0.061,
+          "coherence": -1.841297440022004,
+          "label": "bank / america / bank america",
+          "top_products": {
+            "Bank account or service": 0.4822,
+            "Mortgage": 0.2473,
+            "Credit card": 0.138
+          }
+        },
+        {
+          "id": 9,
+          "terms": [
+            "loan",
+            "loans",
+            "student",
+            "payments",
+            "modification",
+            "rate",
+            "pay",
+            "loan modification",
+            "student loan",
+            "car",
+            "years",
+            "paying"
+          ],
+          "share": 0.1095,
+          "coherence": -2.3933511977061745,
+          "label": "loan / loans / student",
+          "top_products": {
+            "Mortgage": 0.4391,
+            "Student loan": 0.2093,
+            "Consumer Loan": 0.1553
+          }
+        }
+      ],
+      "product_topic_share": {
+        "Bank account or service": {
+          "0": 0.0009,
+          "1": 0.015,
+          "2": 0.4252,
+          "3": 0.0084,
+          "4": 0.085,
+          "5": 0.071,
+          "6": 0.0224,
+          "7": 0.0327,
+          "8": 0.3299,
+          "9": 0.0093
+        },
+        "Consumer Loan": {
+          "0": 0.0148,
+          "1": 0.1167,
+          "2": 0.062,
+          "3": 0.0103,
+          "4": 0.0428,
+          "5": 0.0133,
+          "6": 0.2762,
+          "7": 0.1344,
+          "8": 0.0281,
+          "9": 0.3013
+        },
+        "Credit card": {
+          "0": 0.0101,
+          "1": 0.0664,
+          "2": 0.1456,
+          "3": 0.0013,
+          "4": 0.0174,
+          "5": 0.4664,
+          "6": 0.1651,
+          "7": 0.053,
+          "8": 0.0678,
+          "9": 0.0067
+        },
+        "Credit reporting": {
+          "0": 0.0263,
+          "1": 0.6756,
+          "2": 0.1218,
+          "3": 0.0225,
+          "4": 0.0005,
+          "5": 0.0301,
+          "6": 0.0401,
+          "7": 0.0535,
+          "8": 0.0048,
+          "9": 0.0248
+        },
+        "Debt collection": {
+          "0": 0.2468,
+          "1": 0.1583,
+          "2": 0.1013,
+          "3": 0.0182,
+          "4": 0.0041,
+          "5": 0.0318,
+          "6": 0.0596,
+          "7": 0.3261,
+          "8": 0.0156,
+          "9": 0.0382
+        },
+        "Money transfers": {
+          "0": 0.0,
+          "1": 0.0088,
+          "2": 0.4248,
+          "3": 0.0088,
+          "4": 0.0354,
+          "5": 0.0531,
+          "6": 0.0265,
+          "7": 0.3186,
+          "8": 0.1062,
+          "9": 0.0177
+        },
+        "Mortgage": {
+          "0": 0.0026,
+          "1": 0.0202,
+          "2": 0.0206,
+          "3": 0.4179,
+          "4": 0.08,
+          "5": 0.0011,
+          "6": 0.1439,
+          "7": 0.0303,
+          "8": 0.0677,
+          "9": 0.2157
+        },
+        "Other financial service": {
+          "0": 0.0435,
+          "1": 0.087,
+          "2": 0.2174,
+          "3": 0.1304,
+          "4": 0.0,
+          "5": 0.0435,
+          "6": 0.1304,
+          "7": 0.087,
+          "8": 0.1739,
+          "9": 0.087
+        },
+        "Payday loan": {
+          "0": 0.0219,
+          "1": 0.0365,
+          "2": 0.1387,
+          "3": 0.0,
+          "4": 0.0,
+          "5": 0.0,
+          "6": 0.1095,
+          "7": 0.219,
+          "8": 0.0219,
+          "9": 0.4526
+        },
+        "Prepaid card": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.2976,
+          "3": 0.006,
+          "4": 0.0,
+          "5": 0.4881,
+          "6": 0.0357,
+          "7": 0.1726,
+          "8": 0.0,
+          "9": 0.0
+        },
+        "Student loan": {
+          "0": 0.0193,
+          "1": 0.0338,
+          "2": 0.0266,
+          "3": 0.0,
+          "4": 0.0314,
+          "5": 0.0048,
+          "6": 0.1377,
+          "7": 0.0821,
+          "8": 0.0,
+          "9": 0.6643
+        }
+      },
+      "reconstruction_error": 104.32739843526818
+    },
+    "lda": {
+      "seconds": 66.92993806200684,
+      "coherence_umass": -1.6647331413400555,
+      "diversity": 0.72,
+      "topics": [
+        {
+          "id": 0,
+          "terms": [
+            "court",
+            "property",
+            "filed",
+            "attorney",
+            "case",
+            "mortgage",
+            "bankruptcy",
+            "address",
+            "bank",
+            "lien",
+            "state",
+            "note"
+          ],
+          "share": 0.036083333333333335,
+          "coherence": -1.9700749153609036,
+          "label": "court / property / filed",
+          "top_products": {
+            "Mortgage": 0.388,
+            "Credit reporting": 0.2656,
+            "Debt collection": 0.224
+          }
+        },
+        {
+          "id": 1,
+          "terms": [
+            "information",
+            "account",
+            "credit",
+            "letter",
+            "consumer",
+            "reporting",
+            "report",
+            "dispute",
+            "sent",
+            "provide",
+            "request",
+            "complaint"
+          ],
+          "share": 0.07041666666666667,
+          "coherence": -1.535237200398743,
+          "label": "information / account / credit",
+          "top_products": {
+            "Credit reporting": 0.5136,
+            "Debt collection": 0.3586,
+            "Credit card": 0.0521
+          }
+        },
+        {
+          "id": 2,
+          "terms": [
+            "phone",
+            "number",
+            "calls",
+            "company",
+            "calling",
+            "times",
+            "work",
+            "car",
+            "stop",
+            "pay",
+            "information",
+            "person"
+          ],
+          "share": 0.10275,
+          "coherence": -1.7476124708062695,
+          "label": "phone / number / calls",
+          "top_products": {
+            "Debt collection": 0.6845,
+            "Consumer Loan": 0.133,
+            "Student loan": 0.0381
+          }
+        },
+        {
+          "id": 3,
+          "terms": [
+            "account",
+            "payment",
+            "bank",
+            "check",
+            "late",
+            "pay",
+            "balance",
+            "fees",
+            "payments",
+            "fee",
+            "paid",
+            "month"
+          ],
+          "share": 0.11758333333333333,
+          "coherence": -1.5218216189460554,
+          "label": "account / payment / bank",
+          "top_products": {
+            "Credit card": 0.2962,
+            "Bank account or service": 0.2594,
+            "Mortgage": 0.1254
+          }
+        },
+        {
+          "id": 4,
+          "terms": [
+            "loan",
+            "mortgage",
+            "payment",
+            "home",
+            "payments",
+            "modification",
+            "wells",
+            "fargo",
+            "wells fargo",
+            "pay",
+            "house",
+            "loans"
+          ],
+          "share": 0.22341666666666668,
+          "coherence": -1.6171136483887,
+          "label": "loan / mortgage / payment",
+          "top_products": {
+            "Mortgage": 0.7613,
+            "Student loan": 0.1048,
+            "Consumer Loan": 0.0492
+          }
+        },
+        {
+          "id": 5,
+          "terms": [
+            "debt",
+            "collection",
+            "agency",
+            "owe",
+            "company",
+            "collection agency",
+            "collect",
+            "credit",
+            "paid",
+            "pay",
+            "owed",
+            "letter"
+          ],
+          "share": 0.10525,
+          "coherence": -1.276790910131487,
+          "label": "debt / collection / agency",
+          "top_products": {
+            "Debt collection": 0.8702,
+            "Credit reporting": 0.0641,
+            "Credit card": 0.0238
+          }
+        },
+        {
+          "id": 6,
+          "terms": [
+            "card",
+            "credit",
+            "credit card",
+            "chase",
+            "account",
+            "cards",
+            "charge",
+            "use",
+            "bank",
+            "purchase",
+            "charges",
+            "citi"
+          ],
+          "share": 0.06608333333333333,
+          "coherence": -1.8468524395771757,
+          "label": "card / credit / credit card",
+          "top_products": {
+            "Credit card": 0.71,
+            "Bank account or service": 0.0895,
+            "Prepaid card": 0.0769
+          }
+        },
+        {
+          "id": 7,
+          "terms": [
+            "account",
+            "sent",
+            "service",
+            "letter",
+            "email",
+            "customer",
+            "check",
+            "payment",
+            "customer service",
+            "spoke",
+            "dispute",
+            "contacted"
+          ],
+          "share": 0.059083333333333335,
+          "coherence": -1.6536035284838053,
+          "label": "account / sent / service",
+          "top_products": {
+            "Debt collection": 0.2355,
+            "Credit card": 0.2186,
+            "Mortgage": 0.2073
+          }
+        },
+        {
+          "id": 8,
+          "terms": [
+            "credit",
+            "report",
+            "credit report",
+            "account",
+            "reporting",
+            "score",
+            "information",
+            "removed",
+            "reported",
+            "paid",
+            "equifax",
+            "remove"
+          ],
+          "share": 0.15575,
+          "coherence": -1.4812154448656139,
+          "label": "credit / report / credit report",
+          "top_products": {
+            "Credit reporting": 0.6308,
+            "Debt collection": 0.1899,
+            "Credit card": 0.0749
+          }
+        },
+        {
+          "id": 9,
+          "terms": [
+            "account",
+            "bank",
+            "money",
+            "funds",
+            "security",
+            "information",
+            "checking",
+            "number",
+            "branch",
+            "accounts",
+            "social",
+            "social security"
+          ],
+          "share": 0.06358333333333334,
+          "coherence": -1.9970092364417982,
+          "label": "account / bank / money",
+          "top_products": {
+            "Bank account or service": 0.5727,
+            "Credit card": 0.0917,
+            "Money transfers": 0.0839
+          }
+        }
+      ],
+      "product_topic_share": {
+        "Bank account or service": {
+          "0": 0.0084,
+          "1": 0.0075,
+          "2": 0.0159,
+          "3": 0.3421,
+          "4": 0.0374,
+          "5": 0.0075,
+          "6": 0.0664,
+          "7": 0.0879,
+          "8": 0.0187,
+          "9": 0.4084
+        },
+        "Consumer Loan": {
+          "0": 0.0325,
+          "1": 0.0281,
+          "2": 0.2422,
+          "3": 0.2555,
+          "4": 0.195,
+          "5": 0.0207,
+          "6": 0.0222,
+          "7": 0.0517,
+          "8": 0.1359,
+          "9": 0.0162
+        },
+        "Credit card": {
+          "0": 0.0054,
+          "1": 0.0295,
+          "2": 0.0255,
+          "3": 0.2805,
+          "4": 0.0161,
+          "5": 0.0201,
+          "6": 0.3779,
+          "7": 0.104,
+          "8": 0.094,
+          "9": 0.047
+        },
+        "Credit reporting": {
+          "0": 0.0549,
+          "1": 0.2074,
+          "2": 0.0153,
+          "3": 0.0229,
+          "4": 0.0244,
+          "5": 0.0387,
+          "6": 0.0191,
+          "7": 0.0258,
+          "8": 0.5633,
+          "9": 0.0282
+        },
+        "Debt collection": {
+          "0": 0.0309,
+          "1": 0.0965,
+          "2": 0.2688,
+          "3": 0.0354,
+          "4": 0.0271,
+          "5": 0.35,
+          "6": 0.0089,
+          "7": 0.0532,
+          "8": 0.1131,
+          "9": 0.0162
+        },
+        "Money transfers": {
+          "0": 0.0088,
+          "1": 0.0088,
+          "2": 0.0531,
+          "3": 0.1062,
+          "4": 0.0088,
+          "5": 0.0,
+          "6": 0.0442,
+          "7": 0.2035,
+          "8": 0.0,
+          "9": 0.5664
+        },
+        "Mortgage": {
+          "0": 0.0628,
+          "1": 0.0101,
+          "2": 0.0142,
+          "3": 0.0662,
+          "4": 0.763,
+          "5": 0.0019,
+          "6": 0.0011,
+          "7": 0.055,
+          "8": 0.0206,
+          "9": 0.0052
+        },
+        "Other financial service": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0435,
+          "3": 0.3043,
+          "4": 0.1739,
+          "5": 0.087,
+          "6": 0.1304,
+          "7": 0.0435,
+          "8": 0.1739,
+          "9": 0.0435
+        },
+        "Payday loan": {
+          "0": 0.0365,
+          "1": 0.0146,
+          "2": 0.2993,
+          "3": 0.2628,
+          "4": 0.1533,
+          "5": 0.073,
+          "6": 0.0146,
+          "7": 0.0219,
+          "8": 0.0511,
+          "9": 0.073
+        },
+        "Prepaid card": {
+          "0": 0.006,
+          "1": 0.0,
+          "2": 0.0298,
+          "3": 0.2143,
+          "4": 0.006,
+          "5": 0.0,
+          "6": 0.3631,
+          "7": 0.125,
+          "8": 0.006,
+          "9": 0.25
+        },
+        "Student loan": {
+          "0": 0.0169,
+          "1": 0.0169,
+          "2": 0.1135,
+          "3": 0.0652,
+          "4": 0.6787,
+          "5": 0.0338,
+          "6": 0.0048,
+          "7": 0.0217,
+          "8": 0.0386,
+          "9": 0.0097
+        }
+      },
+      "perplexity": 1288.2641957389599
+    }
+  },
+  "best_by_coherence": "lda",
+  "related_terms": {
+    "credit": [
+      {
+        "term": "credit report",
+        "cosine": 0.6343669845480541
+      },
+      {
+        "term": "report",
+        "cosine": 0.6171556283462262
+      },
+      {
+        "term": "credit card",
+        "cosine": 0.4571675601997219
+      },
+      {
+        "term": "card",
+        "cosine": 0.3771138926411698
+      },
+      {
+        "term": "reporting",
+        "cosine": 0.3689571026592559
+      },
+      {
+        "term": "score",
+        "cosine": 0.36191193947544614
+      },
+      {
+        "term": "credit score",
+        "cosine": 0.3567819082354842
+      },
+      {
+        "term": "credit reporting",
+        "cosine": 0.32792840469941875
+      }
+    ],
+    "payment": [
+      {
+        "term": "late",
+        "cosine": 0.39800411817712306
+      },
+      {
+        "term": "payments",
+        "cosine": 0.3691939074644724
+      },
+      {
+        "term": "payment payment",
+        "cosine": 0.3284251792692703
+      },
+      {
+        "term": "late payment",
+        "cosine": 0.31203967233659624
+      },
+      {
+        "term": "month",
+        "cosine": 0.31184702689459026
+      },
+      {
+        "term": "monthly",
+        "cosine": 0.2760089234904971
+      },
+      {
+        "term": "mortgage payment",
+        "cosine": 0.27441355682131685
+      },
+      {
+        "term": "pay",
+        "cosine": 0.27373049710317937
+      }
+    ],
+    "account": [
+      {
+        "term": "closed",
+        "cosine": 0.3544285503941954
+      },
+      {
+        "term": "bank",
+        "cosine": 0.3384256442459222
+      },
+      {
+        "term": "credit",
+        "cosine": 0.32662305835669175
+      },
+      {
+        "term": "account closed",
+        "cosine": 0.31324975922233395
+      },
+      {
+        "term": "checking account",
+        "cosine": 0.30598542051872546
+      },
+      {
+        "term": "checking",
+        "cosine": 0.29626239566225426
+      },
+      {
+        "term": "account account",
+        "cosine": 0.2770756748890896
+      },
+      {
+        "term": "bank account",
+        "cosine": 0.2699859381813735
+      }
+    ],
+    "fraud": [
+      {
+        "term": "fraud alert",
+        "cosine": 0.3579384434077453
+      },
+      {
+        "term": "fraud department",
+        "cosine": 0.3259054886672502
+      },
+      {
+        "term": "alert",
+        "cosine": 0.3091966949812249
+      },
+      {
+        "term": "fraud account",
+        "cosine": 0.240713610139739
+      },
+      {
+        "term": "victim fraud",
+        "cosine": 0.1859208782967065
+      },
+      {
+        "term": "police",
+        "cosine": 0.17318661203982996
+      },
+      {
+        "term": "department",
+        "cosine": 0.16336549824203425
+      },
+      {
+        "term": "fraudulent",
+        "cosine": 0.15601268164980553
+      }
+    ],
+    "loan": [
+      {
+        "term": "loan modification",
+        "cosine": 0.3458415623586258
+      },
+      {
+        "term": "modification",
+        "cosine": 0.31247940791696915
+      },
+      {
+        "term": "mortgage",
+        "cosine": 0.3070853382421272
+      },
+      {
+        "term": "payments",
+        "cosine": 0.2832701758705432
+      },
+      {
+        "term": "home",
+        "cosine": 0.2769995601100011
+      },
+      {
+        "term": "mortgage loan",
+        "cosine": 0.2614773182420888
+      },
+      {
+        "term": "loan loan",
+        "cosine": 0.2554529543554503
+      },
+      {
+        "term": "payment",
+        "cosine": 0.24209119697619655
+      }
+    ],
+    "card": [
+      {
+        "term": "credit card",
+        "cosine": 0.7150658822352776
+      },
+      {
+        "term": "credit",
+        "cosine": 0.3771138926411698
+      },
+      {
+        "term": "new card",
+        "cosine": 0.27856404510953503
+      },
+      {
+        "term": "card company",
+        "cosine": 0.2652305984352896
+      },
+      {
+        "term": "card account",
+        "cosine": 0.2583423631309998
+      },
+      {
+        "term": "debit card",
+        "cosine": 0.2454688790281678
+      },
+      {
+        "term": "card card",
+        "cosine": 0.23425967234563053
+      },
+      {
+        "term": "account",
+        "cosine": 0.23275960803115642
+      }
+    ],
+    "debt": [
+      {
+        "term": "debt collection",
+        "cosine": 0.37654823862372494
+      },
+      {
+        "term": "debt collector",
+        "cosine": 0.35771784286884656
+      },
+      {
+        "term": "collect",
+        "cosine": 0.3560049545398707
+      },
+      {
+        "term": "collector",
+        "cosine": 0.3416139679692235
+      },
+      {
+        "term": "collect debt",
+        "cosine": 0.33719975902651145
+      },
+      {
+        "term": "collection",
+        "cosine": 0.33524026041038857
+      },
+      {
+        "term": "owe",
+        "cosine": 0.26937231239202125
+      },
+      {
+        "term": "pay debt",
+        "cosine": 0.25006107448555465
+      }
+    ],
+    "mortgage": [
+      {
+        "term": "mortgage company",
+        "cosine": 0.4285797491870756
+      },
+      {
+        "term": "mortgage payment",
+        "cosine": 0.37501924750266263
+      },
+      {
+        "term": "home",
+        "cosine": 0.3333091086127858
+      },
+      {
+        "term": "mortgage loan",
+        "cosine": 0.3081969846414801
+      },
+      {
+        "term": "loan",
+        "cosine": 0.3070853382421272
+      },
+      {
+        "term": "mortgage payments",
+        "cosine": 0.30362102904039073
+      },
+      {
+        "term": "payment",
+        "cosine": 0.2675189980205155
+      },
+      {
+        "term": "payments",
+        "cosine": 0.2590977149566994
+      }
+    ]
+  },
+  "opinions": {
+    "words": {
+      "median": 128.0,
+      "p90": 410.10000000000036,
+      "mean": 179.58683333333335
+    },
+    "redactions_mean": 10.17625,
+    "negative_terms_per_100_words": 0.8625809683419708,
+    "aspects": {
+      "Pagos y transferencias": {
+        "share": 0.4155,
+        "timely_response_rate": 0.9777376654632972
+      },
+      "Cobros y comisiones": {
+        "share": 0.3645833333333333,
+        "timely_response_rate": 0.9771428571428571
+      },
+      "Hipoteca y préstamos": {
+        "share": 0.3531666666666667,
+        "timely_response_rate": 0.9742803209060877
+      },
+      "Cobranza de deudas": {
+        "share": 0.3305,
+        "timely_response_rate": 0.9447806354009077
+      },
+      "Reporte de crédito": {
+        "share": 0.29533333333333334,
+        "timely_response_rate": 0.9794018058690744
+      },
+      "Atención al cliente": {
+        "share": 0.24766666666666667,
+        "timely_response_rate": 0.9740915208613729
+      },
+      "Tarjetas": {
+        "share": 0.19641666666666666,
+        "timely_response_rate": 0.9843020789138736
+      },
+      "Fraude y robo de identidad": {
+        "share": 0.14366666666666666,
+        "timely_response_rate": 0.9593967517401392
+      }
+    },
+    "by_product": [
+      {
+        "product": "Debt collection",
+        "complaints": 3140,
+        "median_words": 101.5,
+        "negative_per_100": 0.9407422468246636,
+        "redactions": 8.507006369426751
+      },
+      {
+        "product": "Mortgage",
+        "complaints": 2675,
+        "median_words": 188.0,
+        "negative_per_100": 0.7001680190350759,
+        "redactions": 13.482990654205608
+      },
+      {
+        "product": "Credit reporting",
+        "complaints": 2093,
+        "median_words": 83.0,
+        "negative_per_100": 1.193021421122682,
+        "redactions": 9.50358337314859
+      },
+      {
+        "product": "Credit card",
+        "complaints": 1490,
+        "median_words": 143.0,
+        "negative_per_100": 0.833035551095152,
+        "redactions": 8.871812080536913
+      },
+      {
+        "product": "Bank account or service",
+        "complaints": 1070,
+        "median_words": 167.0,
+        "negative_per_100": 0.6333627426955147,
+        "redactions": 11.009345794392523
+      },
+      {
+        "product": "Consumer Loan",
+        "complaints": 677,
+        "median_words": 141.0,
+        "negative_per_100": 0.7270831643161006,
+        "redactions": 9.322008862629247
+      },
+      {
+        "product": "Student loan",
+        "complaints": 414,
+        "median_words": 168.0,
+        "negative_per_100": 0.764925684235077,
+        "redactions": 11.033816425120772
+      },
+      {
+        "product": "Prepaid card",
+        "complaints": 168,
+        "median_words": 113.0,
+        "negative_per_100": 0.48252516233911,
+        "redactions": 5.625
+      },
+      {
+        "product": "Payday loan",
+        "complaints": 137,
+        "median_words": 90.0,
+        "negative_per_100": 0.9575418391226748,
+        "redactions": 7.072992700729927
+      },
+      {
+        "product": "Money transfers",
+        "complaints": 113,
+        "median_words": 146.0,
+        "negative_per_100": 0.6622784703498433,
+        "redactions": 12.398230088495575
+      },
+      {
+        "product": "Other financial service",
+        "complaints": 23,
+        "median_words": 206.0,
+        "negative_per_100": 0.5294396535651008,
+        "redactions": 10.956521739130435
+      }
+    ],
+    "responses": {
+      "Closed with explanation": 0.7647,
+      "Closed with non-monetary relief": 0.1235,
+      "Closed with monetary relief": 0.0793,
+      "Closed": 0.0255,
+      "Untimely response": 0.007
+    }
+  },
+  "aspect_dictionary": {
+    "Atención al cliente": [
+      "customer service",
+      "representative",
+      "agent",
+      "rude",
+      "hold",
+      "supervisor"
+    ],
+    "Cobros y comisiones": [
+      "fee",
+      "fees",
+      "charge",
+      "charged",
+      "interest",
+      "overdraft"
+    ],
+    "Reporte de crédito": [
+      "credit report",
+      "credit bureau",
+      "equifax",
+      "experian",
+      "transunion",
+      "inquiry"
+    ],
+    "Cobranza de deudas": [
+      "debt",
+      "collection",
+      "collector",
+      "collect"
+    ],
+    "Pagos y transferencias": [
+      "payment",
+      "payments",
+      "transfer",
+      "deposit",
+      "wire"
+    ],
+    "Fraude y robo de identidad": [
+      "fraud",
+      "fraudulent",
+      "identity theft",
+      "unauthorized",
+      "scam"
+    ],
+    "Hipoteca y préstamos": [
+      "mortgage",
+      "loan",
+      "modification",
+      "foreclosure",
+      "escrow"
+    ],
+    "Tarjetas": [
+      "card",
+      "credit card",
+      "debit card"
+    ]
+  },
+  "negative_terms": [
+    "unfair",
+    "illegal",
+    "harass",
+    "harassment",
+    "threat",
+    "refuse",
+    "refused",
+    "error",
+    "wrong",
+    "lied",
+    "mistake",
+    "frustrat",
+    "unacceptable",
+    "deceptive",
+    "dispute",
+    "complain"
+  ],
+  "duration_seconds": 87.56787876099406,
+  "limitations": [
+    "Muestra aleatoria fija de narrativas no repetidas; CFPB censura datos personales con XXXX.",
+    "Tópicos no supervisados: las etiquetas son los términos dominantes, no categorías oficiales.",
+    "El conteo de términos negativos es un léxico simple, no un modelo de sentimiento validado."
+  ],
+  "git": {
+    "commit": "4cb0aaec605278f644a630f6633daaa3395c9acc",
+    "tree_dirty": true
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "code_sha256": {
+    "src/bankshield/models/text_topics.py": "2d0dae0481041c613a9ebe91ec30e0473d976464d0008d8b99591542bf2dd5cc",
+    "scripts/build_text_topics.py": "31478f7e078ef2d8b6c369e0da5604b7918daff987a00a220fc5d4cc957090cd"
+  }
+}
