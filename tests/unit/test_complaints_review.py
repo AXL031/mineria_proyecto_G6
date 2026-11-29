@@ -97,8 +97,8 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(json.loads(json_path.read_text(encoding="utf-8"))["test_rows"], review["test_rows"])
         text = md_path.read_text(encoding="utf-8")
         self.assertIn(MANUAL_MARKER, text)
-        self.assertIn("Pendiente", text)
-        md_path.write_text(text.replace("_Pendiente: registrar tras leer los ejemplos._", "Observación escrita a mano."),
+        self.assertIn("Registrar aquí", text)
+        md_path.write_text(text.replace("_Registrar aquí las observaciones tras leer los ejemplos._", "Observación escrita a mano."),
                            encoding="utf-8")
         write_review(review, json_path, md_path)
         self.assertIn("Observación escrita a mano.", md_path.read_text(encoding="utf-8"))
