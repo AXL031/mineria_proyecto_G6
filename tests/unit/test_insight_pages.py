@@ -20,7 +20,7 @@ from bankshield.insights import write_insight
 from bankshield.models.association_algorithms import compare_algorithms, evaluate_rule
 
 ROOT = Path(__file__).resolve().parents[2]
-PAGES = ["08_asociaciones.py", "09_valor_clientes.py", "10_comunidades.py", "11_topicos.py",
+PAGES = ["00_como_funciona.py", "08_asociaciones.py", "09_valor_clientes.py", "10_comunidades.py", "11_topicos.py",
          "12_modelos.py", "13_explicabilidad.py", "14_monitoreo.py"]
 
 
@@ -89,6 +89,21 @@ class InsightPagesTests(unittest.TestCase):
                 at = AppTest.from_file(str(ROOT / "dashboard/pages" / page), default_timeout=60).run()
                 self.assertFalse(at.exception, f"{page}: {at.exception}")
                 self.assertFalse([e.value for e in at.error], f"{page}: {[e.value for e in at.error]}")
+
+    def test_every_page_has_usage_guide(self):
+        from bankshield.ui import PAGE_GUIDES
+        for page in sorted((ROOT / "dashboard/pages").glob("[01][0-9]_*.py")):
+            if page.name == "00_como_funciona.py":
+                continue
+            content = page.read_text(encoding="utf-8-sig")
+            key = content.split('page_guide("', 1)[1].split('"', 1)[0]
+            self.assertIn(key, PAGE_GUIDES, page.name)
+
+    def test_motion_respects_reduced_motion(self):
+        from bankshield.ui import design_css
+        css = design_css()
+        self.assertIn("bs-rise", css)
+        self.assertLess(css.index("bs-rise"), css.index("@media (prefers-reduced-motion"))
 
     def test_navigation_lists_new_sections(self):
         content = (ROOT / "dashboard/app.py").read_text(encoding="utf-8")
