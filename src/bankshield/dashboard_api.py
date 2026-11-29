@@ -1,0 +1,47 @@
+"""Cliente HTTP común de las páginas del panel para los reportes de cierre."""
+
+import os
+
+import pandas as pd
+import requests
+import streamlit as st
+
+API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
+
+
+def request_json(method, path, **kwargs):
+    """Devuelve el JSON o ``None`` y muestra un mensaje accionable si falla."""
+    try:
+        response = requests.request(method, f"{API_URL}{path}", timeout=60, **kwargs)
+        if response.status_code == 503:
+            detail = response.json().get("detail", "Recurso no preparado.")
+            st.error(f"No disponible: {detail}")
+            return None
+        if response.status_code == 422:
+            st.error("Los datos enviados no cumplen el contrato de entrada.")
+            return None
+        if response.status_code == 404:
+            st.warning("El recurso solicitado no existe.")
+            return None
+        response.raise_for_status()
+        return response.json()
+    except (requests.RequestException, ValueError):
+        st.error("No se pudo consultar la API. Comprueba que está iniciada e inténtalo de nuevo.")
+        return None
+
+
+def insight(name):
+    return request_json("GET", f"/api/insights/{name}")
+
+
+def table(rows, rename=None, round_digits=4):
+    frame = pd.DataFrame(rows)
+    if rename:
+        frame = frame.rename(columns=rename)
+    return frame.round(round_digits) if not frame.empty else frame
+
+
+def generated_caption(report):
+    when = report.get("generated_at_utc", "")[:19].replace("T", " ")
+    commit = (report.get("git") or {}).get("commit", "")
+    st.caption(f"Reporte generado offline el {when} UTC" + (f" · commit {commit[:8]}" if commit else ""))
