@@ -100,6 +100,34 @@
     "report_json": "artifacts/reports/forecast_holt_winters.json",
     "results_markdown": "docs/pronosticos/resultados-holt-winters.md"
   },
+  "arima_evaluation": {
+    "experiment_id": "forecast-arima-v1",
+    "models": {
+      "arima": {"order": [1, 1, 1]}
+    },
+    "report_json": "artifacts/reports/forecast_arima.json"
+  },
+  "extended_model_evaluation": {
+    "experiment_id": "forecast-extended-v1",
+    "models": {
+      "arima_110": {"order": [1, 1, 0]},
+      "arima_011": {"order": [0, 1, 1]},
+      "arimax_110_cycle24": {"order": [1, 1, 0], "cycle_period": 24},
+      "sarima_110_100_24": {"order": [1, 1, 0], "seasonal_order": [1, 0, 0, 24]},
+      "sarima_110_010_24": {"order": [1, 1, 0], "seasonal_order": [0, 1, 0, 24]},
+      "sarimax_110_100_24_cycle24": {
+        "order": [1, 1, 0],
+        "seasonal_order": [1, 0, 0, 24],
+        "cycle_period": 24
+      }
+    },
+    "report_json": "artifacts/reports/forecast_extended.json"
+  },
+  "alternate_origin_evaluation": {
+    "experiment_id": "forecast-extended-alternate-origins-v1",
+    "windows": {"train_start_step": 1, "first_train_end_step": 466, "folds": 6},
+    "report_json": "artifacts/reports/forecast_extended_alternate_origins.json"
+  },
   "monitoring": {
     "experiment_id": "forecast-historical-monitoring-v1",
     "reference_period": {

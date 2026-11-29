@@ -13,10 +13,13 @@ import numpy as np
 import pandas as pd
 
 from bankshield.models.forecast import (
+    arima_forecast,
     holt_winters_forecast,
     naive_forecast,
     seasonal_naive_forecast,
 )
+
+ARIMA_FAMILIES = {"arima", "arimax", "sarima", "sarimax"}
 
 
 def _positive_integer(name: str, value: object) -> int:
@@ -336,6 +339,7 @@ def _configured_models(
         name
         for name in models
         if name not in {"naive", "seasonal_naive"}
+        and name.partition("_")[0] not in ARIMA_FAMILIES
         and not name.startswith("holt_winters")
     }
     if unknown:
@@ -346,6 +350,7 @@ def _configured_models(
         if not isinstance(raw_parameters, Mapping):
             raise ValueError(f"La configuración de {name} debe ser un objeto")
         parameters = dict(raw_parameters)
+        family = name.partition("_")[0]
         if name == "naive":
             unexpected = set(parameters)
         elif name == "seasonal_naive":
@@ -355,6 +360,16 @@ def _configured_models(
             parameters["lag"] = _positive_integer(
                 "seasonal_naive.lag", parameters["lag"]
             )
+        elif family in ARIMA_FAMILIES:
+            required = {"order"}
+            if family.startswith("s"):
+                required.add("seasonal_order")
+            if family.endswith("x"):
+                required.add("cycle_period")
+            missing = required.difference(parameters)
+            if missing:
+                raise ValueError(f"{name} requiere: " + ", ".join(sorted(missing)))
+            unexpected = set(parameters).difference(required)
         elif name.startswith("holt_winters"):
             unexpected = set(parameters).difference(
                 {
@@ -395,6 +410,8 @@ def _forecast_model(
         )
     if name.startswith("holt_winters"):
         return holt_winters_forecast(history, horizon, **parameters)
+    if name.partition("_")[0] in ARIMA_FAMILIES:
+        return arima_forecast(history, horizon, **parameters)
     raise ValueError(f"Modelo no soportado: {name}")
 
 
@@ -424,16 +441,15 @@ def evaluate_forecast_baselines(
         for target in targets:
             history = train[target].to_numpy()
             actual = test[target].to_numpy()
-            predictions = {
-                name: _forecast_model(name, history, window.horizon, parameters)
-                for name, parameters in models.items()
-            }
-            results[target] = {
-                model: {
-                    "metrics": calculate_forecast_metrics(actual, predictions[model])
+            results[target] = {}
+            for name, parameters in models.items():
+                try:
+                    prediction = _forecast_model(name, history, window.horizon, parameters)
+                except ValueError as error:
+                    raise ValueError(f"{window.id}, {target}, {name}: {error}") from error
+                results[target][name] = {
+                    "metrics": calculate_forecast_metrics(actual, prediction)
                 }
-                for model in models
-            }
 
         window_reports.append(
             {
@@ -475,7 +491,10 @@ def evaluate_forecast_baselines(
         "numpy": np.__version__,
         "pandas": pd.__version__,
     }
-    if any(name.startswith("holt_winters") for name in models):
+    if any(
+        name.startswith("holt_winters") or name.partition("_")[0] in ARIMA_FAMILIES
+        for name in models
+    ):
         import statsmodels
 
         versions["statsmodels"] = statsmodels.__version__

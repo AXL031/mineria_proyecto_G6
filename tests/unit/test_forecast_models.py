@@ -1,12 +1,14 @@
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "src"))
 
 from bankshield.models.forecast import (
+    arima_forecast,
     holt_winters_forecast,
     naive_forecast,
     seasonal_naive_forecast,
@@ -86,6 +88,23 @@ class ForecastBaselineTests(unittest.TestCase):
             with self.subTest(call=call):
                 with self.assertRaises(ValueError):
                     call()
+
+    def test_arimax_regressors_continue_the_cycle_after_the_training_cutoff(self):
+        history = [1.0, 2.0, 4.0, 8.0, 10.0]
+        with patch("statsmodels.tsa.arima.model.ARIMA") as arima:
+            fit = arima.return_value.fit.return_value
+            fit.mle_retvals = {"converged": True}
+            fit.forecast.return_value = np.array([0.2, 0.3])
+            result = arima_forecast(history, 2, order=(1, 1, 0), cycle_period=4)
+
+        train_cycle = arima.call_args.kwargs["exog"]
+        future_cycle = fit.forecast.call_args.kwargs["exog"]
+        np.testing.assert_allclose(train_cycle[0], [0, 1], atol=1e-10)
+        np.testing.assert_allclose(train_cycle[-1], [0, 1], atol=1e-10)
+        np.testing.assert_allclose(future_cycle, [[1, 0], [0, -1]], atol=1e-10)
+        self.assertEqual(len(train_cycle), len(history))
+        np.testing.assert_allclose(arima.call_args.args[0], np.array(history) / 10)
+        np.testing.assert_allclose(result, [2, 3])
 
     def test_rejects_invalid_history_and_parameters(self):
         invalid_calls = [
