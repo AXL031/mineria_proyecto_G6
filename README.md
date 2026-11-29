@@ -2,6 +2,21 @@
 
 Demostración académica de minería de datos y analítica financiera del Grupo 6. Las fuentes de transacciones PaySim, crédito y reclamos se analizan por separado: no existe una llave de cliente común.
 
+## Cierre final (semana 16)
+
+La rama `feat/cierre-proyecto` completa la rúbrica de la propuesta: la [matriz rúbrica → evidencia](docs/cierre-final.md) enlaza cada requisito con su código, endpoint y página.
+
+- **Minería de patrones:** Apriori, FP-Growth y ECLAT comparados; RFM, LRFM, CLV, ABC/XYZ con K-Means, jerárquico, DBSCAN y K-Medoids; comunidades Louvain; tópicos NMF/LDA.
+- **Modelos y gobierno:** preparación (outliers, SMOTE/ADASYN, escalado, codificación), colinealidad/VIF, selección, PCA/LDA/QDA, comparación de clasificadores y regresores, SHAP y LIME (`POST /api/explain/*`), deriva PSI/KS, pipeline de reentrenamiento, registro de versiones y auditoría (`GET /api/audit`).
+- **Panel:** 15 páginas en seis secciones; las nuevas leen `GET /api/insights/{nombre}`.
+- **Despliegue:** `Dockerfile`, `docker-compose.yml` y [guía de despliegue](docs/despliegue.md) (Railway recomendado).
+
+```powershell
+.venv-pruebas/Scripts/python.exe scripts/prepare_demo.py --scope full
+.venv-pruebas/Scripts/python.exe scripts/build_insights.py
+powershell -ExecutionPolicy Bypass -File scripts/start_demo.ps1
+```
+
 ## Cierre hasta semana 13
 
 El cierre se desarrolla en la rama `cierre-semana-13`. Incluye asociaciones descubiertas, regresión numérica y comparación de clustering, series y grafos, además de los seis módulos existentes. Los modelos se preparan offline y la API/panel solo consulta los artefactos.
