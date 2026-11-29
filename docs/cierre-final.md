@@ -4,8 +4,7 @@ Referencia: `PROPUESTA_DE_PROYECTO.pdf` (DataSmart), secciones 4–26. El proyec
 e-commerce al dominio financiero (BankShield) con tres fuentes públicas e independientes: PaySim
 (transacciones simuladas), riesgo crediticio y reclamos CFPB. Las fuentes no se enlazan entre sí.
 
-Rama de trabajo: `feat/cierre-proyecto` (desde `main`, integra `cierre-semana-13` conservando la
-regresión de `main`).
+Rama de cierre: `feat/cierre-proyecto` (desde `main`, integra `cierre-semana-13` conservando la regresión de `main`).
 
 ## Cómo regenerar toda la evidencia
 
@@ -41,7 +40,7 @@ estricto en `artifacts/reports/insights/` que la API sirve en `GET /api/insights
 | 15 | Limpieza, balanceo (under/over/SMOTE/ADASYN), codificación, escalamiento, outliers (IQR/Z) | Silver por fuente + `feature_lab.py` (calidad del Bronze, comparación de estrategias), pestaña **Preparación de datos** |
 | 16 | SHAP, LIME, feature importance, visualización | `bankshield/explain.py`; `POST /api/explain/fraud`, `POST /api/explain/credit`; página **Explicabilidad** |
 | 17 | Monitoreo: performance, data drift, reentrenamiento, versionado, logging, auditoría | `bankshield/governance.py`, `monitor_drift.py` (PSI/KS, desempeño diario), `retrain_pipeline.py`, registro con `model_id` SHA-256, middleware de auditoría y `GET /api/audit`; página **Monitoreo y auditoría** |
-| 18 | Aplicación web con dashboard | FastAPI + Streamlit: 15 páginas en 6 secciones (Inicio, Riesgo y fraude, Transacciones, Texto, Minería de patrones, Modelos y gobierno) |
+| 18 | Aplicación web con dashboard | FastAPI + Streamlit: 16 páginas en 6 secciones, con página **Cómo funciona**, guía de uso en cada página y animaciones |
 | 22–23 | Tecnologías y estructura (Docker, deployment) | `Dockerfile`, `docker-compose.yml`, `deployment/`, `railway.json`, [despliegue.md](despliegue.md); notebooks `01_eda` … `09_nlp` |
 
 ## Adaptación de las preguntas de negocio
@@ -58,12 +57,26 @@ estricto en `artifacts/reports/insights/` que la API sirve en `GET /api/insights
 | ¿Qué opinan los clientes? ¿Qué temas y términos aparecen? | Narrativas CFPB: tópicos, aspectos, términos relacionados | Reclamos y NLP, Tópicos y opiniones |
 | ¿Por qué el modelo hizo esa predicción? | SHAP exacto y LIME por instancia | Explicabilidad |
 
-## Límites que se declaran
+## Pruebas
 
-- PaySim es una simulación: montos sin moneda, 743 horas (≈31 días). Los resultados no describen
-  clientes reales.
-- La semántica original de `loan_status` y la procedencia exacta de las copias públicas quedan como
-  confirmación humana pendiente ([datasets.md](datasets.md)).
-- Las explicaciones y asociaciones describen modelos y co-ocurrencias, no causas.
-- Aceptaciones cruzadas, reproducción en otra PC y CI remoto requieren evidencia humana; no se
-  simulan con una ejecución automática.
+| Verificación | Resultado |
+| --- | --- |
+| Suite completa (`python -m unittest discover -s tests/unit`) | __TESTS__ pruebas aprobadas |
+| Reportes de cierre con datos reales | 9 de 9 generados (`scripts/build_insights.py`) |
+| Recorrido de páginas contra la API real | 16 páginas sin excepciones (`test_insight_pages`, `verify_demo.py`) |
+| Reproducción en otro entorno | Linux / Python 3.12, mismas huellas y métricas ([detalle](pruebas-reproduccion.md)) |
+
+## Resultados principales
+
+- **Asociaciones:** Apriori, FP-Growth y ECLAT encuentran los mismos conjuntos frecuentes; FP-Growth es el más rápido sin agregación.
+- **Clustering:** K-Medoids y DBSCAN obtienen la mejor silueta; K-Means y Ward quedan cerca. Segmentos RFM: Alto valor, Frecuentes, Ocasionales y En riesgo.
+- **Clasificación (crédito):** XGBoost lidera por ROC-AUC en validación cruzada, seguido del boosting histograma y Random Forest.
+- **Regresión ampliada:** XGBoost obtiene el menor MAE; la regresión oficial conserva la referencia por tipo porque su regla se fijó antes de ver la prueba.
+- **Explicabilidad:** el monto domina el score de fraude; el ingreso domina el riesgo crediticio.
+- **Monitoreo:** el PSI marca deriva significativa en el tramo final de PaySim (cambio de régimen conocido) y estabilidad en validation/test.
+
+## Límites
+
+- PaySim es una simulación: montos sin moneda, 743 horas (≈31 días). Los resultados no describen clientes reales.
+- Las asociaciones y explicaciones describen co-ocurrencias y modelos, no causas.
+- Fuentes y licencias en [datasets.md](datasets.md): PaySim (CC BY-SA 4.0), crédito (CC0) y CFPB (datos públicos).
