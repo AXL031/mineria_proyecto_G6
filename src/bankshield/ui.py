@@ -75,7 +75,7 @@ def configure_page(*, page_title: str, page_icon: str = "\U0001F6E1", **kwargs) 
     st.markdown(design_css(st.context.theme.type == "dark"), unsafe_allow_html=True)
 
 
-def design_css(dark: bool = False) -> str:
+def _base_css(dark: bool = False) -> str:
     """Hoja de estilos del design system; ``dark`` ajusta superficies y texto."""
     surface, surface_alt, text, muted, stroke, tint = (
         ("#1F2023", "#2A2B2F", "#E8EAED", "#9AA0A6", "#3C4043", "0.16") if dark else
@@ -354,6 +354,179 @@ button:focus-visible, [role='tab']:focus-visible, a:focus-visible {{
 }}
 </style>
 """
+
+
+MOTION_CSS = """
+/* ===== Movimiento y retroalimentación (UX) ===== */
+@keyframes bs-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes bs-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes bs-pop { 0% { opacity: 0; transform: scale(0.94); } 60% { opacity: 1; transform: scale(1.02); } 100% { transform: scale(1); } }
+@keyframes bs-slide { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: none; } }
+@keyframes bs-breathe { from { background-position: 0% 0%, 0% 100%, 0 0; } to { background-position: 100% 30%, 30% 70%, 0 0; } }
+@keyframes bs-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(66,133,244,0.35); } 50% { box-shadow: 0 0 0 8px rgba(66,133,244,0); } }
+
+/* Aparición escalonada de los bloques de la página */
+[data-testid='stMainBlockContainer'] [data-testid='stVerticalBlock'] > [data-testid='stElementContainer'],
+[data-testid='stMainBlockContainer'] [data-testid='stVerticalBlock'] > [data-testid='stHorizontalBlock'],
+[data-testid='stMainBlockContainer'] [data-testid='stVerticalBlock'] > [data-testid='stLayoutWrapper'] {
+  animation: bs-rise 460ms var(--ease) both;
+}
+""" + "".join(
+    f"[data-testid='stMainBlockContainer'] [data-testid='stVerticalBlock'] > :nth-child({i}) {{ animation-delay: {i * 45}ms; }}\n"
+    for i in range(1, 16)
+) + """
+[data-testid='stMetric'] { animation: bs-pop 520ms var(--ease) both; }
+[data-testid='stColumn']:nth-child(2) [data-testid='stMetric'] { animation-delay: 70ms; }
+[data-testid='stColumn']:nth-child(3) [data-testid='stMetric'] { animation-delay: 140ms; }
+[data-testid='stColumn']:nth-child(4) [data-testid='stMetric'] { animation-delay: 210ms; }
+[data-testid='stMetricValue'] { transition: color 0.3s ease; }
+[data-testid='stMetric']:hover [data-testid='stMetricValue'] { color: var(--brand-blue); }
+
+/* Pestañas, expanders, avisos y gráficos */
+[role='tabpanel'] { animation: bs-fade 380ms var(--ease) both; }
+[data-testid='stExpander'] details > summary { transition: color 0.25s ease; }
+[data-testid='stExpander'] details > summary:hover { color: var(--brand-blue); }
+[data-testid='stExpander'] details[open] > summary + div { animation: bs-rise 320ms var(--ease) both; }
+[data-testid='stAlertContainer'], .bs-notice { animation: bs-slide 420ms var(--ease) both; }
+[data-testid='stVegaLiteChart'], [data-testid='stArrowVegaLiteChart'], [data-testid='stDataFrame'] { animation: bs-fade 600ms ease both; }
+[data-testid='stDataFrame']:hover { box-shadow: var(--shadow-raised); }
+
+/* Menú lateral: el enlace se desplaza al pasar el cursor */
+[data-testid='stSidebarNavLink'] { transition: transform 0.25s var(--ease), background-color 0.3s ease-in-out; }
+[data-testid='stSidebarNavLink']:hover { transform: translateX(4px); }
+
+/* Hero con degradado que respira y tarjetas con icono animado */
+.bs-hero { background-size: 160% 160%, 160% 160%, auto; animation: bs-enter 420ms var(--ease) both, bs-breathe 14s ease-in-out infinite alternate; }
+.bs-module-icon { transition: transform 0.35s var(--ease); }
+.bs-module:hover .bs-module-icon { transform: rotate(-6deg) scale(1.08); }
+.bs-module:hover h4 { color: var(--brand-blue); }
+
+/* Guía de uso de cada página */
+.bs-guide {
+  border: 1px solid var(--stroke); border-radius: var(--radius-sm); background: var(--surface);
+  box-shadow: var(--shadow-material); margin: 0.2rem 0 1.2rem; overflow: hidden;
+}
+.bs-guide > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.55rem;
+  padding: 0.75rem 1rem; font-weight: 600; color: var(--brand-blue);
+  background: rgba(66,133,244,var(--tint)); transition: background-color 0.3s ease;
+}
+.bs-guide > summary::-webkit-details-marker { display: none; }
+.bs-guide > summary:hover { background: rgba(66,133,244,calc(var(--tint) * 1.8)); }
+.bs-guide > summary .bs-guide-chevron { margin-left: auto; transition: transform 0.3s var(--ease); }
+.bs-guide[open] > summary .bs-guide-chevron { transform: rotate(180deg); }
+.bs-guide ol { list-style: none; margin: 0; padding: 0.9rem 1rem 0.4rem; display: grid; gap: 0.6rem; }
+.bs-guide li { display: flex; gap: 0.75rem; align-items: flex-start; animation: bs-rise 380ms var(--ease) both; }
+.bs-guide li:nth-child(2) { animation-delay: 60ms; } .bs-guide li:nth-child(3) { animation-delay: 120ms; }
+.bs-guide li:nth-child(4) { animation-delay: 180ms; } .bs-guide li:nth-child(5) { animation-delay: 240ms; }
+.bs-step {
+  flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 0.8rem; font-weight: 700; color: var(--white); background-image: var(--gradient-brand);
+}
+.bs-guide-tip { padding: 0 1rem 0.9rem 3.3rem; color: var(--muted); font-size: 0.9rem; }
+
+/* Estado de la API en la barra lateral */
+.bs-live { display: inline-flex; align-items: center; gap: 0.45rem; font-size: 0.8rem; color: var(--muted); }
+.bs-live-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--brand-green); animation: bs-pulse 2s infinite; }
+.bs-live[data-state='off'] .bs-live-dot { background: var(--brand-red); animation: none; }
+"""
+
+
+def design_css(dark: bool = False) -> str:
+    """Hoja de estilos del design system con movimiento; ``dark`` ajusta superficies y texto."""
+    base = _base_css(dark)
+    head, _, tail = base.rpartition("</style>")
+    # Las animaciones respetan la preferencia de movimiento reducido (regla al final de la hoja base).
+    reduced = head.rfind("@media (prefers-reduced-motion")
+    if reduced != -1:
+        head = head[:reduced] + MOTION_CSS + head[reduced:]
+    else:
+        head = head + MOTION_CSS
+    return head + "</style>" + tail
+
+
+PAGE_GUIDES: dict[str, dict] = {
+    "inicio": {"steps": ["Recorre la sección «Cómo funciona» para entender el flujo de datos de punta a punta.",
+                         "Elige un módulo en el menú lateral: están agrupados por tema.",
+                         "En cada página abre esta guía para saber qué mirar primero."]},
+    "fraude": {"steps": ["Ingresa tipo, monto y saldo previo de una operación y pulsa evaluar.",
+                         "Compara el score con el umbral: por encima, la operación se marca como alerta.",
+                         "Revisa métricas del modelo y las asociaciones descubiertas más abajo.",
+                         "Para saber por qué, usa la página Explicabilidad con los mismos datos."]},
+    "credito": {"steps": ["Completa los datos de la solicitud (edad, ingreso, monto, propósito).",
+                          "Lee la probabilidad calibrada de impago y si supera el umbral.",
+                          "Mira los factores que más suben o bajan el riesgo de esa solicitud."]},
+    "regresion": {"steps": ["Elige el tipo de operación y el saldo previo.",
+                            "Obtén el monto estimado y el modelo que lo produce.",
+                            "Compara candidatos en validation, test y stress en la tabla."]},
+    "redes": {"steps": ["Revisa las métricas globales de la red en la primera pestaña.",
+                        "Busca una cuenta para ver su subgrafo interactivo.",
+                        "Explora patrones de abanico y concentración, y el ranking por PageRank.",
+                        "La última pestaña compara la red contra una referencia por volumen."]},
+    "pronosticos": {"steps": ["Elige el objetivo: cantidad de operaciones o monto.",
+                              "Observa la proyección futura junto al backtesting histórico.",
+                              "Compara Naive, estacional, Holt-Winters y ARIMA/SARIMA por error.",
+                              "Revisa el monitoreo del cambio del tramo final."]},
+    "segmentos": {"steps": ["Lee cuántos grupos se eligieron y su calidad (silueta, estabilidad).",
+                            "Compara los perfiles de cada segmento.",
+                            "Abre un segmento para ver sus cuentas."]},
+    "reclamos": {"steps": ["Escribe o pega la narrativa de un reclamo en inglés.",
+                           "Mira el producto sugerido y la confianza del modelo.",
+                           "Explora tendencias, evaluación y ejemplos de errores."]},
+    "topicos": {"steps": ["Compara NMF y LDA por coherencia y diversidad.",
+                          "Elige un modelo y recorre sus tópicos y productos dominantes.",
+                          "Consulta términos relacionados y aspectos mencionados por los clientes."]},
+    "asociaciones": {"steps": ["Verifica que los tres algoritmos encuentran los mismos conjuntos.",
+                               "Compara el tiempo de cada uno con y sin agregación de cestas.",
+                               "Lee las reglas con mayor lift y las que terminan en fraude."]},
+    "valor": {"steps": ["Empieza por los segmentos RFM y su participación.",
+                        "Revisa la matriz ABC × XYZ para valor y estabilidad.",
+                        "Compara los cuatro algoritmos de clustering y visualiza sus grupos.",
+                        "Consulta las cuentas con mayor CLV estimado."]},
+    "comunidades": {"steps": ["Lee cuántas comunidades encuentra Louvain y su modularidad.",
+                              "Abre cada comunidad para ver productos, problemas y empresas.",
+                              "Activa la red interactiva para explorarla con el ratón."]},
+    "modelos": {"steps": ["Preparación: calidad del dato, outliers y estrategias de balanceo.",
+                          "Ingeniería de características: colinealidad, selección y reducción de dimensión.",
+                          "Comparación: clasificadores y regresores con la misma partición.",
+                          "Registro: versión (SHA-256) de cada modelo en uso."]},
+    "explicabilidad": {"steps": ["Elige fraude o crédito e ingresa un caso.",
+                                 "SHAP reparte la predicción entre las variables: rojo sube el riesgo, verde lo baja.",
+                                 "LIME confirma la dirección con un modelo local.",
+                                 "La pestaña global muestra qué variables pesan más en general."]},
+    "monitoreo": {"steps": ["Deriva: compara las distribuciones nuevas contra train (PSI y KS).",
+                            "Desempeño: sigue el modelo de fraude día a día y la decisión de reentrenar.",
+                            "Auditoría: revisa las últimas llamadas a la API y su latencia."]},
+}
+
+
+def page_guide(page: str, *, tip: str | None = None, open_: bool = False) -> None:
+    """Guía plegable «¿Cómo usar esta página?» con pasos numerados y animados."""
+    guide = PAGE_GUIDES.get(page)
+    if not guide:
+        return
+    items = "".join(f'<li><span class="bs-step">{n}</span><div>{escape(step)}</div></li>'
+                    for n, step in enumerate(guide["steps"], 1))
+    tip_html = f'<div class="bs-guide-tip">{escape(tip)}</div>' if tip else ""
+    chevron = ('<svg class="bs-guide-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" '
+               'stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>')
+    st.markdown(f'<details class="bs-guide"{" open" if open_ else ""}><summary>{icon("info", 16)}'
+                f'¿Cómo usar esta página?{chevron}</summary><ol>{items}</ol>{tip_html}</details>',
+                unsafe_allow_html=True)
+
+
+def nav_link(page: str, label: str, icon_name: str | None = None) -> None:
+    """Enlace a otra página; si la página se ejecuta sola (sin menú) muestra solo el texto."""
+    try:
+        st.page_link(page, label=label, icon=icon_name)
+    except st.errors.StreamlitAPIException:
+        st.markdown(f"**{label}**")
+
+
+def live_badge(online: bool) -> str:
+    state = "on" if online else "off"
+    text = "API en línea" if online else "API sin conexión"
+    return f'<span class="bs-live" data-state="{state}"><span class="bs-live-dot"></span>{text}</span>'
 
 
 def _hero_visual() -> str:
