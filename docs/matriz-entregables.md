@@ -26,6 +26,19 @@ Rama de cierre: `cierre-semana-13`. Responsables académicos según el plan orig
 | S13-04 / 13 | Regresión | Desarrollado y ejecutado en el cierre | Sevan, SEV-01. | Rhamses contrato/evaluación; Gerardo reproducción; Angel integración. | `train_regression.py`; [métricas reales](regresion/resultados-modelo.md), `/api/regression/*`, página 07. | Mediana por tipo gana en validation; stress separado; no es una alerta ni recomendación de crédito. |
 | S13-05 / 13 | Evaluación comparativa | Desarrollado: métricas equivalentes por tarea | Cada dueño; Angel consolida ANG-03. | Sevan–Gerardo: coherencia; revisores de cada módulo. | [Síntesis generada](evaluacion-comparativa.md), JSON académico y huellas de reportes. | No comparar métricas de tareas/poblaciones distintas; aceptación humana pendiente. |
 
+## Semana 16 — producto final
+
+| ID / semana | Requisito | Estado técnico | Evidencia |
+| --- | --- | --- | --- |
+| S16-01 / 16 | Aplicación web | Desarrollado | FastAPI + Streamlit, 15 páginas; `Dockerfile`, `docker-compose.yml`, [despliegue](despliegue.md). |
+| S16-02 / 16 | Dashboard | Desarrollado | Secciones Minería de patrones y Modelos y gobierno; portada con todos los módulos. |
+| S16-03 / 16 | Clasificación | Desarrollado y comparado | Fraude y crédito; comparación de clasificadores con CV en [cierre final](cierre-final.md). |
+| S16-04 / 16 | Minería de textos | Desarrollado | Clasificador de producto + tópicos NMF/LDA, términos relacionados y aspectos. |
+| S16-05 / 16 | Explicabilidad | Desarrollado | SHAP exacto, LIME, permutación; `POST /api/explain/fraud` y `/credit`. |
+| S16-06 / 16 | Monitoreo | Desarrollado | Deriva PSI/KS, desempeño diario, reentrenamiento, registro y auditoría ([operación](monitoreo-y-mantenimiento.md)). |
+| S16-07 / 16 | Documentación | Desarrollado | [Cierre final](cierre-final.md), notebooks `01_eda`–`09_nlp`, guías de despliegue y monitoreo. |
+| S16-08 / 16 | Presentación y sustentación | Pendiente humano | Preparar con el panel y la matriz; no se genera automáticamente. |
+
 ## Verificación integral
 
 `prepare_demo.py --scope full` prepara dependencias y artefactos; `verify_demo.py --profile full` exige asociaciones, regresión y comparación de grafos, además de los seis módulos originales. El verificador usa HTTP y AppTest con controles identificados por etiqueta/key. Publica un reporte incluso ante fallo y marca el historial P2 como `skipped_optional` si no se exige.
@@ -34,4 +47,4 @@ Los comandos, resultados finales y pendientes se consolidan en [cierre-semana13.
 
 ## Fuera de este cierre académico
 
-Semana 16 incluye web/dashboard, clasificación, NLP, explicabilidad, monitoreo, documentación final y sustentación. Varios módulos ya están adelantados. GER-02 (historial de desempeño) y Docker siguen como mejoras P2 del plan; no se declaran implementados. Una segunda persona/PC y aceptaciones humanas no se simulan mediante una ejecución automática.
+Semana 16 quedó cubierta en la tabla anterior (rama `feat/cierre-proyecto`). El historial de desempeño se resuelve con el monitoreo diario de `monitor_drift.py` y el registro de versiones; Docker/Compose está disponible. Una segunda persona/PC y aceptaciones humanas no se simulan mediante una ejecución automática.
