@@ -5,10 +5,11 @@ import pandas as pd
 import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, table
-from bankshield.ui import configure_page
+from bankshield.ui import configure_page, page_guide
 
 configure_page(page_title="Tópicos | BankShield", page_icon=":material/topic:", layout="wide")
 st.title("Minería de textos: tópicos y opiniones")
+page_guide("topicos")
 st.caption("¿Qué temas aparecen con mayor frecuencia? ¿Qué términos se relacionan? ¿Cómo son las opiniones de los clientes?")
 
 report = insight("text_topics")

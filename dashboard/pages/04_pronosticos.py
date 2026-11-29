@@ -6,12 +6,13 @@ import altair as alt
 import pandas as pd
 import requests
 import streamlit as st
-from bankshield.ui import configure_page
+from bankshield.ui import configure_page, page_guide
 
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
 configure_page(page_title="Pronósticos | BankShield", page_icon="📈", layout="wide")
 st.title("Pronósticos y monitoreo transaccional")
+page_guide("pronosticos")
 st.caption("Demostración académica sobre horas simuladas de PaySim.")
 
 

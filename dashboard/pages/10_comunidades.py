@@ -8,10 +8,11 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from bankshield.dashboard_api import generated_caption, insight, table
-from bankshield.ui import configure_page
+from bankshield.ui import configure_page, page_guide
 
 configure_page(page_title="Comunidades | BankShield", page_icon=":material/groups:", layout="wide")
 st.title("Comunidades y relaciones")
+page_guide("comunidades")
 st.caption("¿Qué productos, problemas y empresas están fuertemente conectados? ¿Qué comunidades aparecen?")
 
 report = insight("graph_communities")

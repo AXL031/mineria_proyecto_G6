@@ -11,7 +11,7 @@ import pandas as pd
 from pyvis.network import Network
 import requests
 import streamlit as st
-from bankshield.ui import chips, configure_page, page_header, status_notice
+from bankshield.ui import chips, configure_page, page_header, status_notice, page_guide
 import streamlit.components.v1 as components
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
@@ -34,6 +34,7 @@ page_header(
         ("network", "Consultas acotadas por muestra", "green"),
     ),
 )
+page_guide("redes")
 
 
 # ---------------------------------------------------------------

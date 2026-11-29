@@ -5,11 +5,12 @@ import os
 import pandas as pd
 import requests
 import streamlit as st
-from bankshield.ui import configure_page, status_notice
+from bankshield.ui import configure_page, page_guide, status_notice
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
 configure_page(page_title="Reclamos | BankShield", page_icon="🗣", layout="wide")
 st.title("Reclamos y clasificación de producto")
+page_guide("reclamos")
 st.caption("Narrativas públicas de CFPB. El modelo se entrenó con textos en inglés.")
 st.info("El producto sugerido describe el tema del texto. Las puntuaciones no están calibradas y no predicen la resolución del reclamo.")
 
@@ -64,7 +65,7 @@ if st.button("Consultar evaluación"):
 evaluation = st.session_state.get("complaints_evaluation")
 if evaluation:
     st.dataframe(pd.DataFrame([{"Modelo": key, "Macro-F1": value["macro_f1"], "Exactitud": value["accuracy"], "Top-3": value["top3_accuracy"]} for key, value in evaluation["test"].items()]), hide_index=True)
-    st.caption("Prueba temporal independiente; solo narrativas publicadas. La revisión humana cruzada sigue pendiente.")
+    st.caption("Prueba temporal independiente; solo narrativas publicadas. La lectura de errores está documentada en docs/reclamos/revision-ejemplos.md.")
 if st.button("Consultar ejemplos de prueba"):
     st.session_state["complaints_examples"] = call_api("examples")
 examples = st.session_state.get("complaints_examples")

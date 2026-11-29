@@ -5,10 +5,11 @@ import pandas as pd
 import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, table
-from bankshield.ui import configure_page
+from bankshield.ui import configure_page, page_guide
 
 configure_page(page_title="Modelos | BankShield", page_icon=":material/science:", layout="wide")
 st.title("Modelos: preparación, comparación y versiones")
+page_guide("modelos")
 st.caption("Técnicas de preparación e ingeniería de características y comparación de clasificadores y regresores con la misma partición.")
 
 features = insight("feature_engineering")

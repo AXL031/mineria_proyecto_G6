@@ -5,11 +5,12 @@ import os
 import pandas as pd
 import requests
 import streamlit as st
-from bankshield.ui import configure_page, status_notice
+from bankshield.ui import configure_page, page_guide, status_notice
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
 configure_page(page_title="Crédito | BankShield", page_icon="💳", layout="wide")
 st.title("Riesgo crediticio")
+page_guide("credito")
 st.caption("Demostración académica sobre un dataset público de solicitudes de préstamo.")
 st.info("La clase positiva es un impago **asumido**: el significado de `loan_status` no está confirmado por la "
         "fuente. La probabilidad está calibrada con datos históricos, pero no define un monto ni un límite "

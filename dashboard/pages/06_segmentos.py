@@ -1,4 +1,4 @@
-﻿"""Vista de segmentos que consume exclusivamente la API de BankShield.
+"""Vista de segmentos que consume exclusivamente la API de BankShield.
 
 Los resultados provienen de los artefactos generados por
 ``scripts/segment_transactions.py``. El agrupamiento no usa la etiqueta de
@@ -10,12 +10,13 @@ import os
 import pandas as pd
 import requests
 import streamlit as st
-from bankshield.ui import configure_page
+from bankshield.ui import configure_page, page_guide
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
 
 configure_page(page_title="Segmentos | BankShield", page_icon="🧩", layout="wide")
 st.title("Segmentos de cuentas destino")
+page_guide("segmentos")
 st.caption("Agrupamiento de cuentas reincidentes (>= 10 transacciones recibidas) sobre PaySim.")
 st.info(
     "El agrupamiento no usa la etiqueta de fraude: `fraud_rate` se muestra solo "

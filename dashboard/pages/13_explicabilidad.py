@@ -5,10 +5,11 @@ import pandas as pd
 import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, request_json
-from bankshield.ui import configure_page
+from bankshield.ui import configure_page, page_guide
 
 configure_page(page_title="Explicabilidad | BankShield", page_icon=":material/psychology:", layout="wide")
 st.title("Explicabilidad de los modelos")
+page_guide("explicabilidad")
 st.caption("No solo qué predice el modelo, sino por qué. Las explicaciones describen el modelo; no son causas del fraude o del impago.")
 
 report = insight("explainability")

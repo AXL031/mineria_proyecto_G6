@@ -5,10 +5,11 @@ import pandas as pd
 import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, table
-from bankshield.ui import configure_page
+from bankshield.ui import configure_page, page_guide
 
 configure_page(page_title="Asociaciones | BankShield", page_icon=":material/link:", layout="wide")
 st.title("Reglas de asociación: Apriori, FP-Growth y ECLAT")
+page_guide("asociaciones")
 st.caption("¿Qué condiciones de una operación aparecen juntas? Cestas de ítems discretos de D1 (PaySim), minadas en train y medidas en test.")
 st.info("Las reglas son asociaciones históricas en datos simulados: no son causas ni reglas de decisión.")
 

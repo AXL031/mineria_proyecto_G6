@@ -5,10 +5,11 @@ import pandas as pd
 import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, request_json
-from bankshield.ui import configure_page, status_notice
+from bankshield.ui import configure_page, page_guide, status_notice
 
 configure_page(page_title="Monitoreo | BankShield", page_icon=":material/monitoring:", layout="wide")
 st.title("Monitoreo, mantenimiento y auditoría")
+page_guide("monitoreo")
 st.caption("Datos nuevos → pipeline → modelo → predicción → monitoreo → ¿deriva? → reentrenamiento → nueva versión.")
 
 drift = insight("drift")

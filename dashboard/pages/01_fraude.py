@@ -5,11 +5,12 @@ import os
 import pandas as pd
 import requests
 import streamlit as st
-from bankshield.ui import configure_page, status_notice
+from bankshield.ui import configure_page, page_guide, status_notice
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
 configure_page(page_title="Fraude | BankShield", page_icon="🛡", layout="wide")
 st.title("Detección de fraude")
+page_guide("fraude")
 st.caption("Demostración sobre transacciones simuladas de PaySim.")
 st.info("El score no es una probabilidad calibrada. La alerta usa el umbral elegido en validación; los montos no tienen una moneda verificada.")
 st.caption("El saldo anterior debe estar disponible antes de ejecutar la operación. Si no se dispone de él, este modelo no aplica; no sustituirlo por el saldo posterior ni inventar un valor.")

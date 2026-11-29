@@ -5,12 +5,13 @@ import os
 import pandas as pd
 import requests
 import streamlit as st
-from bankshield.ui import configure_page
+from bankshield.ui import configure_page, page_guide
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
 TYPES = ["PAYMENT", "TRANSFER", "CASH_OUT", "DEBIT", "CASH_IN"]
 configure_page(page_title="Regresión | BankShield", page_icon="📈", layout="wide")
 st.title("Estimación del monto transaccional")
+page_guide("regresion")
 st.caption("Demostración académica sobre PaySim, un conjunto de datos simulado.")
 st.info("Estima `amount` a partir del tipo de operación y del saldo previo del origen. No es una alerta de "
         "fraude ni un límite de crédito, no tiene moneda real y no incluye intervalos de confianza. "
