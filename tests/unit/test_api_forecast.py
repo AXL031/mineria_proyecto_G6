@@ -103,6 +103,11 @@ class ForecastAPITests(unittest.TestCase):
             "schema_version": 1, "source_sha256": "test-data", "cutoff_step": 199,
             "order": [1, 1, 0], "seasonal_order": [1, 0, 0, 24],
             "predictions": {"transaction_count": [123.0, 124.0], "total_amount": [500.0, 600.0]},
+            "backtest": {
+                "window": {"id": "W04", "train_start_step": 1, "train_end_step": 197,
+                           "test_start_step": 198, "test_end_step": 199},
+                "predictions": {"total_amount": [1980.0, 1970.0]},
+            },
         }
         self.app.dependency_overrides[get_comparison_report] = lambda: artifact
         with TestClient(self.app) as client:
@@ -115,6 +120,18 @@ class ForecastAPITests(unittest.TestCase):
                 {"step": 200, "naive": 1990.0, "sarima": 500.0},
                 {"step": 201, "naive": 1990.0, "sarima": 600.0},
             ])
+            self.assertNotIn("backtest", body)
+            response = client.get("/api/forecast/comparison", params={
+                "target": "total_amount", "horizon": 2, "include_backtest": True,
+            })
+            self.assertEqual(response.status_code, 200)
+            backtest = response.json()["backtest"]
+            self.assertEqual((backtest["cutoff_step"], backtest["start_step"], backtest["end_step"]), (197, 198, 199))
+            self.assertEqual(backtest["points"], [
+                {"step": 198, "observed": 1980.0, "naive": 1970.0, "sarima": 1980.0},
+                {"step": 199, "observed": 1990.0, "naive": 1970.0, "sarima": 1970.0},
+            ])
+            self.assertEqual(backtest["mae"], {"naive": 15.0, "sarima": 10.0})
             artifact["source_sha256"] = "old-data"
             self.assertEqual(client.get("/api/forecast/comparison?horizon=2").status_code, 503)
 

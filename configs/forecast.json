@@ -131,6 +131,7 @@
   "demo_comparison": {
     "model": "sarima_110_100_24",
     "horizon": 168,
+    "backtest_window": "W04",
     "report_json": "artifacts/reports/forecast_comparison.json"
   },
   "monitoring": {

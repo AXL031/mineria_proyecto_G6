@@ -35,7 +35,7 @@ def call_api(endpoint: str, params: dict | None = None):
         return None
 
 
-def projection_chart(history, prediction, *, color, x_domain, y_domain, y_title):
+def projection_chart(history, prediction, *, color, cutoff, x_domain, y_domain, y_title):
     x = alt.X("step:Q", title="Hora simulada", scale=alt.Scale(domain=x_domain, nice=False),
               axis=alt.Axis(format="d", tickMinStep=1))
     y = alt.Y("value:Q", title=y_title, scale=alt.Scale(domain=y_domain, nice=False),
@@ -45,10 +45,18 @@ def projection_chart(history, prediction, *, color, x_domain, y_domain, y_title)
                            alt.Tooltip("value:Q", title="Observado", format=",.2f")],
     )
     projected = alt.Chart(prediction).mark_line(color=color, strokeWidth=2.5, point=True).encode(
-        x=x, y=y, tooltip=[alt.Tooltip("step:Q", title="Paso", format="d"),
-                           alt.Tooltip("value:Q", title="Pronóstico", format=",.2f")],
+        x=x, y=y,
+        strokeDash=alt.StrokeDash("segment:N", legend=None, scale=alt.Scale(
+            domain=["Pronóstico histórico", "Proyección futura"], range=[[6, 4], [1, 0]],
+        )),
+        tooltip=[alt.Tooltip("step:Q", title="Paso", format="d"),
+                 alt.Tooltip("segment:N", title="Tramo"),
+                 alt.Tooltip("value:Q", title="Pronóstico", format=",.2f")],
     )
-    return (observed + projected).properties(height=280)
+    boundary = alt.Chart(pd.DataFrame({"step": [cutoff + 0.5]})).mark_rule(
+        color="#94a3b8", opacity=0.65, strokeDash=[2, 4],
+    ).encode(x=x)
+    return (boundary + observed + projected).properties(height=280)
 
 
 left, middle, right = st.columns(3)
@@ -65,11 +73,21 @@ history_steps = right.slider(
 )
 
 parameters = {"target": target, "horizon": horizon, "history_steps": history_steps}
-if st.button("Generar proyección", type="primary"):
-    st.session_state["forecast_comparison"] = call_api("comparison", parameters)
+generate = st.button("Generar proyección", type="primary")
+if generate:
+    st.session_state["forecast_comparison"] = call_api("comparison", {**parameters, "include_backtest": True})
     st.session_state["forecast_comparison_parameters"] = parameters
 
 projection = st.session_state.get("forecast_comparison")
+if projection is not None and not (isinstance(projection, dict) and projection.get("backtest")):
+    st.session_state.pop("forecast_comparison", None)
+    st.session_state.pop("forecast_comparison_parameters", None)
+    projection = None
+    if generate:
+        st.error("La API devolvió una proyección sin evaluación histórica. Reinicia BankShield y vuelve a generarla.")
+    else:
+        st.info("La proyección guardada es de una versión anterior. Pulsa Generar proyección para actualizarla.")
+
 if projection:
     if st.session_state.get("forecast_comparison_parameters") != parameters:
         st.warning(
@@ -79,20 +97,29 @@ if projection:
     metrics = st.columns(3)
     value_format = ",.0f" if projection["target"] == "transaction_count" else ",.2f"
     metrics[0].metric(
-        "Último valor observado",
+        "Valor al corte operativo",
         format(projection["last_observed_value"], value_format),
     )
     metrics[1].metric("Corte operativo", projection["cutoff_step"])
     metrics[2].metric("Horizonte", f"{projection['horizon']} h")
 
-    history = pd.DataFrame(projection["history"])
+    backtest = projection["backtest"]
+    historical = pd.DataFrame(backtest["points"])
+    history = pd.concat([
+        pd.DataFrame(projection["history"]),
+        historical[["step", "observed"]].rename(columns={"observed": "value"}),
+    ]).drop_duplicates("step", keep="last").sort_values("step")
     forecast = pd.DataFrame(projection["forecast"])
     x_domain = [int(history["step"].iloc[0]), int(forecast["step"].iloc[-1])]
-    y_domain = [0, max(1.0, float(history["value"].max()), float(forecast[["naive", "sarima"]].max().max()))]
+    y_domain = [0, max(
+        1.0, float(history["value"].max()), float(forecast[["naive", "sarima"]].max().max()),
+        float(historical[["naive", "sarima"]].max().max()),
+    )]
     y_title = "Transacciones" if projection["target"] == "transaction_count" else "Monto simulado"
     st.caption(
-        "Ambos gráficos usan la misma escala. En gris se muestra el historial hasta el corte operativo. "
-        "El monitoreo histórico muestra el tramo observado después del corte."
+        f"Gris para lo observado. Trazo discontinuo para la evaluación de los pasos "
+        f"{backtest['start_step']}–{backtest['end_step']}, ajustada hasta el {backtest['cutoff_step']}. "
+        "La línea sólida continúa con la proyección futura después del corte operativo."
     )
     for column, key, title, color in zip(
         st.columns(2), ("naive", "sarima"), ("Naive", projection["sarima_order"]),
@@ -100,9 +127,14 @@ if projection:
     ):
         with column:
             st.subheader(title)
+            st.caption(f"MAE de la evaluación histórica · {backtest['mae'][key]:,.2f}")
+            prediction = pd.concat([
+                historical[["step", key]].assign(segment="Pronóstico histórico"),
+                forecast[["step", key]].assign(segment="Proyección futura"),
+            ]).rename(columns={key: "value"})
             st.altair_chart(projection_chart(
-                history, forecast[["step", key]].rename(columns={key: "value"}),
-                color=color, x_domain=x_domain, y_domain=y_domain, y_title=y_title,
+                history, prediction, color=color, cutoff=projection["cutoff_step"],
+                x_domain=x_domain, y_domain=y_domain, y_title=y_title,
             ))
 
 st.divider()

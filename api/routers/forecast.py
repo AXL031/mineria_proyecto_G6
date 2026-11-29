@@ -13,6 +13,7 @@ import pandas as pd
 from fastapi import APIRouter, Depends, HTTPException, Query
 
 from bankshield.services.forecast import (
+    build_forecast_backtest,
     build_forecast_comparison,
     build_forecast_projection,
     load_forecast_series,
@@ -107,13 +108,20 @@ def forecast_comparison(
     target: Literal["transaction_count", "total_amount"] = "transaction_count",
     horizon: int = Query(default=24, ge=1, le=168),
     history_steps: int = Query(default=168, ge=24, le=718),
+    include_backtest: bool = False,
     series: pd.DataFrame = Depends(get_series),
     report: dict[str, object] = Depends(get_comparison_report),
 ):
     try:
-        return build_forecast_comparison(
+        result = build_forecast_comparison(
             series, report, target=target, horizon=horizon, history_steps=history_steps,
         )
+        if include_backtest:
+            backtest = build_forecast_backtest(series, report, target=target)
+            if backtest["end_step"] != result["cutoff_step"]:
+                raise ValueError("La evaluación histórica debe terminar en el corte de la proyección")
+            result["backtest"] = backtest
+        return result
     except (KeyError, TypeError, ValueError) as exc:
         logger.warning("Comparación SARIMA incompatible: %s", exc)
         raise HTTPException(503, "Comparación SARIMA incompatible; ejecutar prepare_forecast_comparison.py.") from exc

@@ -135,13 +135,25 @@ def verify(api_url, output, pages=True):
               and artifact["cutoff_step"] == 718)
         for target in ("transaction_count", "total_amount"):
             for horizon in (1, 24, 72):
-                body = get("/api/forecast/comparison", {"target": target, "horizon": horizon, "history_steps": 24})
+                body = get("/api/forecast/comparison", {
+                    "target": target, "horizon": horizon, "history_steps": 24, "include_backtest": True,
+                })
                 points = body["forecast"]
                 check(f"Comparación {target}/{horizon}: historial y proyecciones alineadas",
                       body["cutoff_step"] == body["history"][-1]["step"] == 718
                       and [point["step"] for point in points] == list(range(719, 719 + horizon))
                       and [point["naive"] for point in points] == [body["history"][-1]["value"]] * horizon
                       and [point["sarima"] for point in points] == artifact["predictions"][target][:horizon])
+            backtest = body["backtest"]
+            observed = gold.loc[gold["step"].between(695, 718), target].to_numpy()
+            check(f"Backtesting {target}: observaciones y corte histórico",
+                  backtest["cutoff_step"] == 694 and backtest["end_step"] == body["cutoff_step"]
+                  and [point["step"] for point in backtest["points"]] == list(range(695, 719))
+                  and [point["observed"] for point in backtest["points"]] == observed.tolist())
+            for model in ("naive", "sarima"):
+                predicted = np.asarray([point[model] for point in backtest["points"]])
+                check(f"Backtesting {target}/{model}: MAE verificado",
+                      np.isclose(backtest["mae"][model], np.abs(observed - predicted).mean()))
         monitoring = get("/api/forecast/monitoring")
         local = json.loads((ROOT / "artifacts/reports/forecast_monitoring.json").read_text(encoding="utf-8"))
         check("Monitoreo: mismo artefacto local", all(monitoring[key] == value for key, value in local.items()
@@ -189,6 +201,7 @@ def verify(api_url, output, pages=True):
                         check(f"Página: {target}/{horizon}", not page.exception and not page.error
                               and [heading.value for heading in page.subheader[:2]]
                               == ["Naive", "SARIMA(1,1,0)(1,0,0,24)"]
+                              and sum("MAE de la evaluación histórica" in item.value for item in page.caption) == 2
                               and len(page.get("vega_lite_chart")) + len(page.get("arrow_vega_lite_chart")) == 2)
                 page.button[1].click().run()
                 check("Página: monitoreo real", not page.exception and not page.error

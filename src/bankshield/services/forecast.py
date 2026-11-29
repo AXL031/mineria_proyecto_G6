@@ -10,6 +10,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from bankshield.evaluation.forecast import BacktestWindow, mean_absolute_error, split_backtest_window
 from bankshield.models.forecast import arima_forecast, naive_forecast
 
 
@@ -183,28 +184,66 @@ def build_forecast_comparison(
     """Sirve Naive y el SARIMA preparado sobre el mismo corte operativo."""
     horizon = _positive_integer("horizon", horizon, 168)
     history_steps = _positive_integer("history_steps", history_steps, 718)
-    if (comparison["schema_version"] != COMPARISON_SCHEMA_VERSION
-            or comparison["source_sha256"] != series.attrs["source_sha256"]):
-        raise ValueError("La comparación SARIMA pertenece a otra versión de la serie Gold")
+    _validate_comparison_source(series, comparison)
     cutoff_step = comparison["cutoff_step"]
     selected = _through_cutoff(series, target, cutoff_step)
-    sarima = np.asarray(comparison["predictions"][target][:horizon], dtype="float64")
-    if sarima.shape != (horizon,) or not np.isfinite(sarima).all() or (sarima < 0).any():
-        raise ValueError("La comparación SARIMA no cubre el horizonte solicitado")
-    naive = naive_forecast(selected[target].to_numpy(), horizon)
-    order = tuple(comparison["order"])
-    seasonal_order = tuple(comparison["seasonal_order"])
+    naive, sarima = _comparison_predictions(selected[target], comparison["predictions"][target], horizon)
 
     return {
         "target": target,
         "cutoff_step": int(cutoff_step),
         "last_observed_value": float(selected[target].iloc[-1]),
         "horizon": horizon,
-        "sarima_order": f"SARIMA{order}{seasonal_order}".replace(" ", ""),
+        "sarima_order": _sarima_label(comparison),
         "history": _history_rows(selected, target, history_steps),
         "forecast": [
             {"step": int(cutoff_step) + offset, "naive": float(baseline), "sarima": float(candidate)}
             for offset, (baseline, candidate) in enumerate(zip(naive, sarima), start=1)
+        ],
+        "simulation_data": True,
+    }
+
+
+def _validate_comparison_source(series: pd.DataFrame, comparison: Mapping[str, object]) -> None:
+    if (comparison["schema_version"] != COMPARISON_SCHEMA_VERSION
+            or comparison["source_sha256"] != series.attrs["source_sha256"]):
+        raise ValueError("La comparación SARIMA pertenece a otra versión de la serie Gold")
+
+
+def _comparison_predictions(history, prepared_sarima, horizon: int) -> tuple[np.ndarray, np.ndarray]:
+    sarima = np.asarray(prepared_sarima[:horizon], dtype="float64")
+    if sarima.shape != (horizon,) or not np.isfinite(sarima).all() or (sarima < 0).any():
+        raise ValueError("La comparación SARIMA no cubre el horizonte solicitado")
+    return naive_forecast(history, horizon), sarima
+
+
+def _sarima_label(comparison: Mapping[str, object]) -> str:
+    order = tuple(comparison["order"])
+    seasonal_order = tuple(comparison["seasonal_order"])
+    return f"SARIMA{order}{seasonal_order}".replace(" ", "")
+
+
+def build_forecast_backtest(
+    series: pd.DataFrame, comparison: Mapping[str, object], *, target: str,
+) -> dict[str, object]:
+    """Compara pronósticos preparados con los valores observados tras el corte."""
+    _validate_comparison_source(series, comparison)
+    backtest = comparison["backtest"]
+    window = BacktestWindow(**backtest["window"])
+    train, test = split_backtest_window(_validated_series(series, target), window)
+    naive, sarima = _comparison_predictions(train[target], backtest["predictions"][target], window.horizon)
+    observed = test[target].to_numpy()
+    return {
+        "target": target,
+        "cutoff_step": window.train_end_step,
+        "start_step": window.test_start_step,
+        "end_step": window.test_end_step,
+        "horizon": window.horizon,
+        "sarima_order": _sarima_label(comparison),
+        "mae": {"naive": mean_absolute_error(observed, naive), "sarima": mean_absolute_error(observed, sarima)},
+        "points": [
+            {"step": int(step), "observed": float(actual), "naive": float(baseline), "sarima": float(candidate)}
+            for step, actual, baseline, candidate in zip(test["step"], observed, naive, sarima)
         ],
         "simulation_data": True,
     }

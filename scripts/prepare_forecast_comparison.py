@@ -3,11 +3,13 @@
 import argparse
 import json
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from bankshield.evaluation.forecast import backtest_windows_from_config, split_backtest_window
 from bankshield.preparation import atomic_json
 from bankshield.services.forecast import load_forecast_series, prepare_sarima_comparison
 
@@ -28,6 +30,14 @@ def main() -> None:
         report = prepare_sarima_comparison(
             series, cutoff_step=cutoff, horizon=demo["horizon"], **model,
         )
+        windows = {window.id: window for window in backtest_windows_from_config(config["evaluation"])}
+        window = windows[demo["backtest_window"]]
+        train, _ = split_backtest_window(series, window)
+        train.attrs.update(series.attrs)
+        historical = prepare_sarima_comparison(
+            train, cutoff_step=window.train_end_step, horizon=window.horizon, **model,
+        )
+        report["backtest"] = {"window": asdict(window), "predictions": historical["predictions"]}
         output = ROOT / (args.output or demo["report_json"])
         atomic_json(output, report)
     except (ImportError, KeyError, OSError, TypeError, ValueError) as exc:

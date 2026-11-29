@@ -30,6 +30,14 @@ COMPARISON = {
         {"step": 719, "naive": 8.0, "sarima": 21.0},
         {"step": 720, "naive": 8.0, "sarima": 11.0},
     ],
+    "backtest": {
+        "cutoff_step": 716, "start_step": 717, "end_step": 718,
+        "mae": {"naive": 3.0, "sarima": 6.5},
+        "points": [
+            {"step": 717, "observed": 14.0, "naive": 12.0, "sarima": 17.0},
+            {"step": 718, "observed": 8.0, "naive": 12.0, "sarima": 18.0},
+        ],
+    },
 }
 
 MONITORING = {
@@ -75,15 +83,20 @@ class ForecastDashboardTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertTrue(request.call_args.args[0].endswith("/api/forecast/comparison"))
         self.assertEqual(request.call_args.kwargs["params"]["target"], "transaction_count")
+        self.assertTrue(request.call_args.kwargs["params"]["include_backtest"])
         self.assertEqual([metric.value for metric in app.metric], ["8", "718", "2 h"])
         self.assertEqual([heading.value for heading in app.subheader[:2]], ["Naive", COMPARISON["sarima_order"]])
         charts = [*app.get("vega_lite_chart"), *app.get("arrow_vega_lite_chart")]
         specs = [json.loads(chart.proto.spec) for chart in charts]
         self.assertEqual(len(specs), 2)
         for spec in specs:
-            for layer in spec["layer"]:
+            boundary, observed, predicted = spec["layer"]
+            self.assertEqual(boundary["mark"]["type"], "rule")
+            for layer in (observed, predicted):
                 self.assertEqual(layer["encoding"]["x"]["scale"]["domain"], [717, 720])
                 self.assertEqual(layer["encoding"]["y"]["scale"]["domain"], [0, 21.0])
+            self.assertEqual(predicted["encoding"]["strokeDash"]["field"], "segment")
+        self.assertTrue(any("MAE de la evaluación histórica · 3.00" in item.value for item in app.caption))
 
     def test_requests_monitoring_and_handles_unavailable_artifact(self):
         app = self.page()
@@ -112,7 +125,7 @@ class ForecastDashboardTests(unittest.TestCase):
             app.button[0].click().run()
         self.assertFalse(app.exception)
         self.assertEqual(request.call_args.kwargs["params"], {
-            "target": "total_amount", "horizon": 72, "history_steps": 24,
+            "target": "total_amount", "horizon": 72, "history_steps": 24, "include_backtest": True,
         })
         self.assertEqual(app.metric[0].value, "8.00")
 
@@ -140,6 +153,28 @@ class ForecastDashboardTests(unittest.TestCase):
         app.slider[0].set_value(72).run()
         self.assertFalse(app.exception)
         self.assertTrue(any("controles anteriores" in item.value for item in app.warning))
+
+    def test_discards_prior_version_projection_from_session(self):
+        app = self.page()
+        app.session_state["forecast_comparison"] = {key: value for key, value in COMPARISON.items() if key != "backtest"}
+        app.run()
+
+        self.assertFalse(app.exception)
+        self.assertNotIn("forecast_comparison", app.session_state)
+        self.assertTrue(any("versión anterior" in item.value for item in app.info))
+
+    def test_reports_old_api_response_and_allows_regeneration(self):
+        app = self.page()
+        old_response = {key: value for key, value in COMPARISON.items() if key != "backtest"}
+        with patch("requests.get", side_effect=[response(200, old_response), response(200, COMPARISON)]):
+            app.button[0].click().run()
+            self.assertFalse(app.exception)
+            self.assertTrue(any("Reinicia BankShield" in item.value for item in app.error))
+            app.button[0].click().run()
+
+        self.assertFalse(app.exception)
+        self.assertFalse(app.error)
+        self.assertEqual([heading.value for heading in app.subheader[:2]], ["Naive", COMPARISON["sarima_order"]])
 
 
 if __name__ == "__main__":

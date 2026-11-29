@@ -46,7 +46,7 @@ La API debe estar iniciada. Evidencia local: `artifacts/reports/demo/delivery-ch
 | 2 | Fraude: evaluar las dos operaciones siguientes y consultar métricas/patrones | Variables disponibles antes de la operación, score, umbral fijado en validación y errores. |
 | 3 | Redes: mantener muestra de 10,000 y consultar `C985934102` | Conexiones, flujos, subgrafo y alertas exploratorias de cuentas simuladas. |
 | 4 | Segmentos: comparar ambos grupos y explorar sus cuentas | Cuantiles como referencia; KMeans sin etiqueta de fraude; perfiles y estabilidad. |
-| 5 | Pronósticos: generar 24 pasos de cantidad y después monto, y consultar monitoreo | Comparar Naive y SARIMA con la misma escala y corte en el paso 718. Explicar que Naive tuvo menor MAE en las ventanas originales y reservar el tramo 719–743 para el monitoreo. |
+| 5 | Pronósticos: generar 24 pasos de cantidad y después monto, y consultar monitoreo | Comparar Naive y SARIMA con la misma escala. La evaluación de los pasos 695–718 usa información hasta el 694 y muestra el MAE de cada modelo. A partir del 719 continúa la proyección ajustada hasta el 718. El monitoreo usa el tramo observado 719–743. |
 | 6 | Crédito: evaluar el perfil predeterminado y consultar métricas | Probabilidad calibrada y factores descriptivos; no determina un monto de crédito. |
 | 7 | Reclamos: clasificar la narrativa predeterminada y consultar tendencias, evaluación y ejemplos | Producto sugerido por texto en inglés, cobertura de narrativas y errores reales. |
 
