@@ -19,6 +19,7 @@ st.logo(str(HERE / "assets/bankshield-logo.svg"), size="large")
 PAGES = {
     "": [
         st.Page("inicio.py", title="Inicio", icon=":material/home:", default=True),
+        st.Page("pages/00_como_funciona.py", title="Cómo funciona", icon=":material/auto_stories:", url_path="como-funciona"),
     ],
     "Riesgo y fraude": [
         st.Page("pages/01_fraude.py", title="Detección de fraude", icon=":material/shield:", url_path="fraude"),
