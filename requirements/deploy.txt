@@ -1,0 +1,20 @@
+# Dependencias de ejecución para el contenedor (API + panel), Linux / Python 3.12.
+# scikit-learn, numpy y joblib deben coincidir con las versiones con que se
+# entrenaron los artefactos: la API rechaza modelos con InconsistentVersionWarning.
+numpy==2.5.3
+pandas==3.0.6
+pyarrow==25.0.1
+scipy==1.18.1
+scikit-learn==1.9.1
+joblib==1.6.0
+threadpoolctl==3.7.0
+statsmodels==0.15.0
+networkx==3.7
+fastapi==0.143.0
+uvicorn==0.54.0
+pydantic==2.14.1
+httpx>=0.27,<1
+streamlit==1.65.0
+altair==6.3.0
+pyvis==0.3.2
+requests==2.34.2
