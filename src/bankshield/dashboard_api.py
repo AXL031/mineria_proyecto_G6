@@ -9,11 +9,13 @@ import streamlit as st
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
 
 
-def request_json(method, path, **kwargs):
-    """Devuelve el JSON o ``None`` y muestra un mensaje accionable si falla."""
+def request_json(method, path, quiet=False, **kwargs):
+    """Devuelve el JSON o ``None`` y muestra un mensaje accionable si falla (salvo ``quiet``)."""
     try:
         with st.spinner("Consultando la API…"):
             response = requests.request(method, f"{API_URL}{path}", timeout=60, **kwargs)
+        if quiet and not response.ok:
+            return None
         if response.status_code == 503:
             detail = response.json().get("detail", "Recurso no preparado.")
             st.error(f"No disponible: {detail}")
@@ -27,6 +29,8 @@ def request_json(method, path, **kwargs):
         response.raise_for_status()
         return response.json()
     except (requests.RequestException, ValueError):
+        if quiet:
+            return None
         st.error("No se pudo consultar la API. Inicia la demo con scripts/start_demo.ps1 (o docker compose up) "
                  "y vuelve a cargar la página.")
         return None

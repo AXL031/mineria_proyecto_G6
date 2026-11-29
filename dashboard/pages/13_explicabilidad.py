@@ -48,10 +48,13 @@ with tab_fraud:
         amount = columns[1].number_input("Monto", min_value=0.0, value=181000.0, step=1000.0)
         balance = columns[2].number_input("Saldo anterior del origen", min_value=0.0, value=181000.0, step=1000.0)
         submitted = st.form_submit_button("Explicar", type="primary")
-    if submitted:
-        result = request_json("POST", "/api/explain/fraud", json={"type": tx_type, "amount": float(amount), "oldbalanceOrg": float(balance)})
-        if result:
-            show_explanation(result)
+    if submitted or "fraud_result" not in st.session_state:
+        st.session_state["fraud_result"] = request_json(
+            "POST", "/api/explain/fraud", quiet=not submitted, json={"type": tx_type, "amount": float(amount), "oldbalanceOrg": float(balance)})
+    if not submitted and st.session_state.get("fraud_result"):
+        st.caption("Resultado del último caso explicado (al abrir la página, un ejemplo con los valores por defecto).")
+    if st.session_state.get("fraud_result"):
+        show_explanation(st.session_state["fraud_result"])
 with tab_credit:
     with st.form("explain_credit"):
         columns = st.columns(4)
@@ -65,13 +68,15 @@ with tab_credit:
         intent = columns[2].selectbox("Propósito", ["PERSONAL", "EDUCATION", "MEDICAL", "VENTURE", "HOMEIMPROVEMENT", "DEBTCONSOLIDATION"])
         default = columns[3].selectbox("Impago previo", ["N", "Y"])
         submitted = st.form_submit_button("Explicar", type="primary")
-    if submitted:
+    if submitted or "credit_result" not in st.session_state:
         payload = {"person_age": int(age), "person_income": float(income), "person_home_ownership": home,
                    "person_emp_length": float(emp), "loan_intent": intent, "loan_amnt": float(amount),
                    "cb_person_default_on_file": default, "cb_person_cred_hist_length": int(history)}
-        result = request_json("POST", "/api/explain/credit", json=payload)
-        if result:
-            show_explanation(result)
+        st.session_state["credit_result"] = request_json("POST", "/api/explain/credit", quiet=not submitted, json=payload)
+    if not submitted and st.session_state.get("credit_result"):
+        st.caption("Resultado del último caso explicado (al abrir la página, un ejemplo con los valores por defecto).")
+    if st.session_state.get("credit_result"):
+        show_explanation(st.session_state["credit_result"])
 with tab_global:
     if report:
         generated_caption(report)
