@@ -44,6 +44,8 @@ def main():
     args = parser.parse_args()
     if args.output.exists():
         shutil.rmtree(args.output)
+    args.output.mkdir(parents=True, exist_ok=True)
+    (args.output / ".gitkeep").touch()  # el Dockerfile copia la carpeta aunque el paquete esté vacío
     missing, total = [], 0
     for relative in COPY:
         source = ROOT / relative
