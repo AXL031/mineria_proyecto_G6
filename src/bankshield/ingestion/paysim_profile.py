@@ -207,7 +207,7 @@ def write_reports(profile: dict, json_path: Path, markdown_path: Path | None = N
     lines += ["", "## Límites del perfil", "",
               "Los recuentos por tipo, etiqueta, paso y rangos excluyen registros inválidos. "
               "La ausencia de incidencias no demuestra que no haya duplicados: este perfil no mide "
-              "duplicados exactos, cuentas únicas ni cuantiles. Fuente: Kaggle ealaxi/paysim1 (CC BY-SA 4.0).",
+              "duplicados exactos, cuentas únicas ni cuantiles. Fuente: Kaggle ealaxi/paysim1 (CC BY-SA 4.0); ver datasets.md.",
               "", "## Uso para modelado", "",
               "Consultar el [contrato de variables](contrato-variables.md). Usar `step` para separar periodos "
               "y comprobar fraude en cada partición antes de entrenar. La etiqueta queda fuera de las variables; "

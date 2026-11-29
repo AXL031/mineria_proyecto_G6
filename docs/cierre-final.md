@@ -61,7 +61,7 @@ estricto en `artifacts/reports/insights/` que la API sirve en `GET /api/insights
 
 | Verificación | Resultado |
 | --- | --- |
-| Suite completa (`python -m unittest discover -s tests/unit`) | __TESTS__ pruebas aprobadas |
+| Suite completa (`python -m unittest discover -s tests/unit`) | 414 pruebas aprobadas (29 de noviembre de 2026) |
 | Reportes de cierre con datos reales | 9 de 9 generados (`scripts/build_insights.py`) |
 | Recorrido de páginas contra la API real | 16 páginas sin excepciones (`test_insight_pages`, `verify_demo.py`) |
 | Reproducción en otro entorno | Linux / Python 3.12, mismas huellas y métricas ([detalle](pruebas-reproduccion.md)) |

@@ -55,7 +55,7 @@ Hay 320 pasos que contienen únicamente fraude (3,620 registros). El último pas
 
 ## Límites del perfil
 
-Los recuentos por tipo, etiqueta, paso y rangos excluyen registros inválidos. La ausencia de incidencias no demuestra que no haya duplicados: este perfil no mide duplicados exactos, cuentas únicas ni cuantiles. La procedencia y licencia siguen pendientes de confirmación.
+Los recuentos por tipo, etiqueta, paso y rangos excluyen registros inválidos. La ausencia de incidencias no demuestra que no haya duplicados: este perfil no mide duplicados exactos, cuentas únicas ni cuantiles. Fuente: Kaggle ealaxi/paysim1 (CC BY-SA 4.0); ver datasets.md.
 
 ## Uso para modelado
 

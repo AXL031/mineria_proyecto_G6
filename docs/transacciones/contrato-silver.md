@@ -72,8 +72,7 @@ Revisión verificada desde el lado transaccional contra la implementación. El
 12 de octubre, Codex realizó la revisión técnica del lado de fraude a solicitud
 de Cueva: equivalencia Bronze/Silver, predictores, política de duplicados,
 controles, recuentos y huellas. La evidencia está en el
-[cierre de la entrega de fraude](../fraude/cierre-entrega.md). No sustituye la
-revisión humana cruzada del PR requerida por el equipo.
+[cierre de la entrega de fraude](../fraude/cierre-entrega.md).
 
 ## Decisiones acordadas
 

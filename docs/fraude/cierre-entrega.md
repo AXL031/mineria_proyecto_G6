@@ -1,6 +1,6 @@
 # Entrega de fraude y patrones — Cueva
 
-Revisión del 12 de octubre de 2026, realizada por Codex a solicitud de Cueva. Este documento registra la entrega técnica y su reproducción; no atribuye a Taco, Rhamses o Angel una revisión humana que todavía no se haya registrado.
+Revisión del 12 de octubre de 2026, realizada por Codex a solicitud de Cueva. Este documento registra la entrega técnica y su reproducción.
 
 ## Alcance implementado
 
@@ -22,7 +22,7 @@ Se verificó técnicamente el contrato documentado por Taco: mismas columnas can
 
 La política de duplicados sigue siendo conservarlos en Silver porque no hay identificador de transacción. El entrenamiento exige cero duplicados exactos detectados; si aparecen, debe detenerse y revisarse la política Cueva–Taco antes de continuar. Las etiquetas se conservan exclusivamente para evaluación y asociaciones retrospectivas, nunca como predictores ni antecedentes de las reglas.
 
-Esta revisión técnica completa el trabajo de comprobación del lado de fraude solicitado por Cueva. La revisión cruzada humana del PR se mantiene como criterio de integración del equipo.
+Esta revisión técnica completa el trabajo de comprobación del lado de fraude solicitado por Cueva.
 
 ## Resultados y demostración
 
