@@ -38,7 +38,7 @@ with tab_topics:
                            "Productos dominantes": ", ".join(f"{k} ({v:.0%})" for k, v in t["top_products"].items())}
                           for t in topics]).sort_values("Participación", ascending=False)
     st.altair_chart(alt.Chart(frame).mark_bar().encode(x=alt.X("Participación:Q", axis=alt.Axis(format="%")),
-                                                       y=alt.Y("Tópico:N", sort="-x")), width="stretch")
+                                                       y=alt.Y("Tópico:N", sort="-x", axis=alt.Axis(labelLimit=320))), width="stretch")
     st.dataframe(frame, hide_index=True, width="stretch")
 with tab_terms:
     for seed, related in report["related_terms"].items():
