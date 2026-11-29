@@ -23,7 +23,11 @@ with tab_drift:
                  "KS": r.get("ks_statistic")} for name, part in paysim["partitions"].items() for r in part]
         frame = pd.DataFrame(rows).round(4)
         st.dataframe(frame, hide_index=True, width="stretch")
-        st.altair_chart(alt.Chart(frame).mark_bar().encode(x="PSI:Q", y="Variable:N", color="Nivel:N", row="Partición:N"), width="stretch")
+        frame["Serie"] = frame["Partición"] + " · " + frame["Variable"]
+        levels = alt.Scale(domain=["estable", "moderada", "significativa"], range=["#34A853", "#FBBC05", "#EA4335"])
+        st.altair_chart(alt.Chart(frame).mark_bar().encode(
+            x=alt.X("PSI:Q", scale=alt.Scale(type="symlog")), y=alt.Y("Serie:N", sort=None, title=None),
+            color=alt.Color("Nivel:N", scale=levels), tooltip=["Partición", "Variable", "PSI", "Nivel", "KS"]), width="stretch")
         st.markdown("**PSI diario del monto (test y stress frente a train)**")
         timeline = pd.DataFrame(paysim["daily_psi"]["amount"])
         if not timeline.empty:

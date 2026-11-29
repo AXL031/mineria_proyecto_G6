@@ -35,9 +35,12 @@ for label, runs, agreement in (("Cestas agregadas (train completo)", report["run
                      "Trabajo": ", ".join(f"{k}={v}" for k, v in run["work"].items())})
 frame = pd.DataFrame(rows)
 st.dataframe(frame, hide_index=True, width="stretch")
-chart = alt.Chart(frame).mark_bar().encode(
-    x=alt.X("Segundos:Q"), y=alt.Y("Algoritmo:N", sort="-x"), color="Algoritmo:N", row=alt.Row("Escenario:N", title=None))
-st.altair_chart(chart, width="stretch")
+for column, (scenario, part) in zip(st.columns(2), frame.groupby("Escenario", sort=False)):
+    column.markdown(f"**{scenario}**")
+    column.altair_chart(alt.Chart(part).mark_bar().encode(
+        x=alt.X("Segundos:Q", title="Segundos (menor es mejor)"), y=alt.Y("Algoritmo:N", sort="x", title=None),
+        color=alt.Color("Algoritmo:N", legend=None), tooltip=["Algoritmo", "Segundos", "Itemsets"]).properties(height=150),
+        width="stretch")
 st.caption("Apriori recorre los datos una vez por nivel; FP-Growth comprime las cestas en un árbol de prefijos; "
            "ECLAT intersecta listas de transacciones (formato vertical). Los tres devuelven los mismos conjuntos.")
 
