@@ -4,15 +4,15 @@ Propuesta para el equipo; adaptar tiempos al espacio asignado por el docente. Lo
 
 | Bloque | Encargado | Qué mostrar | Mensaje defendible |
 | --- | --- | --- | --- |
-| 1. Problema, objetivo y método | Angel coordina; equipo valida. | [Negocio/CRISP-DM](metodologia-y-negocio.md), arquitectura Bronze → Silver → Gold → modelo → API → panel. | Demostración académica financiera, tres fuentes independientes. |
-| 2. Datos, diccionario, EDA y calidad | Taco y Cueva; Sevan/Angel explican sus fuentes. | [Diccionario](diccionario-datos.md), tamaños, nulos/duplicados, gráfico por step y cobertura de texto. | Originales inmutables, supuestos explícitos y transformaciones reproducibles. |
-| 3. KPIs y preparación | Angel consolida; Taco explica D1. | Dos fichas de [KPIs](kpis-negocio.md), nueve controles D1 y cortes train/validation/test/stress. | Indicadores con fórmula y población; sin supuestos de ahorro económico real. |
+| 1. Problema, objetivo y método | Angel coordina; equipo valida. | [Negocio/CRISP-DM](../metodologia-y-negocio.md), arquitectura Bronze → Silver → Gold → modelo → API → panel. | Demostración académica financiera, tres fuentes independientes. |
+| 2. Datos, diccionario, EDA y calidad | Taco y Cueva; Sevan/Angel explican sus fuentes. | [Diccionario](../diccionario-datos.md), tamaños, nulos/duplicados, gráfico por step y cobertura de texto. | Originales inmutables, supuestos explícitos y transformaciones reproducibles. |
+| 3. KPIs y preparación | Angel consolida; Taco explica D1. | Dos fichas de [KPIs](../kpis-negocio.md), nueve controles D1 y cortes train/validation/test/stress. | Indicadores con fórmula y población; sin supuestos de ahorro económico real. |
 | 4. Asociaciones de semana 10 | Cueva; Sevan revisa metodología. | Fraude → Consultar asociaciones descubiertas; alternar validation/test y leer antecedente, soporte conjunto, confianza y lift. | Reglas descubiertas por algoritmo, seleccionadas antes de ver test; no cambian el clasificador. |
 | 5. Clustering | Taco. | Segmentos → perfiles, k, silueta, ARI y comparación contra cuantiles. | KMeans tiene mejor separación en el espacio evaluado; la referencia puede tener mayor estabilidad. Son cuentas recurrentes, no categorías de riesgo validadas. |
-| 6. Series temporales | Gerardo. | Pronósticos → cantidad/monto y [comparación](evaluacion-comparativa.md). | Naive supera a Holt-Winters por MAE; conservar la referencia es una decisión válida. Tiempo simulado y errores relativos elevados. |
+| 6. Series temporales | Gerardo. | Pronósticos → cantidad/monto y [comparación](../evaluacion-comparativa.md). | Naive supera a Holt-Winters por MAE; conservar la referencia es una decisión válida. Tiempo simulado y errores relativos elevados. |
 | 7. Grafos | Rhamses. | Redes → comparación Red vs Volumen para 10,000 filas, k=10/50/100; subgrafo acotado. | Igual universo/presupuesto; red no tiene que ganar. Evaluación retrospectiva del prefijo, sin extrapolar a toda la red. |
 | 8. Regresión numérica | Sevan. | Regresión → type TRANSFER, saldo 500 → Estimar monto; Consultar evaluación y ejemplos. | La mediana por tipo gana en validation; prueba y stress separados. No es clasificación logística ni límite de crédito. |
-| 9. Verificación y conclusiones | Angel y Gerardo; todos responden. | [Matriz](matriz-entregables.md), log de tests, manifiesto y verificador de [cierre](cierre-semana13.md). | Código, experimentos y demo tienen evidencia; fuentes históricas/aceptaciones pendientes siguen visibles. |
+| 9. Verificación y conclusiones | Angel y Gerardo; todos responden. | [Matriz](../matriz-entregables.md), log de tests, manifiesto y verificador de [cierre](cierre-semana13.md). | Código, experimentos y demo tienen evidencia; fuentes históricas/aceptaciones pendientes siguen visibles. |
 
 ## Preparación del ensayo
 

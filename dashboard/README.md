@@ -4,7 +4,7 @@
 
 Siete páginas mediante HTTP. Fraude conserva el clasificador/patrones manuales y agrega asociaciones descubiertas con partición/paginación. Segmentos compara KMeans y cuantiles en el mismo universo. Redes muestra la comparación preparada para su muestra. La página `07_regresion.py` estima montos desde tipo/saldo, conserva la predicción, diferencia validation/test/stress y muestra ejemplos con identidad verificada. Avisos explícitos ante ausencia de artefactos y resultados conservados de otro modelo/filtro.
 
-Preparar con `scripts/prepare_demo.py --scope full` y verificar con `scripts/verify_local_delivery.py`, que inicia procesos aislados sin reemplazar el estado de una demo existente. [Guion de exposición](../docs/guion-tercera-presentacion.md).
+Preparar con `scripts/prepare_demo.py --scope full` y verificar con `scripts/verify_local_delivery.py`, que inicia procesos aislados sin reemplazar el estado de una demo existente. [Guion de exposición](../docs/historial/guion-tercera-presentacion.md).
 
 ## Estilo de iconos
 

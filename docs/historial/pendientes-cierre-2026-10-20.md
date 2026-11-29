@@ -1,6 +1,6 @@
 # Pendientes vigentes y contratos de cierre — 20 de octubre de 2026
 
-> **Actualización técnica del 9 de noviembre:** se implementaron CUE-01 y SEV-01 en `cierre-semana-13`, y se ampliaron comparación/integración/evidencia para semana 13. Estado actualizado por requisito en [matriz](matriz-entregables.md); comandos, corridas y límites en [cierre](cierre-semana13.md). Este documento conserva los contratos y el punto de partida; sus checklists de aceptación humana no se cierran por ejecutar código. GER-02 y Docker siguen P2.
+> **Actualización técnica del 9 de noviembre:** se implementaron CUE-01 y SEV-01 en `cierre-semana-13`, y se ampliaron comparación/integración/evidencia para semana 13. Estado actualizado por requisito en [matriz](../matriz-entregables.md); comandos, corridas y límites en [cierre](cierre-semana13.md). Este documento conserva los contratos y el punto de partida; sus checklists de aceptación humana no se cierran por ejecutar código. GER-02 y Docker siguen P2.
 
 Este es el punto de entrada vigente para continuar BankShield. Reemplaza las listas de trabajo del 9, 12 y 13 de octubre cuando se contradigan. Los documentos anteriores conservan evidencia histórica; sus porcentajes no se trasladan al alcance ampliado. Este documento asigna trabajo futuro: no declara implementadas las ampliaciones.
 

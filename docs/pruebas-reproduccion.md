@@ -1,17 +1,17 @@
 # Pruebas y reproducción local
 
-> **Ruta de cierre — 9 de noviembre:** usar `prepare_demo.py --scope full` (ahora predeterminado) y `verify_demo.py --profile full`. El alcance incluye siete módulos, asociaciones descubiertas, comparación de grafos, backtesting temporal y evidencia académica; ver [cierre-semana13.md](cierre-semana13.md). `--scope current`/`--profile current` conservan el recorrido base de seis módulos, sin acreditar las ampliaciones. Las cifras y estados de los apartados anteriores mantienen su fecha histórica.
+> **Ruta de cierre — 9 de noviembre:** usar `prepare_demo.py --scope full` (ahora predeterminado) y `verify_demo.py --profile full`. El alcance incluye siete módulos, asociaciones descubiertas, comparación de grafos, backtesting temporal y evidencia académica; ver [cierre-semana13.md](historial/cierre-semana13.md). `--scope current`/`--profile current` conservan el recorrido base de seis módulos, sin acreditar las ampliaciones. Las cifras y estados de los apartados anteriores mantienen su fecha histórica.
 
 > **Actualización de GER-01 — 2 de noviembre:** el preparador incorpora DAG,
 > recibos por huellas y manifiesto de fallos. El instalador admite `-UseLock`
 > con versiones exactas validadas en un entorno nuevo. Consultar
-> [preparación y evidencias de GER-01](ger-01-reproduccion.md).
+> [preparación y evidencias de GER-01](historial/ger-01-reproduccion.md).
 > El alcance `current` conserva los seis módulos y agrega D1; `full` exige las
 > entregas todavía pendientes de asociaciones, regresión y comparación de grafos.
 
-> **Estado vigente — 21 de octubre:** los seis módulos existentes y sus artefactos locales están preparados, y la tabla analítica D1 de TAC-01 ya está implementada, ejecutada y verificada. Regresión, asociaciones descubiertas y comparación de grafos requieren implementación según [pendientes y contratos](pendientes-cierre-2026-10-20.md). Los scripts actuales todavía no preparan/verifican esas ampliaciones. El historial del desempeño es recomendado; Docker/Compose es opcional. Gerardo mantiene preparación/entorno y Angel la verificación integrada.
+> **Estado vigente — 21 de octubre:** los seis módulos existentes y sus artefactos locales están preparados, y la tabla analítica D1 de TAC-01 ya está implementada, ejecutada y verificada. Regresión, asociaciones descubiertas y comparación de grafos requieren implementación según [pendientes y contratos](historial/pendientes-cierre-2026-10-20.md). Los scripts actuales todavía no preparan/verifican esas ampliaciones. El historial del desempeño es recomendado; Docker/Compose es opcional. Gerardo mantiene preparación/entorno y Angel la verificación integrada.
 
-Los comandos se ejecutan en PowerShell desde la raíz. La [revisión histórica del 13 de octubre](revision-avance-2026-10-13.md) y [demo-local.md](demo-local.md) documentan 238 pruebas y 48 comprobaciones posteriores de las seis capacidades. Esos logs no certifican el alcance ampliado ni reproducción integral en otra PC. Los apartados de evidencia histórica al final conservan sus fechas y límites originales.
+Los comandos se ejecutan en PowerShell desde la raíz. La [revisión histórica del 13 de octubre](historial/revision-avance-2026-10-13.md) y [demo-local.md](demo-local.md) documentan 238 pruebas y 48 comprobaciones posteriores de las seis capacidades. Esos logs no certifican el alcance ampliado ni reproducción integral en otra PC. Los apartados de evidencia histórica al final conservan sus fechas y límites originales.
 
 ## Qué se puede probar hoy
 
@@ -211,4 +211,4 @@ validado con `pip check`, instalación local sin dependencias adicionales y
 285 pruebas; la suite final, con la prueba adicional de conservación de logs,
 pasó 286. Conserva los 83 paquetes exactos y excluye rutas editables.
 La revisión humana de Sevan, el CI remoto y la reproducción en otra PC siguen
-pendientes; ver el [registro GER-01](ger-01-reproduccion.md).
+pendientes; ver el [registro GER-01](historial/ger-01-reproduccion.md).

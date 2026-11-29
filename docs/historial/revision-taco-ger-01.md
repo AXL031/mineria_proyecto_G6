@@ -43,7 +43,7 @@ segmentos ni los reportes versionados. Resultado:
 | Silver de origen SHA-256 | `47C786D91FD92D81842BBD83BBA86B5D39FC94F43F9928315884C6E118C2E46C` |
 
 Las tres huellas coinciden con la entrega de TAC-01 y con lo publicado en el
-[contrato analítico](transacciones/contrato-analitico.md).
+[contrato analítico](../transacciones/contrato-analitico.md).
 
 ## Contrato de la etapa `analytics-d1`
 

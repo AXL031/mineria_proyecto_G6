@@ -1,6 +1,6 @@
 # Encargo de Taco — datos analíticos y cierre de segmentos
 
-> **Ampliación técnica del 9 de noviembre en `cierre-semana-13`:** comparación cuantitativa de MiniBatchKMeans y cuantiles, con mismo universo/k/muestra de silueta y presupuesto de remuestras. [Síntesis](../evaluacion-comparativa.md); la referencia tiene mayor estabilidad y KMeans mayor silueta. No cambia la exclusión de `isFraud` del ajuste ni acredita aceptación humana. D1 se reconstruye con las mismas huellas. Véase [cierre](../cierre-semana13.md).
+> **Ampliación técnica del 9 de noviembre en `cierre-semana-13`:** comparación cuantitativa de MiniBatchKMeans y cuantiles, con mismo universo/k/muestra de silueta y presupuesto de remuestras. [Síntesis](../../evaluacion-comparativa.md); la referencia tiene mayor estabilidad y KMeans mayor silueta. No cambia la exclusión de `isFraud` del ajuste ni acredita aceptación humana. D1 se reconstruye con las mismas huellas. Véase [cierre](../cierre-semana13.md).
 
 Estado inicial: pendiente. Leer primero [contratos y prioridades](../pendientes-cierre-2026-10-20.md). Trabajar sobre los cambios locales existentes sin descartarlos. Este encargo implementa datos y controles; Cueva implementa la minería de reglas y Sevan el modelo de regresión.
 
@@ -125,7 +125,7 @@ Comando objetivo, después de implementarlo:
 - [x] Ensayar resumen, paginación, detalle de cuenta, segmento inexistente y parámetros inválidos con los artefactos locales ya preparados. Hecho el 21 de octubre: `scripts/verify_segments.py`, 18 comprobaciones aprobadas con 146,629 cuentas (`artifacts/reports/segments-http-check.json`).
 - [x] Conservar la prueba de independencia de `isFraud`: fraude queda solo para describir grupos después del ajuste. Verificado en `tests/unit/test_segments.py` y en D1 (`test_changing_labels_does_not_change_partitions_or_bins`).
 - [ ] Revisar con Cueva Silver/Gold y la corrección de segmentación; registrar nombres, fecha, decisión y evidencia de la aceptación real. Requiere a las personas.
-- [x] Explicar perfiles, k seleccionado, silueta, estabilidad y límites; no presentar grupos como categorías de riesgo validadas. Documentado en el [reporte de segmentación](../transacciones/segmentacion.md) y en el [contrato analítico](../transacciones/contrato-analitico.md); k=2, silueta 0.2305, ARI 0.7280.
+- [x] Explicar perfiles, k seleccionado, silueta, estabilidad y límites; no presentar grupos como categorías de riesgo validadas. Documentado en el [reporte de segmentación](../../transacciones/segmentacion.md) y en el [contrato analítico](../../transacciones/contrato-analitico.md); k=2, silueta 0.2305, ARI 0.7280.
 - [ ] Apoyar a Cueva con procedencia/versión de PaySim y comprobar que las huellas del equipo coinciden. La huella local del CSV coincide con su reporte; falta la confirmación de fuente/licencia de Cueva.
 - [ ] Reproducir su etapa en el clon limpio coordinado por Gerardo, sin copiar Parquet/modelos de esta PC.
 

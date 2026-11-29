@@ -8,7 +8,7 @@
 
 Este documento describe la copia local del proyecto revisada en esa fecha. Incluye cambios locales que pueden no estar publicados en el repositorio remoto. Los resultados numéricos proceden de los reportes existentes; para preparar este documento no se volvieron a entrenar modelos ni a ejecutar la suite de pruebas.
 
-**Actualización de pendientes — 20 de octubre de 2026:** el contraste con el PDF del curso amplía el trabajo futuro con regresión numérica, asociaciones descubiertas, comparación de grafos e integración/reproducción. El historial del desempeño es recomendado y Docker opcional. Para continuar, usar [pendientes vigentes](docs/pendientes-cierre-2026-10-20.md) y sus encargos individuales; los resultados siguientes describen las seis capacidades existentes, no acreditan esas ampliaciones.
+**Actualización de pendientes — 20 de octubre de 2026:** el contraste con el PDF del curso amplía el trabajo futuro con regresión numérica, asociaciones descubiertas, comparación de grafos e integración/reproducción. El historial del desempeño es recomendado y Docker opcional. Para continuar, usar [pendientes vigentes](pendientes-cierre-2026-10-20.md) y sus encargos individuales; los resultados siguientes describen las seis capacidades existentes, no acreditan esas ampliaciones.
 
 ## 1. Definición del proyecto
 
@@ -609,7 +609,7 @@ La preparación local no demuestra que todos los cambios se encuentren publicado
 
 ## 14. Pendientes para cerrar la entrega integral
 
-El detalle vigente por persona, archivos, contratos, pruebas y dependencias está en [la guía del 20 de octubre](docs/pendientes-cierre-2026-10-20.md). Además de los pendientes de validación siguientes, se asignaron estas implementaciones futuras:
+El detalle vigente por persona, archivos, contratos, pruebas y dependencias está en [la guía del 20 de octubre](pendientes-cierre-2026-10-20.md). Además de los pendientes de validación siguientes, se asignaron estas implementaciones futuras:
 
 | Implementación | Responsable | Alcance |
 | --- | --- | --- |

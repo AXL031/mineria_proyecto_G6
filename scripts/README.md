@@ -10,7 +10,7 @@ dependencias; `--force` reconstruye toda esa selección, incluido fraude.
 El reuso exige recibos con huellas de entradas/configuración/código/entorno y
 salidas, y se publica `artifacts/reports/demo/preparation-manifest.json` incluso
 ante fallo. Los Markdown de demo se escriben bajo `artifacts/reports/demo/`.
-Consultar el [registro GER-01](../docs/ger-01-reproduccion.md) y el instalador
+Consultar el [registro GER-01](../docs/historial/ger-01-reproduccion.md) y el instalador
 `scripts/setup_env.ps1 -UseLock` para las versiones exactas validadas.
 
 ## Cierre de semana 13
@@ -21,7 +21,7 @@ Consultar el [registro GER-01](../docs/ger-01-reproduccion.md) y el instalador
 - `verify_demo.py --profile full`: exige siete páginas/capacidades; escribe evidencia también ante fallo; P2 omitido explícitamente.
 - `verify_local_delivery.py`: inicia API/panel en puertos libres, ejecuta el verificador integral y detiene únicamente sus propios procesos. No modifica el archivo de procesos de otra demo.
 
-Los reportes y pendientes actuales están en [cierre-semana13.md](../docs/cierre-semana13.md).
+Los reportes y pendientes actuales están en [cierre-semana13.md](../docs/historial/cierre-semana13.md).
 
 Comandos reproducibles de ingesta, transformación, entrenamiento y evaluación. Cada comando deberá indicar entradas, salidas y forma de ejecución.
 
@@ -240,7 +240,7 @@ mediante `python scripts/verify_forecast_delivery.py`. Verifica los artefactos,
 cantidad/monto y horizontes por HTTP real, la página con AppTest y los cortes
 temporales sobre Silver; guarda evidencia bajo `artifacts/reports/ger-03/`.
 No entrena modelos ni acredita revisión visual o aceptación humana. Consultar
-el [registro de GER-03](../docs/pronosticos/aceptacion-ger-03.md).
+el [registro de GER-03](../docs/historial/pronosticos/aceptacion-ger-03.md).
 
 `monitor_forecast_shift.py` compara los 25 steps operativos recientes (694–718)
 con el tramo reservado 719–743. Mide volumen, monto, distribución de montos,

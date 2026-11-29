@@ -1,8 +1,8 @@
 # Plan de desarrollo y responsabilidades
 
-> **Estado de cierre del 9 de noviembre de 2026:** el alcance hasta semana 13 se desarrolla en `cierre-semana-13`. Consultar la [matriz de 19 entregables con responsables](matriz-entregables.md), el [registro de ejecución y pendientes humanos](cierre-semana13.md) y el [guion](guion-tercera-presentacion.md). Asociaciones/regresión ya tienen implementación y corrida real; las declaraciones de «trabajo futuro» del plan de octubre describen su estado de partida. Los encargos siguen siendo especificaciones y reparto, no evidencia de aprobación de personas.
+> **Estado de cierre del 9 de noviembre de 2026:** el alcance hasta semana 13 se desarrolla en `cierre-semana-13`. Consultar la [matriz de 19 entregables con responsables](../matriz-entregables.md), el [registro de ejecución y pendientes humanos](cierre-semana13.md) y el [guion](guion-tercera-presentacion.md). Asociaciones/regresión ya tienen implementación y corrida real; las declaraciones de «trabajo futuro» del plan de octubre describen su estado de partida. Los encargos siguen siendo especificaciones y reparto, no evidencia de aprobación de personas.
 
-Este documento concreta las etapas y entregas de los seis integrantes. Complementa las [bases del proyecto](bases-del-proyecto.md) y el [inventario de datasets](datasets.md). Las fechas se acordarán cuando el equipo confirme su disponibilidad y los requisitos del curso.
+Este documento concreta las etapas y entregas de los seis integrantes. Complementa las [bases del proyecto](bases-del-proyecto.md) y el [inventario de datasets](../datasets.md). Las fechas se acordarán cuando el equipo confirme su disponibilidad y los requisitos del curso.
 
 ## Pendientes vigentes — 20 de octubre de 2026
 
@@ -27,7 +27,7 @@ El contraste con los entregables del curso incorpora regresión numérica, descu
 
 ### Preparación local para demo — actualización posterior
 
-Se completaron servicio, endpoints y página de reclamos sobre el clasificador existente, con tendencias de Silver, evaluación y ejemplos de errores. Se reconstruyeron los artefactos de crédito, temporal, segmentos y reclamos en esta PC. Grafos respeta la muestra elegida en todas las consultas y embebe su HTML sin archivo compartido ni descarga de la biblioteca de red. Los seis módulos tienen recorrido API–panel. La [guía de demo](demo-local.md) contiene casos, arranque, verificación y parada; el ensayo pasó **48 comprobaciones** con HTTP real y las páginas.
+Se completaron servicio, endpoints y página de reclamos sobre el clasificador existente, con tendencias de Silver, evaluación y ejemplos de errores. Se reconstruyeron los artefactos de crédito, temporal, segmentos y reclamos en esta PC. Grafos respeta la muestra elegida en todas las consultas y embebe su HTML sin archivo compartido ni descarga de la biblioteca de red. Los seis módulos tienen recorrido API–panel. La [guía de demo](../demo-local.md) contiene casos, arranque, verificación y parada; el ensayo pasó **48 comprobaciones** con HTTP real y las páginas.
 
 Los pendientes de implementación de reclamos y de reconstrucción local que aparecen en el resumen previo siguiente quedan resueltos por esta preparación. Se mantienen la lectura humana cruzada de errores/contratos, fuentes/licencias, referencia comparable de grafos y reproducción integral desde otro clon/Docker. Esta preparación se hizo aquí a solicitud de Cueva; no acredita aceptación de los responsables originales ni publicación de los cambios nuevos.
 
@@ -56,19 +56,19 @@ Las secciones siguientes conservan evidencia y alcance originales. Para asignar 
 
 ### Cierre técnico de Cueva — fraude y patrones
 
-La [entrega de fraude](fraude/cierre-entrega.md) añade asociaciones descriptivas, `GET /api/fraud/patterns`, consulta desde la página y comandos de reproducción/verificación HTTP. Se revisó técnicamente el contrato Silver del lado de fraude a solicitud de Cueva y se comprobó la interfaz en navegador. La reconstrucción completa desde Bronze en una copia aislada y un entorno nuevo terminó correctamente, reprodujo las métricas y pasó 14 comprobaciones HTTP/página; la suite tiene 160 pruebas aprobadas. El módulo puede avanzar independientemente de las entregas pendientes de otros dominios. La revisión humana cruzada del PR y las decisiones de procedencia/licencia siguen a cargo del equipo; no se declaran realizadas por estas comprobaciones.
+La [entrega de fraude](../fraude/cierre-entrega.md) añade asociaciones descriptivas, `GET /api/fraud/patterns`, consulta desde la página y comandos de reproducción/verificación HTTP. Se revisó técnicamente el contrato Silver del lado de fraude a solicitud de Cueva y se comprobó la interfaz en navegador. La reconstrucción completa desde Bronze en una copia aislada y un entorno nuevo terminó correctamente, reprodujo las métricas y pasó 14 comprobaciones HTTP/página; la suite tiene 160 pruebas aprobadas. El módulo puede avanzar independientemente de las entregas pendientes de otros dominios. La revisión humana cruzada del PR y las decisiones de procedencia/licencia siguen a cargo del equipo; no se declaran realizadas por estas comprobaciones.
 
 ### Avance de Angel — reclamos
 
-Se corrigió el rango temporal del [perfil](reclamos/perfil-complaints.md): las fechas se interpretan antes de comparar y el rango real es 2011-12-01 a 2016-04-25, coherente con los conteos anuales. Se construyó el Silver de reclamos ([contrato](reclamos/contrato-silver.md) y [calidad](reclamos/calidad-silver.md)): 555,957 filas, 0 rechazos, 66,806 narrativas y 7,057 envíos anteriores a la recepción marcados sin rechazarlos. Las censuras de la CFPB se sustituyen por marcadores en `narrative_clean`. Se entrenó un clasificador de producto a partir de la narrativa, evaluado en una prueba cronológica ([resultados](reclamos/resultados-modelo.md)): macro-F1 0.728 frente a 0.668 de Naive Bayes y 0.037 de la referencia trivial. Los [ejemplos de error](reclamos/revision-ejemplos.md) están extraídos y comentados. Quedan pendientes la confirmación humana de esa lectura, el servicio, la API, la página y la navegación con Rhamses.
+Se corrigió el rango temporal del [perfil](../reclamos/perfil-complaints.md): las fechas se interpretan antes de comparar y el rango real es 2011-12-01 a 2016-04-25, coherente con los conteos anuales. Se construyó el Silver de reclamos ([contrato](../reclamos/contrato-silver.md) y [calidad](../reclamos/calidad-silver.md)): 555,957 filas, 0 rechazos, 66,806 narrativas y 7,057 envíos anteriores a la recepción marcados sin rechazarlos. Las censuras de la CFPB se sustituyen por marcadores en `narrative_clean`. Se entrenó un clasificador de producto a partir de la narrativa, evaluado en una prueba cronológica ([resultados](../reclamos/resultados-modelo.md)): macro-F1 0.728 frente a 0.668 de Naive Bayes y 0.037 de la referencia trivial. Los [ejemplos de error](../reclamos/revision-ejemplos.md) están extraídos y comentados. Quedan pendientes la confirmación humana de esa lectura, el servicio, la API, la página y la navegación con Rhamses.
 
 ### Avance de Gerardo — modelo principal temporal
 
-La [comparación de Holt-Winters](pronosticos/resultados-holt-winters.md)
+La [comparación de Holt-Winters](../pronosticos/resultados-holt-winters.md)
 evalúa tres configuraciones aditivas junto con Naive y Naive estacional sobre
 las mismas cuatro ventanas, sin usar el tramo 719–743. Ninguna configuración
 ajustada mejora el MAE de Naive; por ello Naive se mantiene como selección para
-cantidad y monto. El [monitoreo histórico](pronosticos/resultados-monitoreo.md)
+cantidad y monto. El [monitoreo histórico](../pronosticos/resultados-monitoreo.md)
 compara los steps 694–718 con 719–743 y detecta cambios en los seis indicadores
 configurados. `GET /api/forecast/projection`, `GET /api/forecast/monitoring` y
 la página `04_pronosticos.py` integran la proyección Naive y el monitoreo sin
@@ -105,7 +105,7 @@ Estado basado en el código, reportes y referencias Git disponibles en esta copi
 - Entorno común instalado con Python 3.12.14 y `pip check` aprobado. Suite completa: **111 pruebas aprobadas**, incluidas API, equivalencia Bronze/Silver e interacciones de Streamlit. Las pruebas de grafos aún usan un grafo en memoria y no validan su carga completa del CSV.
 - Demostración de fraude comprobada con AppTest contra una API real en localhost y el artefacto Silver: formulario, métricas e identidad del modelo coinciden. No sustituye una revisión visual en navegador ni las revisiones del equipo.
 - Procedencia y licencia de los tres CSV siguen pendientes. No hay llave compartida demostrada entre fuentes.
-- La guía de ejecución, dependencias, comprobaciones y criterios de aceptación está en [pruebas y reproducción](pruebas-reproduccion.md).
+- La guía de ejecución, dependencias, comprobaciones y criterios de aceptación está en [pruebas y reproducción](../pruebas-reproduccion.md).
 
 ## Etapas de desarrollo
 
@@ -204,7 +204,7 @@ busca el modelo anterior en `artifacts/models/fraud/model.joblib`.
 
 #### Pendientes de Cueva
 
-El [cierre de entrega del 12 de octubre](fraude/cierre-entrega.md) contiene la
+El [cierre de entrega del 12 de octubre](../fraude/cierre-entrega.md) contiene la
 evidencia vigente y reemplaza los pendientes técnicos históricos: revisión
 Silver desde fraude, comprobación visual y asociaciones sencillas ya tienen
 implementación/evidencia. La reproducción aislada se registra allí.
@@ -237,7 +237,7 @@ implementación/evidencia. La reproducción aislada se registra allí.
 
 #### Incremento implementado — 11 de octubre de 2026
 
-- Documentos: [perfil](credito/perfil-credito.md), [calidad Silver](credito/calidad-silver.md), [contrato de variables](credito/contrato-variables.md) y [resultados](credito/resultados-modelo.md).
+- Documentos: [perfil](../credito/perfil-credito.md), [calidad Silver](../credito/calidad-silver.md), [contrato de variables](../credito/contrato-variables.md) y [resultados](../credito/resultados-modelo.md).
 - Código: `src/bankshield/{ingestion/credit_profile,transforms/silver_credit,features/credit,models/credit,services/credit}.py`, `api/routers/credit.py`, `dashboard/pages/02_credito.py` y `configs/credit.json`.
 - `loan_grade` y `loan_int_rate` se excluyen del modelo principal porque las fija el prestamista tras evaluar el riesgo; una variante comparativa muestra cuánto mejoran (ROC-AUC 0.9388) sin recomendarla para decidir.
 - La página se comprobó en un navegador contra la API real y el modelo entrenado (11 de octubre). Las pruebas usan artefactos entrenados con datos sintéticos; las métricas citadas provienen de una ejecución local completa sobre el CSV, cuyo modelo no se sube a Git.
@@ -277,7 +277,7 @@ Pendientes: confirmar con la fuente original la semántica de `loan_status` (res
 #### Incremento implementado — 13 de octubre de 2026
 
 - Corrección metodológica: `CLUSTER_COLUMNS` deja fuera `fraud_rate_received` y cualquier derivado de `isFraud`; la etiqueta solo perfila los segmentos. Nueva prueba `test_clustering_is_independent_of_fraud_label` que exige matriz y etiquetas idénticas al cambiar solo el fraude.
-- Reporte regenerado: 146,629 cuentas reincidentes, k=2 por silueta (0.2305) y estabilidad ARI media 0.7280 (ver [segmentación](transacciones/segmentacion.md)).
+- Reporte regenerado: 146,629 cuentas reincidentes, k=2 por silueta (0.2305) y estabilidad ARI media 0.7280 (ver [segmentación](../transacciones/segmentacion.md)).
 - Servicio `services/segments.py`, router `api/routers/segments.py` (`GET /api/segments/summary`, `GET /api/segments/{segmento}/accounts`, `GET /api/segments/{segmento}/account/{cuenta}`) y página `dashboard/pages/06_segmentos.py` consumiendo la API por HTTP con manejo de 503.
 - Pruebas nuevas: `test_api_segments.py` (servicio y API) y `test_segments_dashboard.py` (AppTest).
 
@@ -286,7 +286,7 @@ Pendientes: confirmar con la fuente original la semántica de `loan_status` (res
 - Nueva tabla analítica compartida `data/gold/analytics/transactions.parquet` para asociaciones (Cueva) y regresión (Sevan): `row_id`, `step`, `type`, `amount`, `oldbalanceOrg`, `isFraud`, `partition`, `amount_bin` y `origin_balance_bin`.
 - Particiones nuevas sin mezclar filas: `train` 1–323, `validation` 324–378, `test` 379–718 y `stress` 719–743. El tramo final se separa porque solo contiene fraude; por eso `test` tiene 918,321 filas y no las 918,617 de la prueba histórica de fraude.
 - Terciles de `amount` y `oldbalanceOrg` ajustados solo con `train` y aplicados sin cambios al resto: cortes 21,649.48 / 157,428.26 y 28.00 / 51,716.00.
-- Ejecución completa: 6,362,620 filas, 0 excluidas, monto y fraudes conservados, nueve controles aprobados y dos corridas con la misma huella. Contrato y límites en el [contrato analítico](transacciones/contrato-analitico.md).
+- Ejecución completa: 6,362,620 filas, 0 excluidas, monto y fraudes conservados, nueve controles aprobados y dos corridas con la misma huella. Contrato y límites en el [contrato analítico](../transacciones/contrato-analitico.md).
 - `scripts/verify_segments.py` ensaya los endpoints de segmentos con los artefactos locales: 18 comprobaciones aprobadas (resumen, paginación, detalle, 404, 422 y 503). La consulta de cuentas ahora ordena por actividad, como indicaba su contrato.
 
 **Pendientes:** revisión humana cruzada del contrato con Cueva y de la navegación con Rhamses–Angel; verificar el recorrido completo desde un clon limpio. La aceptación de D1 por Cueva y Sevan y la revisión de particiones por Gerardo son revisiones de personas, no pruebas automáticas.

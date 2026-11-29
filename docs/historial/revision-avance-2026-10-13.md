@@ -6,7 +6,7 @@
 
 ### Actualización posterior: demo local de seis módulos
 
-Se preparó la demo en esta PC sobre `948cda6`: nuevo servicio/API/página de reclamos, tendencias, clasificación, evaluación y ejemplos de prueba; artefactos completos de crédito, temporal, segmentos y reclamos reconstruidos. Se reutilizaron Silver transaccional y fraude-Silver. Se corrigieron consultas de redes para mantener la muestra y renderizar HTML embebido sin problemas de codificación Windows ni archivo compartido. El [guion de demo](demo-local.md) documenta casos y scripts de preparación/arranque/parada.
+Se preparó la demo en esta PC sobre `948cda6`: nuevo servicio/API/página de reclamos, tendencias, clasificación, evaluación y ejemplos de prueba; artefactos completos de crédito, temporal, segmentos y reclamos reconstruidos. Se reutilizaron Silver transaccional y fraude-Silver. Se corrigieron consultas de redes para mantener la muestra y renderizar HTML embebido sin problemas de codificación Windows ni archivo compartido. El [guion de demo](../demo-local.md) documenta casos y scripts de preparación/arranque/parada.
 
 La suite final pasó **238 pruebas en 29.857 segundos** (log `artifacts/reports/demo/test-suite.log`). El ensayo con HTTP real y las seis páginas pasó **48 comprobaciones**, registrado en `artifacts/reports/demo/delivery-check.json`. Esto resuelve los pendientes de desarrollo de reclamos y preparación de artefactos locales enumerados en el corte anterior de este informe. La aceptación humana, confirmación de fuentes, referencia de grafos, clon limpio en otra PC y Docker siguen pendientes. La preparación nueva es local; no se presume publicada en GitHub ni realizada por los responsables originales.
 
@@ -31,7 +31,7 @@ La integración de Taco pasó **230 pruebas en 20.814 segundos**, con Python 3.1
 
 ## Cueva — fraude y patrones
 
-**Implementado:** perfil/contrato, variables anteriores a la operación, referencia y clasificador, cortes temporales y umbral en validación, análisis de errores, patrones descriptivos, predicción/métricas/patrones por API y página. El [cierre de entrega](fraude/cierre-entrega.md) documenta reconstrucción completa en una copia aislada, métricas reproducidas y 14 comprobaciones HTTP/página.
+**Implementado:** perfil/contrato, variables anteriores a la operación, referencia y clasificador, cortes temporales y umbral en validación, análisis de errores, patrones descriptivos, predicción/métricas/patrones por API y página. El [cierre de entrega](../fraude/cierre-entrega.md) documenta reconstrucción completa en una copia aislada, métricas reproducidas y 14 comprobaciones HTTP/página.
 
 **Pendientes:**
 
@@ -43,7 +43,7 @@ La integración de Taco pasó **230 pruebas en 20.814 segundos**, con Python 3.1
 
 ## Sevan — crédito y explicabilidad
 
-**Implementado:** perfil, Silver, contrato de variables, referencias y boosting, calibración, umbral por coste, explicaciones por oclusión, API y página. Los [resultados documentados](credito/resultados-modelo.md) incluyen ROC-AUC 0.8886 y AP 0.7968; no se reentrenó el modelo en esta revisión.
+**Implementado:** perfil, Silver, contrato de variables, referencias y boosting, calibración, umbral por coste, explicaciones por oclusión, API y página. Los [resultados documentados](../credito/resultados-modelo.md) incluyen ROC-AUC 0.8886 y AP 0.7968; no se reentrenó el modelo en esta revisión.
 
 **Pendientes:**
 
@@ -69,7 +69,7 @@ La integración de Taco pasó **230 pruebas en 20.814 segundos**, con Python 3.1
 
 ## Gerardo — pronósticos, monitoreo y reproducción
 
-**Implementado:** Gold por `step`, exploración, cuatro ventanas de backtesting de horizonte 24 sobre steps 1–718; Naive, Naive estacional y tres configuraciones Holt-Winters. [Holt-Winters no mejora el MAE](pronosticos/resultados-holt-winters.md), por lo que Naive permanece seleccionado. El [monitoreo](pronosticos/resultados-monitoreo.md) compara 694–718 con 719–743 y detecta cambios en seis indicadores. Servicio, endpoints `/api/forecast/projection` y `/api/forecast/monitoring`, página `04_pronosticos.py` y pruebas ya están integrados localmente.
+**Implementado:** Gold por `step`, exploración, cuatro ventanas de backtesting de horizonte 24 sobre steps 1–718; Naive, Naive estacional y tres configuraciones Holt-Winters. [Holt-Winters no mejora el MAE](../pronosticos/resultados-holt-winters.md), por lo que Naive permanece seleccionado. El [monitoreo](../pronosticos/resultados-monitoreo.md) compara 694–718 con 719–743 y detecta cambios en seis indicadores. Servicio, endpoints `/api/forecast/projection` y `/api/forecast/monitoring`, página `04_pronosticos.py` y pruebas ya están integrados localmente.
 
 **Pendientes:**
 
@@ -82,7 +82,7 @@ La integración de Taco pasó **230 pruebas en 20.814 segundos**, con Python 3.1
 
 ## Angel — reclamos, NLP y navegación
 
-**Implementado:** perfil con rango cronológico corregido (2011-12-01 a 2016-04-25), Silver de 555,957 filas, 66,806 narrativas y limpieza de censuras. Referencia trivial, Naive Bayes y TF-IDF/regresión logística para producto. [Prueba cronológica](reclamos/resultados-modelo.md): macro-F1 0.728 frente a 0.668 y 0.037; [ejemplos de error](reclamos/revision-ejemplos.md) extraídos y comentados.
+**Implementado:** perfil con rango cronológico corregido (2011-12-01 a 2016-04-25), Silver de 555,957 filas, 66,806 narrativas y limpieza de censuras. Referencia trivial, Naive Bayes y TF-IDF/regresión logística para producto. [Prueba cronológica](../reclamos/resultados-modelo.md): macro-F1 0.728 frente a 0.668 y 0.037; [ejemplos de error](../reclamos/revision-ejemplos.md) extraídos y comentados.
 
 **Pendientes:**
 
@@ -98,7 +98,7 @@ La integración de Taco pasó **230 pruebas en 20.814 segundos**, con Python 3.1
 
 **Implementado:** Bronze → Silver con tipos y controles, reporte completo de 6,362,620 filas, mart Gold por transacción, variables de destinos con al menos diez operaciones, referencia de cuantiles, MiniBatchKMeans, selección por silueta y estabilidad ARI. Los cinco commits nuevos excluyen `fraud_rate_received` de `CLUSTER_COLUMNS`, comprueban que cambiar solo `isFraud` conserva matriz y etiquetas, y añaden servicio, endpoints y página `06_segmentos.py` conectada mediante HTTP.
 
-**Bloqueo de etiqueta resuelto:** fraude se conserva para describir grupos después del ajuste y queda fuera de la matriz. El [reporte regenerado](transacciones/segmentacion.md) documenta 146,629 cuentas, k=2, silueta 0.2305 y ARI medio 0.7280; reemplaza los resultados anteriores de k=5 y ARI 0.3883. Son resultados documentados por Taco; esta integración no repite el agrupamiento completo.
+**Bloqueo de etiqueta resuelto:** fraude se conserva para describir grupos después del ajuste y queda fuera de la matriz. El [reporte regenerado](../transacciones/segmentacion.md) documenta 146,629 cuentas, k=2, silueta 0.2305 y ARI medio 0.7280; reemplaza los resultados anteriores de k=5 y ARI 0.3883. Son resultados documentados por Taco; esta integración no repite el agrupamiento completo.
 
 **Consultas disponibles:** `/api/segments/summary`, `/api/segments/{segment_id}/accounts` con límite/offset, y `/api/segments/{segment_id}/account/{account_id}`. Manejo de artefacto ausente (503), segmento/cuenta desconocidos (404) y parámetros inválidos (422). La página muestra métricas, perfiles, referencia y cuentas.
 

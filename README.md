@@ -22,11 +22,11 @@ powershell -ExecutionPolicy Bypass -File scripts/start_demo.ps1
 El cierre se desarrolla en la rama `cierre-semana-13`. Incluye asociaciones descubiertas, regresión numérica y comparación de clustering, series y grafos, además de los seis módulos existentes. Los modelos se preparan offline y la API/panel solo consulta los artefactos.
 
 - [Matriz de los 19 entregables y encargados](docs/matriz-entregables.md).
-- [Estado técnico, resultados y pendientes humanos](docs/cierre-semana13.md).
+- [Estado técnico, resultados y pendientes humanos](docs/historial/cierre-semana13.md).
 - [Problema, preguntas, objetivos y CRISP-DM](docs/metodologia-y-negocio.md).
 - [Diccionario de las tres fuentes](docs/diccionario-datos.md), [inventario y fuentes](docs/datasets.md).
 - [Fichas de KPIs e indicadores](docs/kpis-negocio.md) y [comparación por técnica](docs/evaluacion-comparativa.md).
-- [Guion para la tercera presentación](docs/guion-tercera-presentacion.md).
+- [Guion para la tercera presentación](docs/historial/guion-tercera-presentacion.md).
 
 ## Preparar, ejecutar y verificar
 
@@ -71,6 +71,6 @@ El último comando genera fichas y comparación desde reportes reales, con huell
 
 ## Antecedentes y límites
 
-[Plan y responsabilidades](docs/plan-desarrollo.md), [contratos de octubre](docs/pendientes-cierre-2026-10-20.md) y [contexto original](BANKSHIELD_CONTEXTO_COMPLETO.md) conservan las decisiones e historia. Para estado actual prevalecen matriz y cierre de semana 13.
+[Plan y responsabilidades](docs/historial/plan-desarrollo.md), [contratos de octubre](docs/historial/pendientes-cierre-2026-10-20.md) y [contexto original](docs/historial/BANKSHIELD_CONTEXTO_COMPLETO.md) conservan las decisiones e historia. Para estado actual prevalecen matriz y cierre de semana 13.
 
 PaySim es simulación, step no es fecha y no se inventa moneda. Ningún resultado constituye política bancaria, recomendación de crédito o evidencia de ahorro real. Semana 16 tiene clasificación, NLP, explicabilidad, monitoreo y producto final; algunos ya están adelantados. Docker e historial ampliado siguen como P2 del plan.

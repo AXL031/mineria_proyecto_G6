@@ -11,7 +11,7 @@ La raíz registra siete módulos y capacidades `association_mining`, `numeric_re
 | GET | `/api/regression/model` | Comparación, particiones, muestreo y versiones del mismo pipeline. |
 | GET | `/api/regression/examples` | limit 1–100, offset >=0, muestra de test con model_id verificado. |
 
-Regresión usa BANKSHIELD_REGRESSION_MODEL y artefactos hermanos. Nuevos contratos: 422 entrada inválida; 503 ausente/incompatible; página vacía válida 200. Ninguna ruta entrena modelos. [Contrato de regresión](../docs/regresion/contrato-variables.md), [matriz](../docs/matriz-entregables.md) y [cierre](../docs/cierre-semana13.md).
+Regresión usa BANKSHIELD_REGRESSION_MODEL y artefactos hermanos. Nuevos contratos: 422 entrada inválida; 503 ausente/incompatible; página vacía válida 200. Ninguna ruta entrena modelos. [Contrato de regresión](../docs/regresion/contrato-variables.md), [matriz](../docs/matriz-entregables.md) y [cierre](../docs/historial/cierre-semana13.md).
 
 Servicio web backend construido con **FastAPI** que expone endpoints analíticos para consumo de la plataforma y el dashboard interactivo.
 

@@ -32,11 +32,11 @@ estricto en `artifacts/reports/insights/` que la API sirve en `GET /api/insights
 | 7 | Preguntas de negocio | Tabla de adaptación más abajo |
 | 8a | Apriori, FP-Growth, ECLAT; support/confidence/lift | `models/association_algorithms.py`, `compare_association_algorithms.py`; `GET /api/insights/associations_comparison`; página **Reglas de asociación**. Selección validada: `GET /api/fraud/associations` |
 | 8b | ≥ 2 técnicas de clustering; RFM, LRFM, CLV, ABC/XYZ | `models/customer_value.py` (K-Means, jerárquico Ward, DBSCAN, K-Medoids); página **Valor y clustering**; segmentos históricos en **Segmentos de cuentas** |
-| 9 | Series temporales (ARIMA/SARIMA…) | Naive, estacional, Holt-Winters, ARIMA/SARIMA con backtesting: [pronosticos/](pronosticos/), página **Pronósticos**; horizontes en [pronosticos/horizontes.md](pronosticos/horizontes.md) |
-| 10 | Grafos: relaciones, comunidades, patrones | PageRank, patrones fan-in/fan-out, comparación red vs volumen ([grafos/](grafos/)); comunidades Louvain/propagación en `models/graph_communities.py`, página **Comunidades** |
-| 11 | Regresión (lineal, Ridge, Lasso, Elastic Net, RF, boosting) | Regresión oficial ([regresion/](regresion/)); comparación ampliada en `GET /api/insights/model_comparison`, página **Modelos y preparación** |
+| 9 | Series temporales (ARIMA/SARIMA…) | Naive, estacional, Holt-Winters, ARIMA/SARIMA con backtesting: [pronosticos/](pronosticos), página **Pronósticos**; horizontes en [pronosticos/horizontes.md](pronosticos/horizontes.md) |
+| 10 | Grafos: relaciones, comunidades, patrones | PageRank, patrones fan-in/fan-out, comparación red vs volumen ([grafos/](grafos)); comunidades Louvain/propagación en `models/graph_communities.py`, página **Comunidades** |
+| 11 | Regresión (lineal, Ridge, Lasso, Elastic Net, RF, boosting) | Regresión oficial ([regresion/](regresion)); comparación ampliada en `GET /api/insights/model_comparison`, página **Modelos y preparación** |
 | 12 | Clasificación (RF, GB, XGBoost, SVM, NB) | Fraude y crédito en producción; comparación de 6–7 clasificadores con CV en **Modelos y preparación** |
-| 13 | Minería de textos (pipeline completo) | Clasificador TF-IDF de producto ([reclamos/](reclamos/)); tópicos NMF/LDA, términos relacionados y aspectos en `models/text_topics.py`, página **Tópicos y opiniones** |
+| 13 | Minería de textos (pipeline completo) | Clasificador TF-IDF de producto ([reclamos/](reclamos)); tópicos NMF/LDA, términos relacionados y aspectos en `models/text_topics.py`, página **Tópicos y opiniones** |
 | 14 | Ingeniería de características: nuevas variables, integración, formateo, colinealidad, selección, PCA/LDA/QDA | `models/feature_lab.py`, `GET /api/insights/feature_engineering`, pestaña **Ingeniería de características** |
 | 15 | Limpieza, balanceo (under/over/SMOTE/ADASYN), codificación, escalamiento, outliers (IQR/Z) | Silver por fuente + `feature_lab.py` (calidad del Bronze, comparación de estrategias), pestaña **Preparación de datos** |
 | 16 | SHAP, LIME, feature importance, visualización | `bankshield/explain.py`; `POST /api/explain/fraud`, `POST /api/explain/credit`; página **Explicabilidad** |

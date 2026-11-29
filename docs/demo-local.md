@@ -1,6 +1,6 @@
 # Demo local de BankShield — 13 de octubre de 2026
 
-> Esta guía describe la demo existente de seis módulos. Las ampliaciones de regresión, asociaciones descubiertas y comparación de grafos están pendientes según [el backlog del 20 de octubre](pendientes-cierre-2026-10-20.md). Angel actualizará el guion y Gerardo la preparación cuando se implementen; los comandos de esas capacidades nuevas no se consideran disponibles por estar especificados.
+> Esta guía describe la demo existente de seis módulos. Las ampliaciones de regresión, asociaciones descubiertas y comparación de grafos están pendientes según [el backlog del 20 de octubre](historial/pendientes-cierre-2026-10-20.md). Angel actualizará el guion y Gerardo la preparación cuando se implementen; los comandos de esas capacidades nuevas no se consideran disponibles por estar especificados.
 
 ## Abrir y arrancar
 

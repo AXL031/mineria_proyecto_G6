@@ -31,7 +31,7 @@ La recomendación de límite de crédito queda como investigación posterior: un
 
 ## Decisión sobre datos
 
-Los tres archivos aportados representan entidades distintas. **No existe una llave de cliente compartida demostrada** entre las transacciones, el crédito y los reclamos. No se unirán por posición de fila, nombres de campo parecidos ni identificadores inventados. El warehouse tendrá marts separados por fuente; cualquier vista integrada será un ejemplo sintético o una agregación explícitamente marcada. El [inventario local](datasets.md) documenta los archivos disponibles.
+Los tres archivos aportados representan entidades distintas. **No existe una llave de cliente compartida demostrada** entre las transacciones, el crédito y los reclamos. No se unirán por posición de fila, nombres de campo parecidos ni identificadores inventados. El warehouse tendrá marts separados por fuente; cualquier vista integrada será un ejemplo sintético o una agregación explícitamente marcada. El [inventario local](../datasets.md) documenta los archivos disponibles.
 
 | Dominio | Fuente candidata | Uso posible | Límite que condiciona el diseño |
 | --- | --- | --- | --- |
@@ -136,4 +136,4 @@ La primera demostración se considera integrada cuando estas seis entregas funci
 
 ## Archivo de referencia
 
-La propuesta original mencionó IEEE-CIS y Home Credit como posibles fuentes. El desarrollo actual parte de los tres archivos inventariados en [datasets.md](datasets.md), cuyos esquemas son distintos. Cualquier cambio de fuente deberá actualizar contratos, métricas y esta documentación.
+La propuesta original mencionó IEEE-CIS y Home Credit como posibles fuentes. El desarrollo actual parte de los tres archivos inventariados en [datasets.md](../datasets.md), cuyos esquemas son distintos. Cualquier cambio de fuente deberá actualizar contratos, métricas y esta documentación.

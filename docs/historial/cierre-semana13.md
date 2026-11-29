@@ -44,7 +44,7 @@ El preparador verificó datos/modelos ya presentes antes de reutilizarlos en la 
 | Grafos / Rhamses | Prefijo 10,000, k=100: red cubre 7/68 fraudes; volumen 9/68. En 50,000: red 7/100; volumen 8/100. | La referencia gana en esos casos; evaluación retrospectiva y no representativa de toda la red. |
 | Integración/evidencia / Angel | Siete módulos y capacidades explícitas, KPIs, matriz, diccionario, guion y verificador full. | Cada dueño conserva responsabilidad académica; ninguna revisión humana se presume realizada. |
 
-Los resultados completos se generan desde [asociaciones](fraude/asociaciones-descubiertas.md), [regresión](regresion/resultados-modelo.md), [clustering](transacciones/segmentacion.md), [grafos](grafos/comparacion-alertas.md) y [síntesis comparativa](evaluacion-comparativa.md). No se suman coberturas de reglas solapadas ni se comparan métricas de tareas distintas como si midieran lo mismo.
+Los resultados completos se generan desde [asociaciones](../fraude/asociaciones-descubiertas.md), [regresión](../regresion/resultados-modelo.md), [clustering](../transacciones/segmentacion.md), [grafos](../grafos/comparacion-alertas.md) y [síntesis comparativa](../evaluacion-comparativa.md). No se suman coberturas de reglas solapadas ni se comparan métricas de tareas distintas como si midieran lo mismo.
 
 ## Comandos de reproducción
 
@@ -76,4 +76,4 @@ La preparación predeterminada ahora es full. `--scope current`/`--profile curre
 | Publicar esta rama y comprobar su CI remoto si se decide compartirla. | Equipo; sin push/merge realizado en este cierre. |
 | Acordar fecha académica y ensayar exposición con el guion. | Equipo; Angel consolida. |
 
-La [matriz](matriz-entregables.md) conserva estos límites: la implementación técnica hasta semana 13 está disponible, y el cierre académico integral depende de esas comprobaciones humanas y de fuentes. Los avances previos de semana 16 no se usan para sustituir requisitos de las semanas 7/10/13.
+La [matriz](../matriz-entregables.md) conserva estos límites: la implementación técnica hasta semana 13 está disponible, y el cierre académico integral depende de esas comprobaciones humanas y de fuentes. Los avances previos de semana 16 no se usan para sustituir requisitos de las semanas 7/10/13.

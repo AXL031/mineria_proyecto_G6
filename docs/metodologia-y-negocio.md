@@ -40,4 +40,4 @@ KDD describe la transformación de datos a conocimiento y SEMMA orienta explorac
 - Crédito: 32,581 registros, sin fecha ni cliente, duplicados y valores implausibles; [perfil](credito/perfil-credito.md) y [calidad](credito/calidad-silver.md).
 - Reclamos: 555,957 casos; texto minoritario y anonimizado; [perfil](reclamos/perfil-complaints.md) y [calidad](reclamos/calidad-silver.md).
 
-Las figuras se regeneran con los scripts de perfil/serie y las vistas del panel. No se exige un notebook para sustituir código reproducible. Las fuentes exactas de las copias, las revisiones humanas y la ejecución en otra PC se registran honestamente en [cierre](cierre-semana13.md).
+Las figuras se regeneran con los scripts de perfil/serie y las vistas del panel. No se exige un notebook para sustituir código reproducible. Las fuentes exactas de las copias, las revisiones humanas y la ejecución en otra PC se registran honestamente en [cierre](historial/cierre-semana13.md).

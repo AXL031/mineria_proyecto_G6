@@ -5,7 +5,7 @@ ranking de indicadores de red con una referencia que solo usa el volumen
 transaccional.  Ambos métodos seleccionan exactamente ``k`` cuentas por cada
 presupuesto efectivo y se miden con las mismas métricas.
 
-Reglas de diseño (ver ``docs/encargos/rhamses.md``, RHA-01):
+Reglas de diseño (ver ``docs/historial/encargos/rhamses.md``, RHA-01):
 
 - Ningún ranking usa ``fraud_count``, ``isFraud`` ni ``isFlaggedFraud``.  Las
   etiquetas solo se emplean *después* de elegir las cuentas, para medir.

@@ -43,7 +43,7 @@ Rama de cierre: `cierre-semana-13`. Responsables académicos según el plan orig
 
 `prepare_demo.py --scope full` prepara dependencias y artefactos; `verify_demo.py --profile full` exige asociaciones, regresión y comparación de grafos, además de los seis módulos originales. El verificador usa HTTP y AppTest con controles identificados por etiqueta/key. Publica un reporte incluso ante fallo y marca el historial P2 como `skipped_optional` si no se exige.
 
-Los comandos, resultados finales y pendientes se consolidan en [cierre-semana13.md](cierre-semana13.md). Una suite verde solo cubre sus pruebas: las corridas reales y el recorrido integrado son evidencia adicional necesaria.
+Los comandos, resultados finales y pendientes se consolidan en [cierre-semana13.md](historial/cierre-semana13.md). Una suite verde solo cubre sus pruebas: las corridas reales y el recorrido integrado son evidencia adicional necesaria.
 
 ## Fuera de este cierre académico
 
