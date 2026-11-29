@@ -52,7 +52,7 @@ def stages_for(root=ROOT, scope="current"):
         dependencies=("transactions-silver",), inputs=(SILVER,),
         outputs=("data/gold/forecast/transactions_hourly.parquet", "artifacts/reports/forecast_gold.json"),
         configs=("configs/forecast.json",), sources=("src/bankshield/transforms/temporal_transactions.py",))
-    add("forecast-comparison", "prepare_forecast_comparison.py", dependencies=("forecast-gold",),
+    add("forecast-projection", "prepare_forecast_comparison.py", dependencies=("forecast-gold",),
         inputs=("data/gold/forecast/transactions_hourly.parquet",),
         outputs=("artifacts/reports/forecast_comparison.json",), configs=("configs/forecast.json",),
         sources=("src/bankshield/services/forecast.py", "src/bankshield/models/forecast.py",
@@ -128,7 +128,8 @@ def stages_for(root=ROOT, scope="current"):
         "artifacts/reports/graph/comparison.json", "artifacts/models/regression/metrics.json",
         "artifacts/models/associations/rules.json", credit_bronze, complaints_bronze)
     add("academic-evidence", "build_academic_evidence.py", arguments=("--markdown-dir", f"{REPORTS}/academic"),
-        dependencies=("fraud-training", "credit-training", "segments-build", "forecast-comparison", "graph-comparison", "regression", "associations"),
+        dependencies=("fraud-training", "credit-training", "segments-build", "forecast-comparison", "forecast-projection",
+                      "graph-comparison", "regression", "associations"),
         inputs=academic_reports, outputs=("artifacts/reports/academic/summary.json", f"{REPORTS}/academic/kpis-negocio.md",
                                          f"{REPORTS}/academic/evaluacion-comparativa.md"),
         sources=("src/bankshield/analytics_contract.py",))

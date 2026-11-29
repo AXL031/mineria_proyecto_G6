@@ -161,6 +161,8 @@ class PreparationTests(unittest.TestCase):
         self.assertEqual(complete["forecast-comparison"].json_versions,
                          {"artifacts/reports/forecast_holt_winters.json": 2})
         self.assertIn("regression", complete["academic-evidence"].dependencies)
+        names = [stage.name for stage in stages_for(scope="full")]
+        self.assertEqual(len(names), len(set(names)), "Etapas duplicadas en el registro")
 
     def test_demo_configuration_redirects_markdown_without_changing_source(self):
         (self.root / "configs").mkdir()
