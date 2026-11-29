@@ -1,7 +1,7 @@
 """Portada de BankShield Analytics (página de inicio de la navegación)."""
 
 import streamlit as st
-from bankshield.ui import configure_page, module_cards, page_header, status_notice
+from bankshield.ui import nav_link, page_guide, configure_page, module_cards, page_header, status_notice
 
 configure_page(
     page_title="BankShield Analytics",
@@ -29,6 +29,17 @@ status_notice(
     "Los módulos operan sobre datasets públicos y simulados (PaySim). Las predicciones y "
     "métricas son exploratorias y de apoyo a la decisión; no describen clientes reales.",
 )
+
+page_guide("inicio", open_=True)
+st.subheader(":material/rocket_launch: Empieza aquí")
+start_cols = st.columns(4)
+for column, (page, label, icon_name) in zip(start_cols, [
+        ("pages/00_como_funciona.py", "Cómo funciona", ":material/auto_stories:"),
+        ("pages/01_fraude.py", "Evaluar una operación", ":material/shield:"),
+        ("pages/13_explicabilidad.py", "Explicar una predicción", ":material/psychology:"),
+        ("pages/14_monitoreo.py", "Ver el monitoreo", ":material/monitoring:")]):
+    with column.container(border=True):
+        nav_link(page, label, icon_name)
 
 st.subheader(":material/apps: Módulos de la plataforma")
 module_cards([
