@@ -15,11 +15,16 @@ class DeliveryContractTests(unittest.TestCase):
     def test_registered_modules_capabilities_and_openapi_agree(self):
         client = TestClient(app)
         root = client.get("/").json()
-        self.assertEqual(set(root["modules"]), {"fraud", "credit", "graphs", "forecast", "segments", "complaints", "regression"})
-        self.assertEqual(set(root["capabilities"]), {"association_mining", "graph_comparison", "numeric_regression"})
+        self.assertEqual(set(root["modules"]), {"fraud", "credit", "graphs", "forecast", "segments", "complaints", "regression",
+                                                "insights", "explain", "monitoring"})
+        self.assertEqual(set(root["capabilities"]), {"association_mining", "graph_comparison", "numeric_regression",
+                                                     "algorithm_comparison", "customer_value", "communities",
+                                                     "topic_modeling", "explainability", "drift_monitoring", "audit"})
         paths = client.get("/openapi.json").json()["paths"]
         for path in ("/api/regression/model", "/api/regression/predict", "/api/regression/examples",
-                     "/api/fraud/associations", "/api/fraud/patterns", "/api/graphs/evaluation"):
+                     "/api/fraud/associations", "/api/fraud/patterns", "/api/graphs/evaluation",
+                     "/api/insights", "/api/insights/{name}", "/api/explain/fraud", "/api/explain/credit",
+                     "/api/audit", "/api/monitoring/status"):
             self.assertIn(path, paths)
 
     def test_homepage_lists_regression_and_associations(self):
