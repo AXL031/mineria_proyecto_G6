@@ -46,6 +46,14 @@ module_cards([
      "text": "Agrupamiento de cuentas destino reincidentes sin usar la etiqueta de fraude."},
     {"icon": "line-chart", "tone": "blue", "title": "Regresión del monto",
      "text": "Estimación del monto transaccional por tipo de operación y saldo previo."},
+    {"icon": "network", "tone": "yellow", "title": "Asociaciones y comunidades",
+     "text": "Apriori, FP-Growth y ECLAT comparados; comunidades de productos y problemas de reclamos."},
+    {"icon": "layers", "tone": "cyan", "title": "Valor y clustering",
+     "text": "RFM, LRFM, CLV, ABC/XYZ y comparación de K-Means, jerárquico, DBSCAN y K-Medoids."},
+    {"icon": "message", "tone": "red", "title": "Tópicos y opiniones",
+     "text": "Temas NMF/LDA, términos relacionados y aspectos mencionados en los reclamos."},
+    {"icon": "shield", "tone": "green", "title": "Modelos, explicabilidad y monitoreo",
+     "text": "Comparación de modelos, SHAP/LIME, deriva de datos, versiones y auditoría de la API."},
 ])
 
 st.subheader(":material/explore: Cómo navegar")
