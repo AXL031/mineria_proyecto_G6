@@ -48,4 +48,4 @@ La búsqueda se hace en train, se filtra en validation y se congelan las reglas 
 - Series: los errores relativos son elevados; ganar a los candidatos no significa precisión suficiente para operación real.
 - Grafos: prefijo no aleatorio y evaluación retrospectiva; no es detección predictiva temporal.
 - Regresión: stress se mantiene aparte; la referencia ganadora permanece seleccionada.
-- Fuentes/aceptaciones de personas pendientes se registran en cierre-semana13.md.
+- Estado y evidencia de cierre en cierre-final.md.

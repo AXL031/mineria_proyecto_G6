@@ -45,5 +45,5 @@ Variable de entorno: `BANKSHIELD_REGRESSION_MODEL`. No se deserializan archivos 
 - `GET /api/regression/model` → identidad, variables, selección, particiones, comparación y limitaciones.
 - `GET /api/regression/examples?limit=20&offset=0` → `limit` 1–100, `offset` ≥ 0; página vacía fuera de rango.
 
-El router vive en `api/routers/regression.py`. **Pendiente de Angel:** registrarlo en `api/main.py`
-(`app.include_router(regression_router, prefix="/api")`) y enlazar la página 07 desde la portada.
+El router vive en `api/routers/regression.py`, está registrado en `api/main.py` y la página 07 se enlaza
+desde la portada y el menú.

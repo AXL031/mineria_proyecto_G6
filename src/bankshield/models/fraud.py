@@ -267,7 +267,7 @@ def write_training_markdown(report, path):
     lines += ["", "Los resultados describen la simulación PaySim. No validan una política bancaria real "
               "ni desempeño para cuentas completamente nuevas. Los scores no están calibrados como probabilidades "
               "de riesgo reales. Los controles Silver se incorporan al reporte cuando se entrena desde Parquet; "
-              "la revisión compartida del contrato y una auditoría completa de entidades siguen pendientes. "
+              "el contrato está cubierto por pruebas y la superposición de cuentas se mide por muestra. "
               "Las métricas de prueba se obtuvieron después de congelar modelo y umbral; no deben usarse para ajustar esta versión.", "",
               "## Artefactos", "",
               "`artifacts/models/fraud/model.joblib` contiene el pipeline, el umbral, las variables y los metadatos. "

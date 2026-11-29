@@ -21,7 +21,7 @@ Consultar el [registro GER-01](../docs/historial/ger-01-reproduccion.md) y el in
 - `verify_demo.py --profile full`: exige siete páginas/capacidades; escribe evidencia también ante fallo; P2 omitido explícitamente.
 - `verify_local_delivery.py`: inicia API/panel en puertos libres, ejecuta el verificador integral y detiene únicamente sus propios procesos. No modifica el archivo de procesos de otra demo.
 
-Los reportes y pendientes actuales están en [cierre-semana13.md](../docs/historial/cierre-semana13.md).
+El estado y los comandos de cierre están en [cierre-final.md](../docs/cierre-final.md); `build_insights.py` genera los reportes de cierre.
 
 Comandos reproducibles de ingesta, transformación, entrenamiento y evaluación. Cada comando deberá indicar entradas, salidas y forma de ejecución.
 

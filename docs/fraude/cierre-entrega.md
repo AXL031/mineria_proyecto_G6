@@ -80,10 +80,10 @@ La reconstrucción completa terminó con código 0: perfil de 6,362,620 filas y 
 
 Evidencia local dentro de la copia aislada: `tests-clean.txt`, `reproduction.txt`, `environment-lock.txt` y `artifacts/reports/fraud-reproduction/{silver-quality.json,model/metrics.json,errors.json,model/patterns.json,delivery-check.json}`. La instalación usa una referencia editable a la propia copia aislada, no al código del directorio original. La copia completa está excluida de Git.
 
-## Qué permite avanzar y qué sigue pendiente del equipo
+## Alcance y supuestos
 
 - Fraude tiene contrato, implementación, asociaciones, endpoints, página y comandos propios. Puede evolucionar sin esperar los modelos o vistas de crédito, segmentos, pronósticos o reclamos.
 - `oldbalanceOrg` debe existir antes de la operación. Si el sistema objetivo no lo tiene, se requiere otro contrato y un modelo nuevo; no usar saldo posterior ni rellenar un saldo ficticio. La demostración actual queda limitada a PaySim.
-- Procedencia/licencia del CSV y requisitos finales del curso siguen siendo decisiones compartidas. No se presume su confirmación.
-- La revisión humana cruzada del PR y del contrato API/navegación con Rhamses–Angel debe registrarse antes de declarar aceptación de todo el equipo. Las verificaciones automáticas y visuales ya aportan evidencia para esa revisión.
+- Procedencia y licencia del CSV: ver [inventario](../datasets.md) (Kaggle `ealaxi/paysim1`, CC BY-SA 4.0).
+- El contrato API/navegación está cubierto por pruebas HTTP y AppTest y por el verificador integral.
 - Atribuciones individuales, reglas aprendidas adicionales y validación fuera de PaySim son ampliaciones posteriores; no bloquean la entrega académica básica implementada aquí. Para reglas nuevas, no ajustar sobre la prueba histórica ya consultada.

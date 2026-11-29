@@ -87,11 +87,10 @@ se conectará posteriormente al contrato de API de Rhamses y al panel.
 La lectura registra intersecciones de una muestra determinista aproximada del 1 %
 de cuentas por rol. Esto detecta coincidencias, pero no sustituye una auditoría
 completa de entidades ni comprueba duplicados exactos. El contrato Silver y su
-reporte de duplicados ya están implementados por Taco; falta revisar juntos
-su integración con fraude y actualizar la auditoría de este experimento.
-Se mantienen pendientes la disponibilidad real del saldo anterior,
-las explicaciones de casos y la conexión del endpoint y página de fraude.
-Las reglas de asociación se incorporarán después de integrar el clasificador.
+reporte de duplicados están implementados e integrados con fraude.
+Las explicaciones de casos (SHAP/LIME, `POST /api/explain/fraud`), el endpoint,
+la página de fraude y las reglas de asociación ya están integrados. La
+disponibilidad del saldo anterior se declara como supuesto de PaySim.
 
 ## Resultado de la primera ejecución
 
