@@ -72,7 +72,7 @@ FLOW_HTML = """
   .dot { width: 64px; height: 64px; margin: 0 auto 10px; border-radius: 50%; display: grid; place-items: center;
          color: #fff; font-weight: 700; font-size: .95rem; box-shadow: 0 6px 16px rgba(60,64,67,.18);
          transition: transform .35s var(--ease), box-shadow .35s var(--ease); position: relative; z-index: 1; }
-  .dot::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid currentColor; opacity: 0;
+  .dot::after { content: ''; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid var(--c); opacity: 0;
                 animation: ping 3.2s ease-out infinite; }
   .node:hover .dot { transform: translateY(-6px) scale(1.08); box-shadow: 0 12px 24px rgba(60,64,67,.25); }
   .node h4 { margin: 0 0 4px; font-size: .95rem; }
@@ -104,7 +104,7 @@ STATS.forEach((s, i) => {
 const flow = document.getElementById('flow');
 STAGES.forEach((s, i) => {
   const n = document.createElement('div'); n.className = 'node'; n.style.animationDelay = (300 + i * 140) + 'ms';
-  n.innerHTML = '<div class="dot" style="background:' + s[2] + ';color:' + s[2] + '">' + (i + 1) + '</div><h4>' + s[0] + '</h4><p>' + s[1] + '</p>';
+  n.innerHTML = '<div class="dot" style="background:' + s[2] + ';--c:' + s[2] + '">' + (i + 1) + '</div><h4>' + s[0] + '</h4><p>' + s[1] + '</p>';
   flow.appendChild(n);
 });
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
