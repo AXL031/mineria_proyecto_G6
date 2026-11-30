@@ -6,10 +6,10 @@ import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, table
 from bankshield.ui import configure_page, page_guide
+from bankshield.ux import page_intro, page_pager, problem
 
 configure_page(page_title="Tópicos | BankShield", page_icon=":material/topic:", layout="wide")
-st.title("Minería de textos: tópicos y opiniones")
-page_guide("topicos")
+page_intro("topicos")
 st.caption("¿Qué temas aparecen con mayor frecuencia? ¿Qué términos se relacionan? ¿Cómo son las opiniones de los clientes?")
 
 report = insight("text_topics")
@@ -60,3 +60,5 @@ with tab_opinions:
 with st.expander("Limitaciones"):
     for item in report["limitations"]:
         st.markdown(f"- {item}")
+
+page_pager("topicos")

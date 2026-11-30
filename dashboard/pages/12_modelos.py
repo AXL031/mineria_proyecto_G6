@@ -6,10 +6,10 @@ import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, table
 from bankshield.ui import configure_page, page_guide
+from bankshield.ux import page_intro, page_pager, problem
 
 configure_page(page_title="Modelos | BankShield", page_icon=":material/science:", layout="wide")
-st.title("Modelos: preparación, comparación y versiones")
-page_guide("modelos")
+page_intro("modelos")
 st.caption("Técnicas de preparación e ingeniería de características y comparación de clasificadores y regresores con la misma partición.")
 
 features = insight("feature_engineering")
@@ -101,3 +101,5 @@ with tab_reg:
                                     "Tamaño (KB)": round(m["bytes"] / 1024, 1), "Modificado (UTC)": m["modified_utc"][:19],
                                     "Resumen": ", ".join(f"{k}={v}" for k, v in m["metrics"].items() if not isinstance(v, dict))}
                                    for m in registry["models"]]), hide_index=True, width="stretch")
+
+page_pager("modelos")

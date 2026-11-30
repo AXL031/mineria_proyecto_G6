@@ -6,10 +6,10 @@ import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, request_json
 from bankshield.ui import configure_page, page_guide, status_notice
+from bankshield.ux import page_intro, page_pager, problem
 
 configure_page(page_title="Monitoreo | BankShield", page_icon=":material/monitoring:", layout="wide")
-st.title("Monitoreo, mantenimiento y auditoría")
-page_guide("monitoreo")
+page_intro("monitoreo")
 st.caption("Datos nuevos → pipeline → modelo → predicción → monitoreo → ¿deriva? → reentrenamiento → nueva versión.")
 
 drift = insight("drift")
@@ -77,3 +77,5 @@ with tab_audit:
         left.bar_chart(pd.Series(audit["by_path"], name="Llamadas"))
         right.bar_chart(pd.Series(audit["by_status"], name="Respuestas"))
         st.dataframe(pd.DataFrame(audit["events"]), hide_index=True, width="stretch")
+
+page_pager("monitoreo")

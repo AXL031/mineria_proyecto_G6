@@ -11,12 +11,12 @@ import pandas as pd
 import requests
 import streamlit as st
 from bankshield.ui import configure_page, page_guide
+from bankshield.ux import page_intro, page_pager, problem
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
 
 configure_page(page_title="Segmentos | BankShield", page_icon="🧩", layout="wide")
-st.title("Segmentos de cuentas destino")
-page_guide("segmentos")
+page_intro("segmentos")
 st.caption("Agrupamiento de cuentas reincidentes (>= 10 transacciones recibidas) sobre PaySim.")
 st.info(
     "El agrupamiento no usa la etiqueta de fraude: `fraud_rate` se muestra solo "
@@ -41,6 +41,7 @@ def call_api(endpoint):
         return response.json()
     except (requests.RequestException, ValueError):
         st.error("No se pudo consultar la API. Comprueba que está iniciada e inténtalo de nuevo.")
+        problem("offline")
         return None
 
 
@@ -86,3 +87,5 @@ accounts = call_api(f"{segment_id}/accounts?limit={limit}")
 if accounts is not None:
     st.caption(f"{accounts['count']:,} cuentas mostradas del segmento {segment_id}.")
     st.dataframe(pd.DataFrame(accounts["accounts"]), hide_index=True, use_container_width=True)
+
+page_pager("segmentos")

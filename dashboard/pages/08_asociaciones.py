@@ -6,10 +6,10 @@ import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, table
 from bankshield.ui import configure_page, page_guide
+from bankshield.ux import page_intro, page_pager, problem
 
 configure_page(page_title="Asociaciones | BankShield", page_icon=":material/link:", layout="wide")
-st.title("Reglas de asociación: Apriori, FP-Growth y ECLAT")
-page_guide("asociaciones")
+page_intro("asociaciones")
 st.caption("¿Qué condiciones de una operación aparecen juntas? Cestas de ítems discretos de D1 (PaySim), minadas en train y medidas en test.")
 st.info("Las reglas son asociaciones históricas en datos simulados: no son causas ni reglas de decisión.")
 
@@ -69,3 +69,5 @@ with tab_fraud:
 with st.expander("Limitaciones"):
     for item in report["limitations"]:
         st.markdown(f"- {item}")
+
+page_pager("asociaciones")

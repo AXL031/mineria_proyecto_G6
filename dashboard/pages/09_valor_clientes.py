@@ -6,10 +6,10 @@ import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, table
 from bankshield.ui import configure_page, page_guide
+from bankshield.ux import page_intro, page_pager, problem
 
 configure_page(page_title="Valor y clustering | BankShield", page_icon=":material/diamond:", layout="wide")
-st.title("Valor de cuentas y segmentación")
-page_guide("valor")
+page_intro("valor")
 st.caption("¿Qué tipos de cuentas existen y cuáles aportan más valor? Cuentas destino reincidentes de PaySim.")
 st.info("Adaptación bancaria del RFM de e-commerce: la «compra» es una operación recibida. El clustering no usa la etiqueta de fraude.")
 
@@ -68,3 +68,5 @@ with tab_top:
 with st.expander("Limitaciones"):
     for item in report["limitations"]:
         st.markdown(f"- {item}")
+
+page_pager("valor")

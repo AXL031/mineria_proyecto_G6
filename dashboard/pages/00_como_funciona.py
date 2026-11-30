@@ -8,8 +8,10 @@ import streamlit.components.v1 as components
 
 from bankshield.dashboard_api import API_URL
 from bankshield.ui import configure_page, live_badge, nav_link, page_header
+from bankshield.ux import glossary, page_pager, stage_bar
 
 configure_page(page_title="Cómo funciona | BankShield", page_icon=":material/auto_stories:", layout="wide")
+stage_bar("como_funciona")
 page_header("Cómo funciona BankShield", "Del dato crudo a la decisión explicada: así viaja la información por la "
             "plataforma y estas son todas las funcionalidades implementadas.", eyebrow="Guía de la plataforma",
             highlight="BankShield", badges=[("database", "3 fuentes públicas"), ("network", "API REST + panel"),
@@ -187,3 +189,9 @@ with st.expander("Arquitectura técnica"):
         "- **API:** FastAPI con validación estricta (422 entrada inválida, 404 recurso inexistente, 503 artefacto ausente).\n"
         "- **Panel:** Streamlit; cada página consume la API.\n"
         "- **Calidad:** cientos de pruebas unitarias, HTTP y de páginas; despliegue con Docker.")
+
+st.subheader(":material/menu_book: Glosario en una línea")
+st.caption("Pasa por aquí si un término de las páginas no te suena.")
+glossary()
+
+page_pager("como_funciona")

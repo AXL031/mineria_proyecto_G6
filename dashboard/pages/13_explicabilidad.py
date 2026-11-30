@@ -6,10 +6,10 @@ import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, request_json
 from bankshield.ui import configure_page, page_guide
+from bankshield.ux import page_intro, page_pager, problem, verdict
 
 configure_page(page_title="Explicabilidad | BankShield", page_icon=":material/psychology:", layout="wide")
-st.title("Explicabilidad de los modelos")
-page_guide("explicabilidad")
+page_intro("explicabilidad")
 st.caption("No solo qué predice el modelo, sino por qué. Las explicaciones describen el modelo; no son causas del fraude o del impago.")
 
 report = insight("explainability")
@@ -25,6 +25,12 @@ def effect_chart(rows, title):
 
 
 def show_explanation(result):
+    top = result["shap"][:2]
+    reasons = [f"{row['feature']} = {row.get('value')} {'sube' if row['effect'] > 0 else 'baja'} el resultado en {abs(row['effect']):.3f}"
+               for row in top]
+    high = result.get("label") == "Alto riesgo"
+    verdict("alto" if high else "bajo", f"Resultado: {result.get('label', 'sin etiqueta')}",
+            "Estas son las dos variables que más pesaron en esta predicción:", bullets=reasons)
     columns = st.columns(3)
     columns[0].metric("Predicción", f"{result['prediction']:.4f}")
     columns[1].metric("Valor base (fondo)", f"{result['base_value']:.4f}")
@@ -104,3 +110,5 @@ with tab_global:
                 st.markdown(f"- **{key}:** {value}")
             for item in report["limitations"]:
                 st.markdown(f"- {item}")
+
+page_pager("explicabilidad")

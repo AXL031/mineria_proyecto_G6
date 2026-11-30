@@ -12,6 +12,7 @@ from pyvis.network import Network
 import requests
 import streamlit as st
 from bankshield.ui import chips, configure_page, page_header, status_notice, page_guide
+from bankshield.ux import page_pager, problem, stage_bar
 import streamlit.components.v1 as components
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
@@ -23,6 +24,7 @@ configure_page(
     layout="wide",
 )
 
+stage_bar("redes")
 page_header(
     "Análisis topológico y redes de transacciones",
     "Monitoreo de aristas de pago (nameOrig → nameDest), centralidad, detección de patrones "
@@ -66,6 +68,7 @@ def _call_api(endpoint: str, params: dict | None = None) -> dict | None:
         return None
     except (requests.RequestException, ValueError) as exc:
         st.error(f"Error al consultar la API: {exc}")
+        problem("offline")
         return None
 
 
@@ -456,3 +459,5 @@ with tab_theory:
           el tamaño de muestra controla la carga en el servidor.
         """
     )
+
+page_pager("redes")

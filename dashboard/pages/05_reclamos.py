@@ -6,11 +6,11 @@ import pandas as pd
 import requests
 import streamlit as st
 from bankshield.ui import configure_page, page_guide, status_notice
+from bankshield.ux import page_intro, page_pager, problem
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
 configure_page(page_title="Reclamos | BankShield", page_icon="🗣", layout="wide")
-st.title("Reclamos y clasificación de producto")
-page_guide("reclamos")
+page_intro("reclamos")
 st.caption("Narrativas públicas de CFPB. El modelo se entrenó con textos en inglés.")
 st.info("El producto sugerido describe el tema del texto. Las puntuaciones no están calibradas y no predicen la resolución del reclamo.")
 
@@ -23,6 +23,7 @@ def call_api(endpoint, narrative=None):
             response = requests.post(f"{API_URL}/api/complaints/{endpoint}", json={"narrative": narrative}, timeout=30)
         if response.status_code == 503:
             st.error("El artefacto de reclamos no está disponible. Ejecuta la preparación de la demo.")
+            problem("missing")
             return None
         if response.status_code == 422:
             detail = response.json().get("detail")
@@ -32,12 +33,29 @@ def call_api(endpoint, narrative=None):
         return response.json()
     except (requests.RequestException, ValueError):
         st.error("No se pudo consultar reclamos. Comprueba que la API esté iniciada.")
+        problem("offline")
         return None
 
 
+def example_buttons(prefix, examples):
+    """Botones que rellenan el formulario con un caso de ejemplo (evita errores de captura)."""
+    st.markdown("**¿No sabes qué poner?** Carga un ejemplo y luego pulsa el botón azul.")
+    for column, (label, values) in zip(st.columns(len(examples)), examples.items()):
+        if column.button(label, key=f"{prefix}_ejemplo_{label}", width="stretch"):
+            st.session_state.update(values)
+            st.toast(f"Ejemplo cargado: {label}")
+
+
+st.session_state.setdefault("cl_text", "My credit report contains an account that does not belong to me. I disputed the incorrect information with the credit bureau but it has not been removed.")
+example_buttons("reclamos", {
+    "Reporte de crédito": {"cl_text": "My credit report contains an account that does not belong to me. I disputed the incorrect information with the credit bureau but it has not been removed."},
+    "Cobranza": {"cl_text": "A debt collector keeps calling me several times a day about a debt I already paid and they refuse to send validation of the debt."},
+    "Hipoteca": {"cl_text": "My mortgage servicer lost my loan modification paperwork twice and now they are threatening foreclosure on my home."},
+})
 with st.form("complaint_narrative"):
-    narrative = st.text_area("Narrativa en inglés", value="My credit report contains an account that does not belong to me. I disputed the incorrect information with the credit bureau but it has not been removed.", height=140)
-    submitted = st.form_submit_button("Clasificar reclamo")
+    narrative = st.text_area("Narrativa en inglés", height=140, key="cl_text",
+                             help="Escribe al menos cinco palabras en inglés describiendo el problema.")
+    submitted = st.form_submit_button("Clasificar reclamo", type="primary")
 if submitted:
     st.session_state["complaints_prediction"] = call_api("predict", narrative)
 prediction = st.session_state.get("complaints_prediction")
@@ -73,3 +91,5 @@ if examples:
     for title, key in (("Aciertos", "correct_examples"), ("Errores con puntuación alta", "high_confidence_errors")):
         with st.expander(title, expanded=True):
             st.dataframe(pd.DataFrame(examples[key]), hide_index=True)
+
+page_pager("reclamos")

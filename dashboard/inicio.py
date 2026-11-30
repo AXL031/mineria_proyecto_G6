@@ -2,6 +2,7 @@
 
 import streamlit as st
 from bankshield.ui import nav_link, page_guide, configure_page, module_cards, page_header, status_notice
+from bankshield.ux import page_pager, stage_bar
 
 configure_page(
     page_title="BankShield Analytics",
@@ -10,6 +11,7 @@ configure_page(
     initial_sidebar_state="expanded",
 )
 
+stage_bar("inicio")
 page_header(
     "BankShield Analytics",
     "Plataforma académica de minería de datos y analítica financiera: fraude, riesgo, "
@@ -89,3 +91,5 @@ with col_tip:
 
 st.divider()
 st.caption("BankShield Analytics v0.1.0 — Proyecto Grupal de Minería de Datos (G6)")
+
+page_pager("inicio")
