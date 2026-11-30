@@ -26,6 +26,7 @@ PAGE_ICONS = {
 
 # Trazos SVG estilo Lucide (24x24, sin relleno).
 ICONS = {
+    "home": '<path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
     "shield": '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>',
     "credit-card": '<rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>',
     "network": '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/>',
@@ -442,7 +443,8 @@ def design_css(dark: bool = False) -> str:
         head = head[:reduced] + MOTION_CSS + head[reduced:]
     else:
         head = head + MOTION_CSS
-    return head + "</style>" + tail
+    from bankshield.ui_theme import material_css
+    return head + material_css(dark) + "\n</style>" + tail
 
 
 PAGE_GUIDES: dict[str, dict] = {

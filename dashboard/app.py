@@ -9,11 +9,13 @@ from pathlib import Path
 
 import streamlit as st
 from bankshield.ui import inject_design
+from bankshield.ux import enhance
 
 HERE = Path(__file__).resolve().parent
 
 # El estilo se emite antes de cada página para que no se pierda al navegar.
 inject_design()
+enhance()
 st.logo(str(HERE / "assets/bankshield-logo.svg"), size="large")
 
 PAGES = {
