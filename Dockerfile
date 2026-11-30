@@ -16,7 +16,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY requirements/deploy.txt requirements/deploy.txt
-RUN pip install -r requirements/deploy.txt
+RUN pip install --timeout 120 -r requirements/deploy.txt
 
 COPY pyproject.toml README.md ./
 COPY src ./src
@@ -24,6 +24,7 @@ RUN pip install --no-deps -e .
 
 COPY api ./api
 COPY dashboard ./dashboard
+COPY .streamlit ./.streamlit
 COPY configs ./configs
 COPY scripts ./scripts
 COPY deployment ./deployment

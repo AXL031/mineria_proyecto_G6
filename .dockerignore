@@ -1,5 +1,7 @@
 .git
 .github
+tmp/
+output/
 .venv*
 **/__pycache__
 **/*.pyc

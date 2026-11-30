@@ -11,6 +11,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import pandas as pd
 from bankshield.analytics_contract import provenance, strict_json, write_json_atomic
+from bankshield.models.regression import EVALUATED
 from bankshield.transforms.silver_transactions import file_sha256
 
 REPORTS = {
@@ -29,6 +30,16 @@ def fmt(value):
     return "N/D" if value is None else f"{value:,.6f}" if isinstance(value, float) else str(value)
 
 
+def regression_evaluation(report):
+    """Conserva el informe histórico y normaliza el contrato vigente por partición."""
+    if "metrics" not in report:
+        return report["evaluation"], report["dataset"]["partitions"]
+    return {
+        partition: {name: values[partition] for name, values in report["metrics"].items()}
+        for partition in EVALUATED
+    }, report["partitions"]
+
+
 def build(root=ROOT):
     root = Path(root)
     reports = {key: strict_json(root / path) for key, path in REPORTS.items()}
@@ -43,6 +54,7 @@ def build(root=ROOT):
         products.update(frame["product"].value_counts().to_dict())
     t, f, seg = reports["transactions"], reports["fraud"], reports["segments"]
     regression, associations = reports["regression"], reports["associations"]
+    regression_metrics, regression_partitions = regression_evaluation(regression)
     n_transactions = t["counts"]["silver_rows"]
     n_fraud = sum(row["fraud"] for row in f["partitions"].values())
     metrics = []
@@ -76,7 +88,7 @@ def build(root=ROOT):
         REPORTS["forecast"], "Gerardo", "métrica técnica")
     selected = regression["selected_model"]
     kpi("K08", "¿Cuál es el error de estimación del monto?", "sum(abs(prediction-actual)) / n",
-        "unidad monetaria no verificada", "Test D1 379–718 completo", regression["evaluation"]["test"][selected]["overall"]["mae"],
+        "unidad monetaria no verificada", "Test D1 379–718 completo", regression_metrics["test"][selected]["overall"]["mae"],
         REPORTS["regression"], "Sevan", "métrica técnica")
     coverage = associations["evaluation"]["test"]["fraud_coverage"]
     kpi("K09", "¿Qué fracción del fraude cubre la unión de asociaciones congeladas?", "100 * fraudes cubiertos por al menos una regla / fraudes",
@@ -97,10 +109,10 @@ def build(root=ROOT):
                                "population": f"prefijo {reports['graphs']['sample']['requested_limit']} filas, universo compartido",
                                "metrics": {key: values[key]["value"] for key in ("account_precision", "fraud_coverage")},
                                "decision": "Comparación retrospectiva a igual k; sin selección por etiquetas"})
-    for partition, methods in regression["evaluation"].items():
+    for partition, methods in regression_metrics.items():
         for name, values in methods.items():
             comparison.append({"task": f"regresion/{partition}", "candidate": name,
-                               "population": str(regression["dataset"]["partitions"][partition]),
+                               "population": str(regression_partitions[partition]),
                                "metrics": values["overall"], "decision": f"{selected} elegido solo por MAE validation"})
     inputs = {path: file_sha256(root / path).lower() for path in [*REPORTS.values(),
               str(credit_path.relative_to(root)), str(complaint_path.relative_to(root))]}

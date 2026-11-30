@@ -14,10 +14,35 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 from bankshield.analytics_contract import provenance
+from bankshield.insights import INSIGHTS
 NARRATIVE = "My credit report contains an account that does not belong to me. I disputed the incorrect information with the credit bureau but it has not been removed."
 CREDIT = {"person_age": 30, "person_income": 55000.0, "person_home_ownership": "RENT",
           "person_emp_length": 4.0, "loan_intent": "PERSONAL", "loan_amnt": 10000.0,
           "cb_person_default_on_file": "N", "cb_person_cred_hist_length": 5}
+
+PAGE_ACTIONS = {
+    "01_fraude.py": ("Evaluar transacción", "Consultar métricas y versión", "Consultar patrones históricos"),
+    "02_credito.py": ("Evaluar solicitud", "Consultar métricas y versión"),
+    "04_pronosticos.py": ("Generar proyección", "Consultar monitoreo"),
+    "05_reclamos.py": ("Clasificar reclamo", "Consultar tendencias", "Consultar evaluación", "Consultar ejemplos de prueba"),
+    "07_regresion.py": ("Estimar monto", "Consultar comparación y ejemplos"),
+}
+
+
+def verify_page(path, check, profile):
+    from streamlit.testing.v1 import AppTest
+
+    page = AppTest.from_file(str(path), default_timeout=120).run()
+    check(f"page_{path.name}_initializes", not page.exception and not page.error)
+    labels = PAGE_ACTIONS.get(path.name, ())
+    if profile == "full" and path.name == "01_fraude.py":
+        labels += ("Consultar asociaciones descubiertas",)
+    for label in labels:
+        button = next((button for button in page.button if button.label == label), None)
+        if button is None:
+            raise RuntimeError(f"Falta el botón «{label}» en {path.name}")
+        button.click().run()
+        check(f"page_{path.name}: {label}", not page.exception and not page.error)
 
 
 def verify(url, output, pages=True, profile="full", include_model_monitoring=False):
@@ -39,7 +64,7 @@ def verify(url, output, pages=True, profile="full", include_model_monitoring=Fal
         health = request("/")
         expected_modules = {"fraud", "credit", "graphs", "forecast", "segments", "complaints"}
         if profile == "full":
-            expected_modules.add("regression")
+            expected_modules.update(("regression", "insights", "explain", "monitoring"))
         check("expected_modules", expected_modules.issubset(health["modules"]))
         if profile == "full":
             check("expected_capabilities", {"association_mining", "graph_comparison", "numeric_regression"}.issubset(health.get("capabilities", [])))
@@ -113,42 +138,33 @@ def verify(url, output, pages=True, profile="full", include_model_monitoring=Fal
         report["examples"]["complaints"] = {"input": NARRATIVE, "result": result}
         request("/api/complaints/examples")
         request("/api/complaints/predict", {"narrative": "short text here"}, 422)
+        if profile == "full":
+            for target in ("transaction_count", "total_amount"):
+                comparison = request(f"/api/forecast/comparison?target={target}&horizon=24&include_backtest=true")
+                check(f"forecast_comparison_{target}", comparison["backtest"]["end_step"] == comparison["cutoff_step"])
+            catalog = request("/api/insights")["insights"]
+            check("insights_available", set(INSIGHTS) <= {item["name"] for item in catalog if item["available"]})
+            for name in INSIGHTS:
+                check(f"insight_identity_{name}", request(f"/api/insights/{name}")["name"] == name)
+            fraud_explanation = request("/api/explain/fraud", fraud_inputs[1])
+            credit_explanation = request("/api/explain/credit", CREDIT)
+            check("fraud_explanation_identity", fraud_explanation["model_id"] == fraud_model["model_id"])
+            check("credit_explanation_identity", credit_explanation["model_id"] == report["examples"]["credit"]["result"]["model_id"])
+            request("/api/monitoring/status")
+            request("/api/audit")
         if pages:
             from streamlit.testing.v1 import AppTest
             os.environ["BANKSHIELD_API_URL"] = url
             os.environ["BANKSHIELD_GRAPH_SAMPLE"] = "10000"
-            page_names = ["01_fraude.py", "02_credito.py", "03_redes.py", "04_pronosticos.py", "05_reclamos.py", "06_segmentos.py"]
-            if profile == "full":
-                page_names.append("07_regresion.py")
             home = AppTest.from_file(str(ROOT / "dashboard/app.py"), default_timeout=120).run()
-            check("homepage_initializes", not home.exception)
-            for page_name in page_names:
-                page = AppTest.from_file(str(ROOT / "dashboard/pages" / page_name), default_timeout=120).run()
-                check(f"page_{page_name}_initializes", not page.exception and not page.error)
-                def click(label):
-                    next(button for button in page.button if button.label == label).click().run()
-                if page_name == "01_fraude.py":
-                    for label in ("Evaluar transacción", "Consultar métricas y versión", "Consultar patrones históricos"):
-                        click(label)
-                    if profile == "full":
-                        click("Consultar asociaciones descubiertas")
-                elif page_name == "02_credito.py":
-                    click("Evaluar solicitud")
-                    click("Consultar métricas y versión")
-                elif page_name == "04_pronosticos.py":
-                    click("Generar proyección")
-                    click("Consultar monitoreo")
-                elif page_name == "05_reclamos.py":
-                    for label in ("Clasificar reclamo", "Consultar tendencias", "Consultar evaluación", "Consultar ejemplos de prueba"):
-                        click(label)
-                elif page_name == "07_regresion.py":
-                    for label in ("Estimar monto", "Consultar evaluación", "Consultar ejemplos"):
-                        click(label)
-                check(f"page_{page_name}_interactions", not page.exception and not page.error)
+            check("homepage_initializes", not home.exception and not home.error)
+            pattern = "[01][0-9]_*.py" if profile == "full" else "0[1-6]_*.py"
+            for path in sorted((ROOT / "dashboard/pages").glob(pattern)):
+                verify_page(path, check, profile)
         report["status"] = "passed"
     except Exception as exc:
         report["status"] = "failed"
-        report["error"] = str(exc)
+        report["error"] = str(exc) or type(exc).__name__
         raise
     finally:
         report["finished_at_utc"] = datetime.now(timezone.utc).isoformat()

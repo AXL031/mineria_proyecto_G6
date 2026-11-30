@@ -20,6 +20,7 @@ powershell -ExecutionPolicy Bypass -File scripts/start_demo.ps1         # API + 
 - API y documentación OpenAPI: http://127.0.0.1:8000/docs
 - Detener: `powershell -ExecutionPolicy Bypass -File scripts/stop_demo.ps1`
 - Pruebas: `.venv-pruebas/Scripts/python.exe -m unittest discover -s tests/unit`
+- Ejecutar `.venv-pruebas/Scripts/python.exe scripts/verify_local_delivery.py` para comprobar la API real y las 16 vistas.
 
 Los reportes de cierre (`artifacts/reports/insights/*.json`) ya están versionados: el panel los muestra aunque no se regeneren. Con Docker: `python scripts/build_deploy_bundle.py` y `docker compose up --build`.
 
