@@ -19,9 +19,13 @@ def request_json(method, path, quiet=False, **kwargs):
         if response.status_code == 503:
             detail = response.json().get("detail", "Recurso no preparado.")
             st.error(f"No disponible: {detail}")
+            from bankshield.ux import problem
+            problem("missing")
             return None
         if response.status_code == 422:
             st.error("Los datos enviados no cumplen el contrato de entrada.")
+            from bankshield.ux import problem
+            problem("invalid")
             return None
         if response.status_code == 404:
             st.warning("El recurso solicitado no existe.")
@@ -33,6 +37,8 @@ def request_json(method, path, quiet=False, **kwargs):
             return None
         st.error("No se pudo consultar la API. Inicia la demo con scripts/start_demo.ps1 (o docker compose up) "
                  "y vuelve a cargar la página.")
+        from bankshield.ux import problem
+        problem("offline")
         return None
 
 
