@@ -96,7 +96,8 @@ class InsightPagesTests(unittest.TestCase):
             if page.name == "00_como_funciona.py":
                 continue
             content = page.read_text(encoding="utf-8-sig")
-            key = content.split('page_guide("', 1)[1].split('"', 1)[0]
+            marker = 'page_intro("' if 'page_intro("' in content else 'page_guide("'
+            key = content.split(marker, 1)[1].split('"', 1)[0]
             self.assertIn(key, PAGE_GUIDES, page.name)
 
     def test_motion_respects_reduced_motion(self):
