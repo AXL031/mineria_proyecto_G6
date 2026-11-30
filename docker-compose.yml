@@ -1,0 +1,31 @@
+# Demo local con contenedores: API en http://localhost:8000 y panel en http://localhost:8501.
+# Antes: preparar artefactos (scripts/prepare_demo.py y scripts/build_insights.py)
+# y empaquetarlos con: python scripts/build_deploy_bundle.py
+services:
+  api:
+    build: .
+    image: bankshield-analytics:latest
+    environment:
+      BANKSHIELD_SERVICE: api
+      PORT: "8000"
+    ports:
+      - "8000:8000"
+    volumes:
+      - audit-logs:/app/artifacts/logs
+    restart: unless-stopped
+
+  dashboard:
+    image: bankshield-analytics:latest
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      BANKSHIELD_SERVICE: dashboard
+      BANKSHIELD_API_URL: http://api:8000
+      PORT: "8501"
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
+
+volumes:
+  audit-logs:

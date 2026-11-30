@@ -13,7 +13,7 @@ from bankshield.models.complaints import (LABEL, TEXT, ComplaintsConfig, select_
 from bankshield.models.credit import load_verified_silver
 
 MANUAL_MARKER = "<!-- OBSERVACIONES -->"
-MANUAL_PLACEHOLDER = "\n\n## Observaciones de la revisión\n\n_Pendiente: registrar tras leer los ejemplos._\n"
+MANUAL_PLACEHOLDER = "\n\n## Observaciones de la revisión\n\n_Registrar aquí las observaciones tras leer los ejemplos._\n"
 CONFIDENCE_BUCKETS = ((0.0, 0.4), (0.4, 0.6), (0.6, 0.8), (0.8, 1.0001))
 
 

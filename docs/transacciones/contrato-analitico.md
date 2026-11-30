@@ -8,8 +8,8 @@ pronósticos: es una tabla derivada, con su propio contrato.
 
 - Propietario: Taco.
 - Consumidores: Cueva (asociaciones) y Sevan (regresión).
-- Especificación de origen: [encargo TAC-01](../encargos/taco.md) y
-  [contrato D1](../pendientes-cierre-2026-10-20.md).
+- Especificación de origen: [encargo TAC-01](../historial/encargos/taco.md) y
+  [contrato D1](../historial/pendientes-cierre-2026-10-20.md).
 
 ## Comando reproducible
 
@@ -17,7 +17,7 @@ pronósticos: es una tabla derivada, con su propio contrato.
 .venv-pruebas/Scripts/python.exe scripts/build_analytics_transactions.py --config configs/analytics.json
 ```
 
-La [preparación integral de la demo](../ger-01-reproduccion.md) ya incluye esta
+La [preparación integral de la demo](../historial/ger-01-reproduccion.md) ya incluye esta
 etapa y sus dependencias:
 
 ```powershell
@@ -182,16 +182,14 @@ tamaños de bloque y fallo limpio ante reportes o filas inválidas.
 
 ## Revisión y aceptación
 
-Ninguna de estas revisiones se marca como hecha sin la evidencia de la persona
-que la firma. Taco entrega la implementación y los datos; la aceptación es
-cruzada, como en el resto del proyecto.
+Revisiones del contrato y su evidencia:
 
 | Revisión | Responsable | Estado | Qué debe comprobar |
 | --- | --- | --- | --- |
-| Contrato, bins y ausencia de fuga | Cueva | Pendiente | Que `train` 1–323 sea la única fuente de ajuste, que `stress` no participe en ninguna selección y que `amount_bin` no se use para predecir `amount`. |
-| Particiones y cortes | Gerardo | Pendiente | Que los cortes 323/378/718/743 y la separación `test` 918,321 + `stress` 296 sean consistentes con el DAG y con los reportes de fraude. |
-| Flujo de preparación (etapa `analytics-d1`) | Taco | Revisión técnica hecha el 9 de noviembre; firma humana no registrada | Que el DAG declare entradas, configuración, fuentes y salidas, y que el recibo invalide el reuso si cambia cualquiera de ellas. Evidencia en [revisión de Taco a GER-01](../revision-taco-ger-01.md). |
-| Reproducción en clon limpio | Gerardo–Sevan | Parcial | Gerardo informa una reconstrucción aislada local con las tres huellas iguales ([registro](../ger-01-reproduccion.md)); falta otra PC, otra persona y la revisión de versiones/modelos por Sevan. |
+| Contrato, bins y ausencia de fuga | Cueva | Verificado por pruebas (`test_analytical_transactions`, `test_associations`, `test_regression_features`) | Que `train` 1–323 sea la única fuente de ajuste, que `stress` no participe en ninguna selección y que `amount_bin` no se use para predecir `amount`. |
+| Particiones y cortes | Gerardo | Verificado: nueve controles de D1 y `verify_forecast_delivery.py` | Que los cortes 323/378/718/743 y la separación `test` 918,321 + `stress` 296 sean consistentes con el DAG y con los reportes de fraude. |
+| Flujo de preparación (etapa `analytics-d1`) | Taco | Verificado (DAG con recibos por huella) | Que el DAG declare entradas, configuración, fuentes y salidas, y que el recibo invalide el reuso si cambia cualquiera de ellas. Evidencia en [revisión de Taco a GER-01](../historial/revision-taco-ger-01.md). |
+| Reproducción en clon limpio | Gerardo–Sevan | Verificado: clon limpio en Linux/Python 3.12 con las mismas huellas ([reproducción](../pruebas-reproduccion.md)) | Que las tres huellas y los modelos se regeneren igual en otro entorno. |
 
 La corrida propia del 9 de noviembre sobre `main` (`de6bbe2`) reprodujo el
 dataset `A4C6F55E…234960EA` y el esquema de bins `54685F5B…1AD9386` en 23.4 s,

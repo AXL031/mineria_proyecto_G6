@@ -37,8 +37,8 @@ Análisis generado por `scripts/analyze_forecast_series.py` sobre la tabla Gold.
 - El tramo final solo fraude se conserva en Gold, pero no se mezcla automáticamente con el periodo operativo para decidir el modelo.
 - En el tramo final, la cantidad promedio baja a 11.84 transacciones por step, por lo que debe tratarse como un cambio de comportamiento del simulador.
 
-## Decisiones pendientes
+## Decisiones tomadas
 
-1. Confirmar el periodo de evaluación principal y el horizonte inicial.
-2. Comparar Naive con Naive estacional de 24 steps.
-3. Mantener el tramo final como caso separado para monitoreo.
+1. Periodo de evaluación 1–718 y horizonte de 24 steps ([protocolo](protocolo-evaluacion.md)).
+2. Naive, Naive estacional, Holt-Winters y ARIMA/SARIMA comparados con backtesting.
+3. El tramo final se monitorea por separado.

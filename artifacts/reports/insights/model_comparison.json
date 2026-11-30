@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "name": "model_comparison",
+  "description": "Clasificadores y regresores evaluados con la misma partición.",
+  "generated_at_utc": "2026-11-29T21:37:50.882738+00:00",
+  "classification": {
+    "task": "Impago (loan_status) en crédito",
+    "features": [
+      "person_age",
+      "person_emp_length",
+      "loan_amnt",
+      "loan_int_rate",
+      "log_income",
+      "history_to_age",
+      "rate_x_percent_income",
+      "person_home_ownership",
+      "loan_intent",
+      "loan_grade",
+      "cb_person_default_on_file"
+    ],
+    "models": {
+      "logistic_regression": {
+        "roc_auc": 0.8704078216294253,
+        "pr_auc": 0.7103974296886391,
+        "f1": 0.6180257510729614,
+        "recall": 0.5282167042889391,
+        "precision": 0.7446300715990454,
+        "accuracy": 0.857213377761323,
+        "fit_seconds": 0.5873808970063692,
+        "cv_roc_auc_mean": 0.8715084935911923,
+        "cv_roc_auc_std": 0.0022049416233496594,
+        "train_rows": 24306
+      },
+      "naive_bayes": {
+        "roc_auc": 0.8251472206880544,
+        "pr_auc": 0.568920995888654,
+        "f1": 0.5525189331577214,
+        "recall": 0.4734762979683973,
+        "precision": 0.6632411067193675,
+        "accuracy": 0.8322843391336542,
+        "fit_seconds": 0.10654307001095731,
+        "cv_roc_auc_mean": 0.8261803872391436,
+        "cv_roc_auc_std": 0.006656105766199145,
+        "train_rows": 24306
+      },
+      "random_forest": {
+        "roc_auc": 0.9294854264354729,
+        "pr_auc": 0.8777599067004866,
+        "f1": 0.805019305019305,
+        "recall": 0.7059819413092551,
+        "precision": 0.936377245508982,
+        "accuracy": 0.9252128841169938,
+        "fit_seconds": 6.606364584993571,
+        "cv_roc_auc_mean": 0.9249728911011165,
+        "cv_roc_auc_std": 0.003465809959436091,
+        "train_rows": 24306
+      },
+      "gradient_boosting": {
+        "roc_auc": 0.9204142752367244,
+        "pr_auc": 0.8499241667721774,
+        "f1": 0.7613855035279025,
+        "recall": 0.6698645598194131,
+        "precision": 0.8818722139673105,
+        "accuracy": 0.9081821547574972,
+        "fit_seconds": 7.215874383007758,
+        "cv_roc_auc_mean": 0.917560698925931,
+        "cv_roc_auc_std": 0.0029753336956078193,
+        "train_rows": 24306
+      },
+      "hist_gradient_boosting": {
+        "roc_auc": 0.9419133893810705,
+        "pr_auc": 0.8936487303240349,
+        "f1": 0.8214739517153749,
+        "recall": 0.7296839729119639,
+        "precision": 0.9396802325581395,
+        "accuracy": 0.9306429717388621,
+        "fit_seconds": 1.0057200459996238,
+        "cv_roc_auc_mean": 0.9373183375350257,
+        "cv_roc_auc_std": 0.0024080954817387356,
+        "train_rows": 24306
+      },
+      "svm_rbf": {
+        "roc_auc": 0.8955623605655356,
+        "pr_auc": 0.823546134673113,
+        "f1": 0.7452923686818632,
+        "recall": 0.636568848758465,
+        "precision": 0.8988047808764941,
+        "accuracy": 0.9048500555349871,
+        "fit_seconds": 1.7457413540105335,
+        "cv_roc_auc_mean": 0.8897649876165501,
+        "cv_roc_auc_std": 0.005369169615077641,
+        "train_rows": 8000
+      },
+      "xgboost": {
+        "roc_auc": 0.9478762461969177,
+        "pr_auc": 0.9021960535021751,
+        "f1": 0.8308473500476039,
+        "recall": 0.7387133182844243,
+        "precision": 0.949238578680203,
+        "accuracy": 0.9342218931260027,
+        "fit_seconds": 1.1871144309989177,
+        "cv_roc_auc_mean": 0.9432660585976196,
+        "cv_roc_auc_std": 0.001940643749633261,
+        "train_rows": 24306
+      }
+    },
+    "selected_by_cv": "xgboost",
+    "selection_rule": "Mayor ROC-AUC media en validación cruzada estratificada (5 folds) dentro de train.",
+    "note": "SVM RBF se entrena con una muestra de train por costo cuadrático."
+  },
+  "limitations": [
+    "Las métricas de crédito y PaySim no son comparables entre sí.",
+    "La selección se hace por validación cruzada en train; test solo confirma."
+  ],
+  "duration_seconds": 101.68961423699511,
+  "regression": {
+    "task": "Monto de la operación en D1 (PaySim)",
+    "train_rows": 150000,
+    "test_rows": 60000,
+    "target": "amount (modelo en log1p, métricas en escala original)",
+    "features": [
+      "log1p(oldbalanceOrg)",
+      "saldo cero",
+      "hora del día (step mod 24)",
+      "type"
+    ],
+    "models": {
+      "reference_median_by_type": {
+        "mae": 109867.49964879792,
+        "rmse": 355051.53913036775,
+        "r2": 0.20497964162276228,
+        "median_ae": 42809.91994782787,
+        "fit_seconds": 0.0
+      },
+      "linear_regression": {
+        "mae": 110735.24342208616,
+        "rmse": 361205.88436887966,
+        "r2": 0.17717953625966354,
+        "median_ae": 38862.6558364717,
+        "fit_seconds": 0.11574193899286911
+      },
+      "ridge": {
+        "mae": 110736.13826912109,
+        "rmse": 361213.13843208476,
+        "r2": 0.17714648667855726,
+        "median_ae": 38862.07093806169,
+        "fit_seconds": 0.12667509699531365
+      },
+      "lasso": {
+        "mae": 110793.16932909263,
+        "rmse": 361659.77117317525,
+        "r2": 0.1751103451740641,
+        "median_ae": 38868.69099072863,
+        "fit_seconds": 0.7130576960043982
+      },
+      "elastic_net": {
+        "mae": 110835.3762053291,
+        "rmse": 361918.97009332385,
+        "r2": 0.1739275366726124,
+        "median_ae": 38850.712304778666,
+        "fit_seconds": 0.7931256309966557
+      },
+      "random_forest": {
+        "mae": 110422.44022032346,
+        "rmse": 358409.7376095689,
+        "r2": 0.18986937185619723,
+        "median_ae": 39071.46404417447,
+        "fit_seconds": 23.67337238798791
+      },
+      "gradient_boosting": {
+        "mae": 109226.34577233906,
+        "rmse": 351174.53128801344,
+        "r2": 0.2222473965268419,
+        "median_ae": 38786.35546024382,
+        "fit_seconds": 1.4372833070083288
+      },
+      "xgboost": {
+        "mae": 107810.14929540933,
+        "rmse": 329516.1832739239,
+        "r2": 0.3152233423109235,
+        "median_ae": 38829.16586914062,
+        "fit_seconds": 2.5974636129976716
+      }
+    },
+    "best_by_mae": "xgboost",
+    "note": "Complementa la regresión oficial (docs/regresion): misma partición D1, muestra aleatoria de train/test."
+  },
+  "git": {
+    "commit": "afe438b1a2b4a2d34bba13eabb87ce8b9565968c",
+    "tree_dirty": true
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "code_sha256": {
+    "src/bankshield/models/feature_lab.py": "e40179c42c6321b42e36477321e42c450551d2504f45df90c3e2b7f0abf63ee9",
+    "scripts/build_model_insights.py": "1a9d65bb9f5d913a30c8c2f8fa0426f81d767b0fb8bb53b781ef6b66259fbc3c"
+  }
+}

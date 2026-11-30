@@ -1,0 +1,559 @@
+{
+  "schema_version": 1,
+  "name": "drift",
+  "description": "Deriva de datos (PSI y Kolmogorov-Smirnov) y desempeño por periodo.",
+  "generated_at_utc": "2026-11-29T21:40:54.262399+00:00",
+  "paysim": {
+    "reference": "train (steps 1-323)",
+    "partitions": {
+      "validation": [
+        {
+          "feature": "amount",
+          "kind": "numérica",
+          "psi": 0.012442525047415371,
+          "level": "estable",
+          "ks_statistic": 0.037184999999999996,
+          "ks_pvalue": 1.4180605261384822e-120,
+          "reference_median": 75125.255,
+          "current_median": 78319.345
+        },
+        {
+          "feature": "oldbalanceOrg",
+          "kind": "numérica",
+          "psi": 0.0003334748076247388,
+          "level": "estable",
+          "ks_statistic": 0.006245000000000056,
+          "ks_pvalue": 0.0008160201841350222,
+          "reference_median": 14083.42,
+          "current_median": 12940.0
+        },
+        {
+          "feature": "type",
+          "kind": "categórica",
+          "psi": 0.00043728090906466015,
+          "level": "estable",
+          "reference_share": {
+            "CASH_OUT": 0.3568,
+            "PAYMENT": 0.3364,
+            "CASH_IN": 0.2178,
+            "TRANSFER": 0.0828,
+            "DEBIT": 0.0062
+          },
+          "current_share": {
+            "CASH_OUT": 0.3495,
+            "PAYMENT": 0.3354,
+            "CASH_IN": 0.2226,
+            "TRANSFER": 0.0855,
+            "DEBIT": 0.0069
+          }
+        }
+      ],
+      "test": [
+        {
+          "feature": "amount",
+          "kind": "numérica",
+          "psi": 0.002020398627697365,
+          "level": "estable",
+          "ks_statistic": 0.011125000000000052,
+          "ks_pvalue": 3.526886312903124e-11,
+          "reference_median": 75125.255,
+          "current_median": 70734.76999999999
+        },
+        {
+          "feature": "oldbalanceOrg",
+          "kind": "numérica",
+          "psi": 0.0014234649567525853,
+          "level": "estable",
+          "ks_statistic": 0.017100000000000004,
+          "ks_pvalue": 7.871807932040977e-26,
+          "reference_median": 14083.42,
+          "current_median": 15090.5
+        },
+        {
+          "feature": "type",
+          "kind": "categórica",
+          "psi": 0.001955993503060581,
+          "level": "estable",
+          "reference_share": {
+            "CASH_OUT": 0.3568,
+            "PAYMENT": 0.3364,
+            "CASH_IN": 0.2178,
+            "TRANSFER": 0.0828,
+            "DEBIT": 0.0062
+          },
+          "current_share": {
+            "PAYMENT": 0.3463,
+            "CASH_OUT": 0.3368,
+            "CASH_IN": 0.2232,
+            "TRANSFER": 0.0863,
+            "DEBIT": 0.0074
+          }
+        }
+      ],
+      "stress": [
+        {
+          "feature": "amount",
+          "kind": "numérica",
+          "psi": 2.2250588180190873,
+          "level": "significativa",
+          "ks_statistic": 0.4083297297297298,
+          "ks_pvalue": 3.945242286815116e-45,
+          "reference_median": 75125.255,
+          "current_median": 338364.14
+        },
+        {
+          "feature": "oldbalanceOrg",
+          "kind": "numérica",
+          "psi": 2.1537434027384847,
+          "level": "significativa",
+          "ks_statistic": 0.6023940540540541,
+          "ks_pvalue": 2.451372307431023e-103,
+          "reference_median": 14083.42,
+          "current_median": 338364.14
+        },
+        {
+          "feature": "type",
+          "kind": "categórica",
+          "psi": 7.811165128390767,
+          "level": "significativa",
+          "reference_share": {
+            "CASH_OUT": 0.3568,
+            "PAYMENT": 0.3364,
+            "CASH_IN": 0.2178,
+            "TRANSFER": 0.0828,
+            "DEBIT": 0.0062
+          },
+          "current_share": {
+            "TRANSFER": 0.5,
+            "CASH_OUT": 0.5
+          }
+        }
+      ]
+    },
+    "daily_psi": {
+      "amount": [
+        {
+          "window": 16,
+          "rows": 117648,
+          "psi": 0.025807822522413267,
+          "level": "estable"
+        },
+        {
+          "window": 17,
+          "rows": 425766,
+          "psi": 0.017281917323761605,
+          "level": "estable"
+        },
+        {
+          "window": 18,
+          "rows": 20999,
+          "psi": 0.010145108801652081,
+          "level": "estable"
+        },
+        {
+          "window": 19,
+          "rows": 11300,
+          "psi": 0.022869299905058243,
+          "level": "estable"
+        },
+        {
+          "window": 20,
+          "rows": 19727,
+          "psi": 0.004876662942708211,
+          "level": "estable"
+        },
+        {
+          "window": 21,
+          "rows": 24593,
+          "psi": 0.0023904959636403544,
+          "level": "estable"
+        },
+        {
+          "window": 22,
+          "rows": 53437,
+          "psi": 0.004492269529784352,
+          "level": "estable"
+        },
+        {
+          "window": 23,
+          "rows": 51012,
+          "psi": 0.0016953099787900706,
+          "level": "estable"
+        },
+        {
+          "window": 24,
+          "rows": 32709,
+          "psi": 0.00486471814265203,
+          "level": "estable"
+        },
+        {
+          "window": 25,
+          "rows": 57853,
+          "psi": 0.009302167020024763,
+          "level": "estable"
+        },
+        {
+          "window": 26,
+          "rows": 13885,
+          "psi": 0.017721895204421852,
+          "level": "estable"
+        },
+        {
+          "window": 27,
+          "rows": 8578,
+          "psi": 0.004845264560083535,
+          "level": "estable"
+        },
+        {
+          "window": 28,
+          "rows": 14661,
+          "psi": 0.02032894791000974,
+          "level": "estable"
+        },
+        {
+          "window": 29,
+          "rows": 54890,
+          "psi": 0.002420905371193766,
+          "level": "estable"
+        },
+        {
+          "window": 30,
+          "rows": 11287,
+          "psi": 0.003001355719308446,
+          "level": "estable"
+        },
+        {
+          "window": 31,
+          "rows": 272,
+          "psi": 2.1899132272328776,
+          "level": "significativa"
+        }
+      ],
+      "type": [
+        {
+          "window": 16,
+          "rows": 117648,
+          "psi": 0.006479975449861766,
+          "level": "estable"
+        },
+        {
+          "window": 17,
+          "rows": 425766,
+          "psi": 8.703564570897229e-05,
+          "level": "estable"
+        },
+        {
+          "window": 18,
+          "rows": 20999,
+          "psi": 0.016090313625243928,
+          "level": "estable"
+        },
+        {
+          "window": 19,
+          "rows": 11300,
+          "psi": 0.02206370580175671,
+          "level": "estable"
+        },
+        {
+          "window": 20,
+          "rows": 19727,
+          "psi": 0.009142333257917825,
+          "level": "estable"
+        },
+        {
+          "window": 21,
+          "rows": 24593,
+          "psi": 0.013025195182476123,
+          "level": "estable"
+        },
+        {
+          "window": 22,
+          "rows": 53437,
+          "psi": 0.008939351653712681,
+          "level": "estable"
+        },
+        {
+          "window": 23,
+          "rows": 51012,
+          "psi": 0.006878865792098362,
+          "level": "estable"
+        },
+        {
+          "window": 24,
+          "rows": 32709,
+          "psi": 0.0042876622706968775,
+          "level": "estable"
+        },
+        {
+          "window": 25,
+          "rows": 57853,
+          "psi": 0.003607338851844919,
+          "level": "estable"
+        },
+        {
+          "window": 26,
+          "rows": 13885,
+          "psi": 0.01163484399708178,
+          "level": "estable"
+        },
+        {
+          "window": 27,
+          "rows": 8578,
+          "psi": 0.01134166434557182,
+          "level": "estable"
+        },
+        {
+          "window": 28,
+          "rows": 14661,
+          "psi": 0.021173231284811682,
+          "level": "estable"
+        },
+        {
+          "window": 29,
+          "rows": 54890,
+          "psi": 0.005363303787384682,
+          "level": "estable"
+        },
+        {
+          "window": 30,
+          "rows": 11287,
+          "psi": 0.003477668699677236,
+          "level": "estable"
+        },
+        {
+          "window": 31,
+          "rows": 272,
+          "psi": 7.846105377303577,
+          "level": "significativa"
+        }
+      ]
+    },
+    "fraud_performance": {
+      "model_id": "aefb4d706822bd57b9ef09ef0197f172e950918e4067c6e26f8ef252228eefbb",
+      "threshold": 0.09878304839801404,
+      "by_day": [
+        {
+          "day": 16,
+          "rows": 117648,
+          "frauds": 62,
+          "pr_auc": 0.8398222120430383,
+          "recall": 1.0,
+          "alert_rate": 0.0013932057210208986
+        },
+        {
+          "day": 17,
+          "rows": 425766,
+          "frauds": 320,
+          "pr_auc": 0.8753173316450269,
+          "recall": 0.984375,
+          "alert_rate": 0.0016724748649101463
+        },
+        {
+          "day": 18,
+          "rows": 20999,
+          "frauds": 268,
+          "pr_auc": 0.9808461637889293,
+          "recall": 0.996268656716418,
+          "alert_rate": 0.013810181437211296
+        },
+        {
+          "day": 19,
+          "rows": 11300,
+          "frauds": 256,
+          "pr_auc": 0.9915140827411709,
+          "recall": 0.9921875,
+          "alert_rate": 0.023185840707964603
+        },
+        {
+          "day": 20,
+          "rows": 19727,
+          "frauds": 236,
+          "pr_auc": 0.9809900996380915,
+          "recall": 0.9915254237288136,
+          "alert_rate": 0.012977137932782481
+        },
+        {
+          "day": 21,
+          "rows": 24593,
+          "frauds": 272,
+          "pr_auc": 0.9896898459940022,
+          "recall": 0.9926470588235294,
+          "alert_rate": 0.01187329727971374
+        },
+        {
+          "day": 22,
+          "rows": 53437,
+          "frauds": 256,
+          "pr_auc": 0.9757726575882804,
+          "recall": 1.0,
+          "alert_rate": 0.005819071055635607
+        },
+        {
+          "day": 23,
+          "rows": 51012,
+          "frauds": 216,
+          "pr_auc": 0.9445938139808322,
+          "recall": 0.9953703703703703,
+          "alert_rate": 0.005343229044146474
+        },
+        {
+          "day": 24,
+          "rows": 32709,
+          "frauds": 280,
+          "pr_auc": 0.9793472736371523,
+          "recall": 0.9892857142857143,
+          "alert_rate": 0.0093609128985906
+        },
+        {
+          "day": 25,
+          "rows": 57853,
+          "frauds": 240,
+          "pr_auc": 0.9473637045153391,
+          "recall": 0.9958333333333333,
+          "alert_rate": 0.005691327444845843
+        },
+        {
+          "day": 26,
+          "rows": 13885,
+          "frauds": 272,
+          "pr_auc": 0.9885267071301646,
+          "recall": 0.9926470588235294,
+          "alert_rate": 0.020813827871804105
+        },
+        {
+          "day": 27,
+          "rows": 8578,
+          "frauds": 280,
+          "pr_auc": 0.9857894531507329,
+          "recall": 0.9892857142857143,
+          "alert_rate": 0.0338074143156913
+        },
+        {
+          "day": 28,
+          "rows": 14661,
+          "frauds": 248,
+          "pr_auc": 0.9826869069112545,
+          "recall": 0.9798387096774194,
+          "alert_rate": 0.01766591637678194
+        },
+        {
+          "day": 29,
+          "rows": 54890,
+          "frauds": 260,
+          "pr_auc": 0.9640342588335924,
+          "recall": 0.9961538461538462,
+          "alert_rate": 0.005946019311349972
+        },
+        {
+          "day": 30,
+          "rows": 11287,
+          "frauds": 268,
+          "pr_auc": 0.9885513498583858,
+          "recall": 0.996268656716418,
+          "alert_rate": 0.025338885443430496
+        },
+        {
+          "day": 31,
+          "rows": 272,
+          "frauds": 272,
+          "pr_auc": 1.0,
+          "recall": 0.9963235294117647,
+          "alert_rate": 0.9963235294117647
+        }
+      ],
+      "reference": 0.9808461637889293,
+      "latest": 1.0
+    },
+    "decision": {
+      "retrain_recommended": true,
+      "reasons": [
+        "amount: PSI 2.225 (significativa)",
+        "oldbalanceOrg: PSI 2.154 (significativa)",
+        "type: PSI 7.811 (significativa)"
+      ],
+      "policy": "Reentrenar si alguna variable supera PSI 0.25 o la métrica cae más de 20%."
+    },
+    "decision_without_stress": {
+      "retrain_recommended": false,
+      "reasons": [],
+      "policy": "Reentrenar si alguna variable supera PSI 0.25 o la métrica cae más de 20%."
+    }
+  },
+  "complaints": {
+    "reference_year": 2011,
+    "feature": "product",
+    "by_year": [
+      {
+        "year": 2011,
+        "rows": 2549,
+        "psi": 0.0,
+        "level": "estable"
+      },
+      {
+        "year": 2012,
+        "rows": 72523,
+        "psi": 3.229567966913168,
+        "level": "significativa"
+      },
+      {
+        "year": 2013,
+        "rows": 108273,
+        "psi": 5.3679963769039905,
+        "level": "significativa"
+      },
+      {
+        "year": 2014,
+        "rows": 153138,
+        "psi": 8.276176342790789,
+        "level": "significativa"
+      },
+      {
+        "year": 2015,
+        "rows": 168621,
+        "psi": 8.435971822256699,
+        "level": "significativa"
+      },
+      {
+        "year": 2016,
+        "rows": 50853,
+        "psi": 8.55981209746562,
+        "level": "significativa"
+      }
+    ]
+  },
+  "thresholds": {
+    "psi_stable": "< 0.10",
+    "psi_moderate": "0.10 - 0.25",
+    "psi_significant": ">= 0.25"
+  },
+  "operation": [
+    "Datos nuevos",
+    "Pipeline (Bronze -> Silver -> Gold)",
+    "Modelo versionado (model_id)",
+    "Predicción vía API",
+    "Monitoreo (este reporte + auditoría)",
+    "¿Deriva o caída de desempeño?",
+    "Reentrenamiento (scripts/retrain_pipeline.py)",
+    "Nueva versión registrada"
+  ],
+  "duration_seconds": 18.658791976995417,
+  "limitations": [
+    "PaySim es una simulación: el tramo stress (719-743) es un cambio conocido del simulador.",
+    "El PSI depende de los cortes de train; la decisión es una regla fijada, no una prueba estadística."
+  ],
+  "git": {
+    "commit": "ff192c87cda1f65fd8ad59b9432f58b8f402a6e4",
+    "tree_dirty": true
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "code_sha256": {
+    "src/bankshield/governance.py": "52d270bac7dbe4064fa2a247a3bc3702a661b0b12d1fac4e2051b1149c99910f",
+    "scripts/monitor_drift.py": "11f03347a7372d4ef29b66024e6e1f8a45bdbf04ac212a9ea88b1ead27713ff9"
+  }
+}

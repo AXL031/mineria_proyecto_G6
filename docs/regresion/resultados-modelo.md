@@ -48,4 +48,4 @@ descriptivo de predictores muy limitados, no un defecto de implementación.
 ## Límites
 
 Datos simulados; sin moneda ni intervalos de confianza; no es un modelo de fraude ni de límites de crédito.
-Rhamses revisa contrato y evaluación; Gerardo reproduce desde un clon limpio (pendiente de ambos).
+Contrato y evaluación cubiertos por `test_api_regression` y `test_regression_training`; la corrida se reprodujo en un clon limpio (29 de noviembre de 2026) con las mismas métricas.

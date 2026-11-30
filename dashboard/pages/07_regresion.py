@@ -6,11 +6,12 @@ import pandas as pd
 import requests
 import streamlit as st
 from bankshield.ui import configure_page
+from bankshield.ux import page_intro, page_pager, problem
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
 TYPES = ["PAYMENT", "TRANSFER", "CASH_OUT", "DEBIT", "CASH_IN"]
 configure_page(page_title="Regresión | BankShield", page_icon="📈", layout="wide")
-st.title("Estimación del monto transaccional")
+page_intro("regresion")
 st.caption("Demostración académica sobre PaySim, un conjunto de datos simulado.")
 st.info("Estima `amount` a partir del tipo de operación y del saldo previo del origen. No es una alerta de "
         "fraude ni un límite de crédito, no tiene moneda real y no incluye intervalos de confianza. "
@@ -22,21 +23,41 @@ def call_api(endpoint, method="GET", **kwargs):
         response = requests.request(method, f"{API_URL}/api/regression/{endpoint}", timeout=20, **kwargs)
         if response.status_code == 503:
             st.error("El modelo no está disponible. Revisa su generación y las versiones del entorno del servidor.")
+            problem("missing")
             return None
         if response.status_code == 422:
             st.error("Los datos no cumplen el contrato: tipo válido y saldo finito no negativo.")
+            problem("invalid")
             return None
         response.raise_for_status()
         return response.json()
     except (requests.RequestException, ValueError):
         st.error("No se pudo consultar la API. Comprueba que está iniciada e inténtalo de nuevo.")
+        problem("offline")
         return None
 
 
+def example_buttons(prefix, examples):
+    """Botones que rellenan el formulario con un caso de ejemplo (evita errores de captura)."""
+    st.markdown("**¿No sabes qué poner?** Carga un ejemplo y luego pulsa el botón azul.")
+    for column, (label, values) in zip(st.columns(len(examples)), examples.items()):
+        if column.button(label, key=f"{prefix}_ejemplo_{label}", width="stretch"):
+            st.session_state.update(values)
+            st.toast(f"Ejemplo cargado: {label}")
+
+
+st.session_state.setdefault("reg_type", "TRANSFER")
+st.session_state.setdefault("reg_balance", 500.0)
+example_buttons("regresion", {
+    "Transferencia con saldo alto": {"reg_type": "TRANSFER", "reg_balance": 250000.0},
+    "Pago con saldo bajo": {"reg_type": "PAYMENT", "reg_balance": 800.0},
+})
 with st.form("regression_form"):
-    kind = st.selectbox("Tipo de operación", TYPES, index=1)
-    balance = st.number_input("Saldo previo del origen (oldbalanceOrg)", min_value=0.0, value=500.0, step=100.0)
-    submitted = st.form_submit_button("Estimar monto")
+    kind = st.selectbox("Tipo de operación", TYPES, key="reg_type",
+                        help="El tipo de operación es la variable que más explica el monto.")
+    balance = st.number_input("Saldo previo del origen (oldbalanceOrg)", min_value=0.0, step=100.0, key="reg_balance",
+                              help="Saldo de la cuenta antes de la operación.")
+    submitted = st.form_submit_button("Estimar monto", type="primary")
 
 if submitted:
     result = call_api("predict", "POST", json={"type": kind, "oldbalanceOrg": float(balance)})
@@ -84,3 +105,5 @@ if st.button("Consultar comparación y ejemplos"):
             st.caption(f"{len(data)} de {examples['total']} ejemplos; no son toda la evaluación ni solo aciertos.")
         st.json({key: evaluation.get(key) for key in ("selection_rule", "train_sample", "partitions", "versions",
                                                       "limitations")})
+
+page_pager("regresion")

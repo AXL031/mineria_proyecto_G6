@@ -1,40 +1,34 @@
-# Pruebas y reproducción local
+# Pruebas y reproducción
 
-> **Actualización de GER-01 — 2 de noviembre:** el preparador incorpora DAG,
-> recibos por huellas y manifiesto de fallos. El instalador admite `-UseLock`
-> con versiones exactas validadas en un entorno nuevo. Consultar
-> [preparación y evidencias de GER-01](ger-01-reproduccion.md).
-> El alcance `current` conserva los seis módulos y agrega D1; `full` exige las
-> entregas todavía pendientes de asociaciones, regresión y comparación de grafos.
+Guía para instalar, probar y reproducir BankShield de punta a punta. El estado de cada requisito está en el [cierre final](cierre-final.md).
 
-> **Estado vigente — 21 de octubre:** los seis módulos existentes y sus artefactos locales están preparados, y la tabla analítica D1 de TAC-01 ya está implementada, ejecutada y verificada. Regresión, asociaciones descubiertas y comparación de grafos requieren implementación según [pendientes y contratos](pendientes-cierre-2026-10-20.md). Los scripts actuales todavía no preparan/verifican esas ampliaciones. El historial del desempeño es recomendado; Docker/Compose es opcional. Gerardo mantiene preparación/entorno y Angel la verificación integrada.
+## Estado
 
-Los comandos se ejecutan en PowerShell desde la raíz. La [revisión histórica del 13 de octubre](revision-avance-2026-10-13.md) y [demo-local.md](demo-local.md) documentan 238 pruebas y 48 comprobaciones posteriores de las seis capacidades. Esos logs no certifican el alcance ampliado ni reproducción integral en otra PC. Los apartados de evidencia histórica al final conservan sus fechas y límites originales.
+| Verificación | Resultado |
+| --- | --- |
+| Suite unitaria (`unittest`, fixtures pequeños, HTTP con `TestClient`, páginas con `AppTest`) | Aprobada completa (ver conteo en [cierre final](cierre-final.md#pruebas)). |
+| Preparación completa (`prepare_demo.py --scope full`) | Etapas sin nombres duplicados; regresión y asociaciones regeneradas con datos reales. |
+| Reportes de cierre (`build_insights.py`) | Los nueve reportes generados con los CSV completos. |
+| Reproducción en otro entorno | Clon limpio en Linux, Python 3.12, 2 vCPU y 3 GB de RAM (29 de noviembre de 2026); huellas de D1 y métricas idénticas a las de Windows. |
+| Panel y API | Las 15 páginas se recorren contra la API real; sin excepciones ni errores en pantalla. |
 
-## Qué se puede probar hoy
+## Reproducción en un entorno distinto (29 de noviembre de 2026)
 
-| Componente | Verificación disponible | Límite actual |
-| --- | --- | --- |
-| Fraude | Perfil, entrenamiento desde Bronze/Silver, scoring, patrones, API/página y comandos de reproducción/verificación. | Modelos locales presentes; aceptación humana cruzada y fuentes pendientes. Reproducción aislada documentada en el cierre de entrega. |
-| Grafos | Ingesta, métricas, patrones, servicios, API y página conectada mediante HTTP. | Demo con muestra acotada y referencia comparable por cerrar; no acredita la red completa. |
-| Transacciones | Silver, mart Gold, tabla analítica D1, segmentación independiente de etiqueta, servicio/API/página; artefactos locales preparados. | Particiones D1 pendientes de revisión de Gerardo; aceptación cruzada y reproducción pendientes. |
-| Temporal | Gold, backtesting, Holt-Winters comparado, monitoreo histórico y API/página; artefactos locales preparados. | Aceptación visual/reproducción; historial de desempeño P2 aún no implementado. Naive sigue seleccionado por MAE. |
-| Reclamos | Silver/texto, clasificador, tendencias, ejemplos, servicio/API/página y artefactos locales preparados. | Lectura humana cruzada, fuente/condiciones de uso y reproducción pendientes. |
-| Crédito | Silver, modelo calibrado, explicaciones y API/página; artefactos locales preparados. | Semántica/fuente original, aceptación y reproducción pendientes. |
-| Ampliaciones | Especificaciones y encargos del 20 de octubre. | Regresión, asociaciones descubiertas y comparación de grafos no se declaran implementadas por existir el plan. |
+Clon limpio de la rama de cierre, con los tres CSV completos copiados desde Git LFS. Huella D1 `a4c6f55ec8dbb5351b8f2b6f5b8be59e8c4c4696fbc4815f22b6cdc1234960ea`, igual a la de la PC de Windows.
 
-## Bloqueos y responsables
+| Paso | Comando | Tiempo |
+| --- | --- | ---: |
+| Regresión del monto | `scripts/train_regression.py` | 43 s |
+| Asociaciones (Apriori acotado) | `scripts/mine_associations.py` | 99 s |
+| Apriori vs FP-Growth vs ECLAT | `scripts/compare_association_algorithms.py` | ~60 s |
+| RFM/LRFM/CLV/ABC-XYZ y clustering | `scripts/build_customer_value.py` | 62 s |
+| Comunidades | `scripts/build_graph_communities.py` | 126 s |
+| Tópicos y opiniones | `scripts/build_text_topics.py` | 90 s |
+| Comparación de clasificadores / regresores | `scripts/build_model_insights.py --part classification` / `--part regression` | 105 s / 36 s |
+| Explicabilidad | `scripts/build_explainability.py` | 145 s |
+| Deriva, registro y auditoría | `scripts/monitor_drift.py` | 21 s |
 
-| Prioridad | Falta o problema | Acción y responsable |
-| --- | --- | --- |
-| P0 | Regresión numérica y minería automática de asociaciones. | D1 entregada por Taco; Sevan implementa regresión; Cueva descubre/evalúa reglas. |
-| P1 | Comparación de alertas de grafos. | Rhamses compara red/referencia con igual universo y k y agrega consulta/vista. |
-| P1 | Preparación y verificación ampliadas. | Gerardo integra DAG/identidades; Angel registra routers, navegación y checks de las siete páginas. |
-| P1 | Versiones y reproducción integral. | Gerardo–Sevan validan lock y entorno nuevo; todos reproducen su módulo en el segundo entorno. |
-| Transversal | Fuentes, semántica crediticia, lectura NLP y aceptación. | Conservar tareas humanas de los seis encargos y registrar evidencia real. |
-| P2 recomendado | Historial del desempeño y empaquetado opcional. | Gerardo desarrolla historial si se incorpora; Docker solo si se conserva como entregable. |
-
-Fraude/API/página, caché por muestra de grafos, fechas de reclamos, Silver/NLP, método/monitoreo temporal y corrección/API/página de segmentos ya tienen implementación. No volver a asignarlos como tareas nuevas. Los detalles de aceptación por integrante están en la guía vigente del 20 de octubre.
+La regresión reprodujo exactamente las métricas documentadas (referencia por tipo seleccionada; MAE test 109,132.80).
 
 ## 1. Preparar el entorno
 
@@ -161,31 +155,13 @@ Abrir Swagger en `http://127.0.0.1:8000/docs` y panel en `http://localhost:8501`
 
 En redes, comprobar KPIs, ranking, subgrafo y filtros de patrones mediante el recorrido HTTP actual. El endpoint raíz por sí solo no acredita artefactos disponibles. La comparación nueva de RHA-01 se incorpora a este recorrido únicamente cuando esté implementada y preparada.
 
-## Evidencia histórica de una revisión anterior a la preparación de demo
-
-- El comando `python` del PATH apuntó a WindowsApps y no pudo iniciar.
-- Con el Python incluido en Codex, la suite no pudo completarse: faltaban dependencias (`fastapi`, `joblib`, `pyarrow`, `matplotlib` y `networkx` en verificaciones realizadas) y algunas pruebas encontraron restricciones de escritura temporal.
-- Existe `.venv` con Python 3.12 y dependencias de fraude; el intento de ejecutar la suite no produjo resultados y se interrumpió. No se considera un entorno común validado.
-- No se instaló un entorno nuevo ni se ejecutó entrenamiento/procesamiento completo durante esta revisión. No se certifican pruebas aprobadas ni funcionamiento visual de la aplicación.
-
-## Criterio histórico del primer recorrido
-
-1. Instalación desde entorno limpio y `pip check` sin conflictos.
-2. Suite completa sin errores, con versiones y resultado registrados.
-3. CSV completos; Silver y Gold regenerados con controles aprobados.
-4. Scoring de fraude con artefacto compatible y metadatos identificados.
-5. API de grafos y página de redes demostrables con datos reales acotados.
-6. Para declarar el MVP integrado: página de fraude consumiendo su endpoint y contrato de datos revisado Cueva–Taco; integración API → panel revisada Rhamses–Angel.
-
-La preparación posterior resolvió la integración base del punto 6; su reproducción en otro entorno sigue pendiente. Para el cierre ampliado usar el checklist del 20 de octubre: además exige regresión, asociaciones descubiertas y comparación de grafos con evidencia propia.
-
 ## Qué compartir por Git y cómo trabajar en equipo
 
 Se comparten `pyproject.toml`, `requirements/common.txt`, el script de instalación,
 esta guía y `.github/workflows/tests.yml`. El workflow ejecuta instalación,
 `pip check` y pruebas con fixtures pequeños en Windows/Python 3.12: no descarga
 los CSV de LFS. No valida la aplicación visual ni el procesamiento completo.
-Su primer resultado en GitHub queda pendiente de subir los cambios.
+Los mismos pasos se ejecutaron localmente (instalación, `pip check`, suite completa) antes de publicar la rama.
 
 Cada integrante trabaja en una rama y abre un PR a `main`; otra persona revisa
 su entrega. Antes de integrar, exigir pruebas de CI aprobadas. El equipo debe
@@ -208,5 +184,4 @@ El lock `requirements/lock-py312-windows.txt` ya procede de un entorno nuevo
 validado con `pip check`, instalación local sin dependencias adicionales y
 285 pruebas; la suite final, con la prueba adicional de conservación de logs,
 pasó 286. Conserva los 83 paquetes exactos y excluye rutas editables.
-La revisión humana de Sevan, el CI remoto y la reproducción en otra PC siguen
-pendientes; ver el [registro GER-01](ger-01-reproduccion.md).
+El historial de la preparación del lock está en el [registro GER-01](historial/ger-01-reproduccion.md).

@@ -7,11 +7,12 @@ import pandas as pd
 import requests
 import streamlit as st
 from bankshield.ui import configure_page
+from bankshield.ux import page_intro, page_pager, problem
 
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
 configure_page(page_title="Pronósticos | BankShield", page_icon="📈", layout="wide")
-st.title("Pronósticos y monitoreo transaccional")
+page_intro("pronosticos")
 st.caption("Demostración académica sobre horas simuladas de PaySim.")
 
 
@@ -25,13 +26,16 @@ def call_api(endpoint: str, params: dict | None = None):
         if response.status_code == 503:
             if endpoint == "comparison":
                 st.error("La comparación no está disponible. Reinicia la demo para preparar SARIMA.")
+                problem("missing")
             else:
                 st.error("El reporte de monitoreo no está disponible. Ejecuta monitor_forecast_shift.py.")
+                problem("missing")
             return None
         response.raise_for_status()
         return response.json()
     except (requests.RequestException, ValueError):
         st.error("No se pudo consultar la API temporal. Comprueba que esté iniciada.")
+        problem("offline")
         return None
 
 
@@ -204,3 +208,5 @@ if monitoring:
         "Las proporciones de la tabla se comparan descriptivamente. PaySim es una "
         "simulación y el tramo final contiene solo transacciones etiquetadas como fraude."
     )
+
+page_pager("pronosticos")

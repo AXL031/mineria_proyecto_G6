@@ -1,0 +1,1514 @@
+{
+  "schema_version": 1,
+  "name": "explainability",
+  "description": "Importancia por permutación, valores SHAP y explicaciones LIME.",
+  "generated_at_utc": "2026-11-29T21:40:29.871243+00:00",
+  "fraud": {
+    "model_id": "aefb4d706822bd57b9ef09ef0197f172e950918e4067c6e26f8ef252228eefbb",
+    "threshold": 0.09878304839801404,
+    "inputs": [
+      "type",
+      "amount",
+      "oldbalanceOrg"
+    ],
+    "permutation_importance": {
+      "baseline": 0.9947023673984284,
+      "importances": [
+        {
+          "feature": "amount",
+          "importance": 0.8942273777282171,
+          "std": 0.0003424914317814563
+        },
+        {
+          "feature": "oldbalanceOrg",
+          "importance": 0.7418019393871281,
+          "std": 0.0031981786379099656
+        },
+        {
+          "feature": "type",
+          "importance": 0.19944976484844523,
+          "std": 0.0022545602337450945
+        }
+      ],
+      "metric": "PR-AUC (average precision)",
+      "sample": {
+        "rows": 22000,
+        "frauds": 2000
+      }
+    },
+    "global_shap": {
+      "mean_abs": [
+        {
+          "feature": "amount",
+          "mean_abs_shap": 0.16629925524626826,
+          "mean_shap": 0.1661493509227505
+        },
+        {
+          "feature": "oldbalanceOrg",
+          "mean_abs_shap": 0.1640647759179948,
+          "mean_shap": 0.16395144212325083
+        },
+        {
+          "feature": "type",
+          "mean_abs_shap": 0.04950118889960016,
+          "mean_shap": 0.048909214958595223
+        }
+      ],
+      "instances": 160
+    },
+    "examples": [
+      {
+        "case": "Score más alto (fraude real)",
+        "input": {
+          "type": "CASH_OUT",
+          "amount": 1186725.39,
+          "oldbalanceOrg": 1186725.39
+        },
+        "actual_fraud": 1,
+        "prediction": 1.0,
+        "base_value": 1.1054481520435881e-05,
+        "shap": [
+          {
+            "feature": "amount",
+            "effect": 0.4290546683210655,
+            "direction": "sube",
+            "value": 1186725.39
+          },
+          {
+            "feature": "oldbalanceOrg",
+            "effect": 0.40650814615159103,
+            "direction": "sube",
+            "value": 1186725.39
+          },
+          {
+            "feature": "type",
+            "effect": 0.16442613104582304,
+            "direction": "sube",
+            "value": "CASH_OUT"
+          }
+        ],
+        "lime": [
+          {
+            "feature": "amount",
+            "effect": 0.525391264799015,
+            "direction": "sube",
+            "value": 1186725.39
+          },
+          {
+            "feature": "oldbalanceOrg",
+            "effect": 0.4740361108803684,
+            "direction": "sube",
+            "value": 1186725.39
+          },
+          {
+            "feature": "type",
+            "effect": 0.2628498035426423,
+            "direction": "sube",
+            "value": "CASH_OUT"
+          }
+        ],
+        "lime_local_r2": 0.6011297121607228,
+        "additivity_gap": -1.1102230246251565e-16,
+        "method": {
+          "shap": "Shapley exacto intervencional (2^p coaliciones) sobre fondo de referencia",
+          "lime": "LIME tabular binario con núcleo exponencial y ridge ponderado"
+        },
+        "causal": false,
+        "threshold": 0.09878304839801404,
+        "label": "Alto riesgo"
+      },
+      {
+        "case": "Score más bajo",
+        "input": {
+          "type": "DEBIT",
+          "amount": 3224.23,
+          "oldbalanceOrg": 56508.0
+        },
+        "actual_fraud": 0,
+        "prediction": 1.873531711000952e-10,
+        "base_value": 1.1054481520435881e-05,
+        "shap": [
+          {
+            "feature": "amount",
+            "effect": -0.005556590330430804,
+            "direction": "baja",
+            "value": 3224.23
+          },
+          {
+            "feature": "oldbalanceOrg",
+            "effect": 0.0027752558025699375,
+            "direction": "sube",
+            "value": 56508.0
+          },
+          {
+            "feature": "type",
+            "effect": 0.002770280233693602,
+            "direction": "sube",
+            "value": "DEBIT"
+          }
+        ],
+        "lime": [
+          {
+            "feature": "amount",
+            "effect": -0.005820251925464999,
+            "direction": "baja",
+            "value": 3224.23
+          },
+          {
+            "feature": "oldbalanceOrg",
+            "effect": 0.003433844497409743,
+            "direction": "sube",
+            "value": 56508.0
+          },
+          {
+            "feature": "type",
+            "effect": 0.0031058316990916447,
+            "direction": "sube",
+            "value": "DEBIT"
+          }
+        ],
+        "lime_local_r2": 0.0061407783190275955,
+        "additivity_gap": 9.011765712368416e-20,
+        "method": {
+          "shap": "Shapley exacto intervencional (2^p coaliciones) sobre fondo de referencia",
+          "lime": "LIME tabular binario con núcleo exponencial y ridge ponderado"
+        },
+        "causal": false,
+        "threshold": 0.09878304839801404,
+        "label": "Bajo riesgo"
+      }
+    ]
+  },
+  "credit": {
+    "model_id": "651866be9c42d68b43cd74fb02643a1daec875d1cc37a43a61a5b0b6ba97f827",
+    "threshold": 0.15533709147651523,
+    "inputs": [
+      "person_age",
+      "person_income",
+      "person_emp_length",
+      "loan_amnt",
+      "cb_person_cred_hist_length",
+      "person_home_ownership",
+      "loan_intent",
+      "cb_person_default_on_file"
+    ],
+    "permutation_importance": {
+      "baseline": 0.9109965100578912,
+      "importances": [
+        {
+          "feature": "person_income",
+          "importance": 0.23166670339835047,
+          "std": 0.0020486921755804677
+        },
+        {
+          "feature": "loan_amnt",
+          "importance": 0.12606419250686599,
+          "std": 0.0018803256417449048
+        },
+        {
+          "feature": "person_home_ownership",
+          "importance": 0.07631860803339197,
+          "std": 0.005373900715799532
+        },
+        {
+          "feature": "loan_intent",
+          "importance": 0.056403310216140014,
+          "std": 0.000746318249169213
+        },
+        {
+          "feature": "cb_person_default_on_file",
+          "importance": 0.036756558820281914,
+          "std": 0.002261337303427267
+        },
+        {
+          "feature": "person_emp_length",
+          "importance": 0.01210932883218944,
+          "std": 0.000927912894928282
+        },
+        {
+          "feature": "person_age",
+          "importance": 0.012020146464348458,
+          "std": 0.0011955964432363462
+        },
+        {
+          "feature": "cb_person_cred_hist_length",
+          "importance": 0.0009723903056874835,
+          "std": 0.00012514886435509317
+        }
+      ],
+      "metric": "ROC-AUC",
+      "sample": {
+        "rows": 6000,
+        "positives": 1318
+      },
+      "note": "Muestra de Silver que puede incluir filas de entrenamiento del modelo; describe dependencia, no desempeño."
+    },
+    "global_shap": {
+      "mean_abs": [
+        {
+          "feature": "person_income",
+          "mean_abs_shap": 0.12134361308360075,
+          "mean_shap": -0.02112724943655808
+        },
+        {
+          "feature": "loan_amnt",
+          "mean_abs_shap": 0.09122474476271399,
+          "mean_shap": 0.045609031731753215
+        },
+        {
+          "feature": "person_home_ownership",
+          "mean_abs_shap": 0.06951180031281992,
+          "mean_shap": 0.0037825385973635243
+        },
+        {
+          "feature": "cb_person_default_on_file",
+          "mean_abs_shap": 0.05645327063819403,
+          "mean_shap": -0.025888767927326743
+        },
+        {
+          "feature": "loan_intent",
+          "mean_abs_shap": 0.045774394229261814,
+          "mean_shap": 0.004773602035816289
+        },
+        {
+          "feature": "person_emp_length",
+          "mean_abs_shap": 0.015421389596394983,
+          "mean_shap": 0.003188859866564779
+        },
+        {
+          "feature": "person_age",
+          "mean_abs_shap": 0.010952238698265967,
+          "mean_shap": -0.00087526517982341
+        },
+        {
+          "feature": "cb_person_cred_hist_length",
+          "mean_abs_shap": 0.002405735993130281,
+          "mean_shap": 0.0004116382725649928
+        }
+      ],
+      "instances": 160
+    },
+    "examples": [
+      {
+        "case": "Mayor probabilidad de impago",
+        "input": {
+          "person_age": 30,
+          "person_income": 43992,
+          "person_emp_length": 2.0,
+          "loan_amnt": 15000,
+          "cb_person_cred_hist_length": 7,
+          "person_home_ownership": "RENT",
+          "loan_intent": "PERSONAL",
+          "cb_person_default_on_file": "N"
+        },
+        "actual_default": 1,
+        "prediction": 0.9986471724972276,
+        "base_value": 0.1841199708197924,
+        "shap": [
+          {
+            "feature": "person_income",
+            "effect": 0.34189728560850263,
+            "direction": "sube",
+            "value": 43992
+          },
+          {
+            "feature": "loan_amnt",
+            "effect": 0.310937059077606,
+            "direction": "sube",
+            "value": 15000
+          },
+          {
+            "feature": "person_home_ownership",
+            "effect": 0.18664955694441063,
+            "direction": "sube",
+            "value": "RENT"
+          },
+          {
+            "feature": "cb_person_default_on_file",
+            "effect": -0.03752161981688838,
+            "direction": "baja",
+            "value": "N"
+          },
+          {
+            "feature": "person_emp_length",
+            "effect": 0.01582013508048345,
+            "direction": "sube",
+            "value": 2.0
+          },
+          {
+            "feature": "loan_intent",
+            "effect": -0.00229192700437084,
+            "direction": "baja",
+            "value": "PERSONAL"
+          },
+          {
+            "feature": "cb_person_cred_hist_length",
+            "effect": -0.000756366522976027,
+            "direction": "baja",
+            "value": 7
+          },
+          {
+            "feature": "person_age",
+            "effect": -0.00020692168933232301,
+            "direction": "baja",
+            "value": 30
+          }
+        ],
+        "lime": [
+          {
+            "feature": "person_income",
+            "effect": 0.3447387730138271,
+            "direction": "sube",
+            "value": 43992
+          },
+          {
+            "feature": "loan_amnt",
+            "effect": 0.23264401843801297,
+            "direction": "sube",
+            "value": 15000
+          },
+          {
+            "feature": "person_home_ownership",
+            "effect": 0.15398774688074482,
+            "direction": "sube",
+            "value": "RENT"
+          },
+          {
+            "feature": "cb_person_default_on_file",
+            "effect": -0.0622181645160111,
+            "direction": "baja",
+            "value": "N"
+          },
+          {
+            "feature": "loan_intent",
+            "effect": -0.047554777244076384,
+            "direction": "baja",
+            "value": "PERSONAL"
+          },
+          {
+            "feature": "person_emp_length",
+            "effect": 0.044368279779481046,
+            "direction": "sube",
+            "value": 2.0
+          },
+          {
+            "feature": "cb_person_cred_hist_length",
+            "effect": 0.007962192806559095,
+            "direction": "sube",
+            "value": 7
+          },
+          {
+            "feature": "person_age",
+            "effect": 0.0014699254520039325,
+            "direction": "sube",
+            "value": 30
+          }
+        ],
+        "lime_local_r2": 0.33270822795084476,
+        "additivity_gap": -1.1102230246251565e-16,
+        "method": {
+          "shap": "Shapley exacto intervencional (2^p coaliciones) sobre fondo de referencia",
+          "lime": "LIME tabular binario con núcleo exponencial y ridge ponderado"
+        },
+        "causal": false,
+        "threshold": 0.15533709147651523,
+        "label": "Alto riesgo"
+      },
+      {
+        "case": "Menor probabilidad de impago",
+        "input": {
+          "person_age": 24,
+          "person_income": 44475,
+          "person_emp_length": 1.0,
+          "loan_amnt": 5000,
+          "cb_person_cred_hist_length": 3,
+          "person_home_ownership": "OWN",
+          "loan_intent": "VENTURE",
+          "cb_person_default_on_file": "N"
+        },
+        "actual_default": 0,
+        "prediction": 0.0009621925420432511,
+        "base_value": 0.1841199708197924,
+        "shap": [
+          {
+            "feature": "person_home_ownership",
+            "effect": -0.10754718689980436,
+            "direction": "baja",
+            "value": "OWN"
+          },
+          {
+            "feature": "loan_intent",
+            "effect": -0.03258242072270892,
+            "direction": "baja",
+            "value": "VENTURE"
+          },
+          {
+            "feature": "cb_person_default_on_file",
+            "effect": -0.02787254736220185,
+            "direction": "baja",
+            "value": "N"
+          },
+          {
+            "feature": "loan_amnt",
+            "effect": -0.020391993443132396,
+            "direction": "baja",
+            "value": 5000
+          },
+          {
+            "feature": "person_emp_length",
+            "effect": 0.007488681603222222,
+            "direction": "sube",
+            "value": 1.0
+          },
+          {
+            "feature": "person_income",
+            "effect": -0.0018137901233215262,
+            "direction": "baja",
+            "value": 44475
+          },
+          {
+            "feature": "person_age",
+            "effect": -0.00023786689322318998,
+            "direction": "baja",
+            "value": 24
+          },
+          {
+            "feature": "cb_person_cred_hist_length",
+            "effect": -0.00020065443657907994,
+            "direction": "baja",
+            "value": 3
+          }
+        ],
+        "lime": [
+          {
+            "feature": "person_home_ownership",
+            "effect": -0.11233373155016256,
+            "direction": "baja",
+            "value": "OWN"
+          },
+          {
+            "feature": "loan_amnt",
+            "effect": -0.0548924996009152,
+            "direction": "baja",
+            "value": 5000
+          },
+          {
+            "feature": "loan_intent",
+            "effect": -0.03616972727773024,
+            "direction": "baja",
+            "value": "VENTURE"
+          },
+          {
+            "feature": "cb_person_default_on_file",
+            "effect": -0.02023639075874077,
+            "direction": "baja",
+            "value": "N"
+          },
+          {
+            "feature": "person_emp_length",
+            "effect": 0.013847390701829677,
+            "direction": "sube",
+            "value": 1.0
+          },
+          {
+            "feature": "person_income",
+            "effect": -0.0130007427863914,
+            "direction": "baja",
+            "value": 44475
+          },
+          {
+            "feature": "cb_person_cred_hist_length",
+            "effect": 0.009316844066682045,
+            "direction": "sube",
+            "value": 3
+          },
+          {
+            "feature": "person_age",
+            "effect": -0.0076035051895261925,
+            "direction": "baja",
+            "value": 24
+          }
+        ],
+        "lime_local_r2": 0.1687261444566146,
+        "additivity_gap": 4.868067754459915e-17,
+        "method": {
+          "shap": "Shapley exacto intervencional (2^p coaliciones) sobre fondo de referencia",
+          "lime": "LIME tabular binario con núcleo exponencial y ridge ponderado"
+        },
+        "causal": false,
+        "threshold": 0.15533709147651523,
+        "label": "Bajo riesgo"
+      }
+    ],
+    "occlusion_example": {
+      "base_probability": 0.9986471724972277,
+      "factors": [
+        {
+          "feature": "loan_percent_income",
+          "value": 0.34097108565193673,
+          "reference": 0.14814814814814814,
+          "effect": 0.5184101139420183
+        },
+        {
+          "feature": "person_income",
+          "value": 43992.0,
+          "reference": 55000.0,
+          "effect": 0.0014942216584504786
+        },
+        {
+          "feature": "person_emp_length",
+          "value": 2.0,
+          "reference": 4.0,
+          "effect": 0.0007469757388072207
+        },
+        {
+          "feature": "loan_amnt",
+          "value": 15000.0,
+          "reference": 8000.0,
+          "effect": 0.0007318826494386865
+        },
+        {
+          "feature": "loan_intent",
+          "value": "PERSONAL",
+          "reference": "EDUCATION",
+          "effect": 0.00016905134258360377
+        }
+      ],
+      "method": "occlusion_vs_training_median_or_mode",
+      "causal": false
+    }
+  },
+  "backgrounds": {
+    "fraud": [
+      {
+        "type": "TRANSFER",
+        "amount": 15615.05,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "TRANSFER",
+        "amount": 329944.26,
+        "oldbalanceOrg": 59979.0
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 8452.47,
+        "oldbalanceOrg": 217265.68
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 99182.08,
+        "oldbalanceOrg": 142.0
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 11436.42,
+        "oldbalanceOrg": 310544.66
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 299717.66,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_IN",
+        "amount": 106768.08,
+        "oldbalanceOrg": 3602944.39
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 18612.04,
+        "oldbalanceOrg": 51638.0
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 7828.93,
+        "oldbalanceOrg": 64067.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 47311.2,
+        "oldbalanceOrg": 10964.0
+      },
+      {
+        "type": "TRANSFER",
+        "amount": 315182.71,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 218918.0,
+        "oldbalanceOrg": 201163.15
+      },
+      {
+        "type": "CASH_IN",
+        "amount": 131451.11,
+        "oldbalanceOrg": 792.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 35019.05,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_IN",
+        "amount": 114989.08,
+        "oldbalanceOrg": 156726.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 106214.44,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 43465.56,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 3734.32,
+        "oldbalanceOrg": 5588.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 108141.4,
+        "oldbalanceOrg": 107734.0
+      },
+      {
+        "type": "CASH_IN",
+        "amount": 25331.32,
+        "oldbalanceOrg": 6139.0
+      },
+      {
+        "type": "CASH_IN",
+        "amount": 5405.89,
+        "oldbalanceOrg": 1086575.61
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 27301.16,
+        "oldbalanceOrg": 8062.0
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 9834.61,
+        "oldbalanceOrg": 64042.0
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 3898.87,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 4126.02,
+        "oldbalanceOrg": 337734.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 304827.24,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 6539.5,
+        "oldbalanceOrg": 684986.44
+      },
+      {
+        "type": "CASH_IN",
+        "amount": 210816.89,
+        "oldbalanceOrg": 19079.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 260860.34,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 3780.2,
+        "oldbalanceOrg": 111549.31
+      },
+      {
+        "type": "CASH_IN",
+        "amount": 295485.19,
+        "oldbalanceOrg": 10059.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 80504.43,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "TRANSFER",
+        "amount": 1346556.33,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_IN",
+        "amount": 322331.99,
+        "oldbalanceOrg": 666731.68
+      },
+      {
+        "type": "CASH_IN",
+        "amount": 161269.64,
+        "oldbalanceOrg": 404.0
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 9806.63,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 349626.69,
+        "oldbalanceOrg": 82314.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 128408.34,
+        "oldbalanceOrg": 10818.0
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 24515.12,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 535475.71,
+        "oldbalanceOrg": 598.0
+      },
+      {
+        "type": "TRANSFER",
+        "amount": 148443.17,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 133181.57,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 225067.89,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 3838.86,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_IN",
+        "amount": 112433.46,
+        "oldbalanceOrg": 862.0
+      },
+      {
+        "type": "PAYMENT",
+        "amount": 79.88,
+        "oldbalanceOrg": 835741.0
+      },
+      {
+        "type": "TRANSFER",
+        "amount": 831270.35,
+        "oldbalanceOrg": 25452.52
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 111101.98,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 73262.71,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_IN",
+        "amount": 55006.52,
+        "oldbalanceOrg": 8866924.91
+      },
+      {
+        "type": "TRANSFER",
+        "amount": 550952.21,
+        "oldbalanceOrg": 22408.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 5576.46,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 224133.65,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 99903.08,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 322263.62,
+        "oldbalanceOrg": 15514.96
+      },
+      {
+        "type": "CASH_IN",
+        "amount": 126687.58,
+        "oldbalanceOrg": 2155301.71
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 206962.57,
+        "oldbalanceOrg": 0.0
+      },
+      {
+        "type": "CASH_IN",
+        "amount": 374868.54,
+        "oldbalanceOrg": 118175.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 164879.79,
+        "oldbalanceOrg": 205650.0
+      },
+      {
+        "type": "CASH_OUT",
+        "amount": 51059.56,
+        "oldbalanceOrg": 184599.0
+      }
+    ],
+    "credit": [
+      {
+        "person_age": 36,
+        "person_income": 62000,
+        "person_emp_length": 9.0,
+        "loan_amnt": 4800,
+        "cb_person_cred_hist_length": 12,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "EDUCATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 24,
+        "person_income": 100000,
+        "person_emp_length": 5.0,
+        "loan_amnt": 16000,
+        "cb_person_cred_hist_length": 3,
+        "person_home_ownership": "RENT",
+        "loan_intent": "HOMEIMPROVEMENT",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 23,
+        "person_income": 100000,
+        "person_emp_length": 7.0,
+        "loan_amnt": 15000,
+        "cb_person_cred_hist_length": 4,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "EDUCATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 28,
+        "person_income": 62352,
+        "person_emp_length": 3.0,
+        "loan_amnt": 3800,
+        "cb_person_cred_hist_length": 6,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "EDUCATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 23,
+        "person_income": 8088,
+        "person_emp_length": null,
+        "loan_amnt": 1000,
+        "cb_person_cred_hist_length": 4,
+        "person_home_ownership": "RENT",
+        "loan_intent": "MEDICAL",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 24,
+        "person_income": 30000,
+        "person_emp_length": 4.0,
+        "loan_amnt": 10000,
+        "cb_person_cred_hist_length": 2,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "MEDICAL",
+        "cb_person_default_on_file": "Y"
+      },
+      {
+        "person_age": 26,
+        "person_income": 71000,
+        "person_emp_length": 10.0,
+        "loan_amnt": 6000,
+        "cb_person_cred_hist_length": 4,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "DEBTCONSOLIDATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 21,
+        "person_income": 16000,
+        "person_emp_length": 2.0,
+        "loan_amnt": 1000,
+        "cb_person_cred_hist_length": 3,
+        "person_home_ownership": "RENT",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "Y"
+      },
+      {
+        "person_age": 22,
+        "person_income": 24600,
+        "person_emp_length": 1.0,
+        "loan_amnt": 4750,
+        "cb_person_cred_hist_length": 4,
+        "person_home_ownership": "OWN",
+        "loan_intent": "PERSONAL",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 23,
+        "person_income": 70000,
+        "person_emp_length": 8.0,
+        "loan_amnt": 6725,
+        "cb_person_cred_hist_length": 2,
+        "person_home_ownership": "RENT",
+        "loan_intent": "DEBTCONSOLIDATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 30,
+        "person_income": 42000,
+        "person_emp_length": 2.0,
+        "loan_amnt": 5000,
+        "cb_person_cred_hist_length": 7,
+        "person_home_ownership": "RENT",
+        "loan_intent": "MEDICAL",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 22,
+        "person_income": 39996,
+        "person_emp_length": 3.0,
+        "loan_amnt": 7000,
+        "cb_person_cred_hist_length": 4,
+        "person_home_ownership": "RENT",
+        "loan_intent": "PERSONAL",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 29,
+        "person_income": 27911,
+        "person_emp_length": 1.0,
+        "loan_amnt": 5000,
+        "cb_person_cred_hist_length": 7,
+        "person_home_ownership": "RENT",
+        "loan_intent": "MEDICAL",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 24,
+        "person_income": 69996,
+        "person_emp_length": 5.0,
+        "loan_amnt": 12000,
+        "cb_person_cred_hist_length": 2,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 23,
+        "person_income": 76500,
+        "person_emp_length": 0.0,
+        "loan_amnt": 8000,
+        "cb_person_cred_hist_length": 4,
+        "person_home_ownership": "RENT",
+        "loan_intent": "DEBTCONSOLIDATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 34,
+        "person_income": 38000,
+        "person_emp_length": 1.0,
+        "loan_amnt": 10000,
+        "cb_person_cred_hist_length": 6,
+        "person_home_ownership": "OWN",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 28,
+        "person_income": 30000,
+        "person_emp_length": 2.0,
+        "loan_amnt": 10500,
+        "cb_person_cred_hist_length": 8,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 40,
+        "person_income": 39500,
+        "person_emp_length": 0.0,
+        "loan_amnt": 10000,
+        "cb_person_cred_hist_length": 11,
+        "person_home_ownership": "OWN",
+        "loan_intent": "PERSONAL",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 28,
+        "person_income": 40000,
+        "person_emp_length": 12.0,
+        "loan_amnt": 1000,
+        "cb_person_cred_hist_length": 9,
+        "person_home_ownership": "RENT",
+        "loan_intent": "PERSONAL",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 21,
+        "person_income": 42500,
+        "person_emp_length": 0.0,
+        "loan_amnt": 3500,
+        "cb_person_cred_hist_length": 4,
+        "person_home_ownership": "RENT",
+        "loan_intent": "EDUCATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 28,
+        "person_income": 200000,
+        "person_emp_length": 2.0,
+        "loan_amnt": 15000,
+        "cb_person_cred_hist_length": 10,
+        "person_home_ownership": "RENT",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "Y"
+      },
+      {
+        "person_age": 29,
+        "person_income": 51500,
+        "person_emp_length": 2.0,
+        "loan_amnt": 3200,
+        "cb_person_cred_hist_length": 7,
+        "person_home_ownership": "RENT",
+        "loan_intent": "EDUCATION",
+        "cb_person_default_on_file": "Y"
+      },
+      {
+        "person_age": 25,
+        "person_income": 93200,
+        "person_emp_length": 9.0,
+        "loan_amnt": 25000,
+        "cb_person_cred_hist_length": 4,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "EDUCATION",
+        "cb_person_default_on_file": "Y"
+      },
+      {
+        "person_age": 24,
+        "person_income": 51996,
+        "person_emp_length": 3.0,
+        "loan_amnt": 7000,
+        "cb_person_cred_hist_length": 3,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "PERSONAL",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 25,
+        "person_income": 100000,
+        "person_emp_length": 6.0,
+        "loan_amnt": 12000,
+        "cb_person_cred_hist_length": 4,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 28,
+        "person_income": 50000,
+        "person_emp_length": 12.0,
+        "loan_amnt": 6000,
+        "cb_person_cred_hist_length": 9,
+        "person_home_ownership": "OWN",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 34,
+        "person_income": 40800,
+        "person_emp_length": 2.0,
+        "loan_amnt": 3200,
+        "cb_person_cred_hist_length": 8,
+        "person_home_ownership": "RENT",
+        "loan_intent": "DEBTCONSOLIDATION",
+        "cb_person_default_on_file": "Y"
+      },
+      {
+        "person_age": 24,
+        "person_income": 140000,
+        "person_emp_length": 3.0,
+        "loan_amnt": 4475,
+        "cb_person_cred_hist_length": 4,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "PERSONAL",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 26,
+        "person_income": 33000,
+        "person_emp_length": 4.0,
+        "loan_amnt": 8975,
+        "cb_person_cred_hist_length": 3,
+        "person_home_ownership": "RENT",
+        "loan_intent": "MEDICAL",
+        "cb_person_default_on_file": "Y"
+      },
+      {
+        "person_age": 29,
+        "person_income": 30000,
+        "person_emp_length": 3.0,
+        "loan_amnt": 5000,
+        "cb_person_cred_hist_length": 5,
+        "person_home_ownership": "RENT",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 26,
+        "person_income": 120000,
+        "person_emp_length": 3.0,
+        "loan_amnt": 5000,
+        "cb_person_cred_hist_length": 2,
+        "person_home_ownership": "RENT",
+        "loan_intent": "HOMEIMPROVEMENT",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 27,
+        "person_income": 113000,
+        "person_emp_length": 5.0,
+        "loan_amnt": 6425,
+        "cb_person_cred_hist_length": 7,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "DEBTCONSOLIDATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 33,
+        "person_income": 90000,
+        "person_emp_length": 5.0,
+        "loan_amnt": 22000,
+        "cb_person_cred_hist_length": 5,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "EDUCATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 33,
+        "person_income": 84000,
+        "person_emp_length": 2.0,
+        "loan_amnt": 15000,
+        "cb_person_cred_hist_length": 9,
+        "person_home_ownership": "RENT",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 29,
+        "person_income": 80000,
+        "person_emp_length": 0.0,
+        "loan_amnt": 1500,
+        "cb_person_cred_hist_length": 9,
+        "person_home_ownership": "RENT",
+        "loan_intent": "PERSONAL",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 24,
+        "person_income": 45000,
+        "person_emp_length": 4.0,
+        "loan_amnt": 3000,
+        "cb_person_cred_hist_length": 2,
+        "person_home_ownership": "RENT",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 26,
+        "person_income": 54600,
+        "person_emp_length": 4.0,
+        "loan_amnt": 8000,
+        "cb_person_cred_hist_length": 4,
+        "person_home_ownership": "RENT",
+        "loan_intent": "HOMEIMPROVEMENT",
+        "cb_person_default_on_file": "Y"
+      },
+      {
+        "person_age": 38,
+        "person_income": 59475,
+        "person_emp_length": 10.0,
+        "loan_amnt": 18125,
+        "cb_person_cred_hist_length": 13,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "MEDICAL",
+        "cb_person_default_on_file": "Y"
+      },
+      {
+        "person_age": 27,
+        "person_income": 180000,
+        "person_emp_length": 4.0,
+        "loan_amnt": 8000,
+        "cb_person_cred_hist_length": 5,
+        "person_home_ownership": "RENT",
+        "loan_intent": "PERSONAL",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 22,
+        "person_income": 63000,
+        "person_emp_length": 2.0,
+        "loan_amnt": 4000,
+        "cb_person_cred_hist_length": 2,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "DEBTCONSOLIDATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 33,
+        "person_income": 72890,
+        "person_emp_length": 1.0,
+        "loan_amnt": 16400,
+        "cb_person_cred_hist_length": 6,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "MEDICAL",
+        "cb_person_default_on_file": "Y"
+      },
+      {
+        "person_age": 27,
+        "person_income": 80000,
+        "person_emp_length": 11.0,
+        "loan_amnt": 7500,
+        "cb_person_cred_hist_length": 10,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "EDUCATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 21,
+        "person_income": 72000,
+        "person_emp_length": 5.0,
+        "loan_amnt": 2000,
+        "cb_person_cred_hist_length": 2,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "DEBTCONSOLIDATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 37,
+        "person_income": 22800,
+        "person_emp_length": 18.0,
+        "loan_amnt": 7000,
+        "cb_person_cred_hist_length": 12,
+        "person_home_ownership": "OWN",
+        "loan_intent": "EDUCATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 22,
+        "person_income": 84600,
+        "person_emp_length": 4.0,
+        "loan_amnt": 6000,
+        "cb_person_cred_hist_length": 4,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 29,
+        "person_income": 51000,
+        "person_emp_length": 1.0,
+        "loan_amnt": 5000,
+        "cb_person_cred_hist_length": 6,
+        "person_home_ownership": "RENT",
+        "loan_intent": "DEBTCONSOLIDATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 21,
+        "person_income": 30000,
+        "person_emp_length": 0.0,
+        "loan_amnt": 1500,
+        "cb_person_cred_hist_length": 2,
+        "person_home_ownership": "RENT",
+        "loan_intent": "DEBTCONSOLIDATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 29,
+        "person_income": 35000,
+        "person_emp_length": 2.0,
+        "loan_amnt": 3600,
+        "cb_person_cred_hist_length": 10,
+        "person_home_ownership": "RENT",
+        "loan_intent": "EDUCATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 24,
+        "person_income": 117996,
+        "person_emp_length": 6.0,
+        "loan_amnt": 18000,
+        "cb_person_cred_hist_length": 3,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "Y"
+      },
+      {
+        "person_age": 25,
+        "person_income": 44000,
+        "person_emp_length": 6.0,
+        "loan_amnt": 17500,
+        "cb_person_cred_hist_length": 4,
+        "person_home_ownership": "RENT",
+        "loan_intent": "EDUCATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 29,
+        "person_income": 58000,
+        "person_emp_length": 4.0,
+        "loan_amnt": 14000,
+        "cb_person_cred_hist_length": 5,
+        "person_home_ownership": "RENT",
+        "loan_intent": "PERSONAL",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 28,
+        "person_income": 66000,
+        "person_emp_length": 0.0,
+        "loan_amnt": 7500,
+        "cb_person_cred_hist_length": 7,
+        "person_home_ownership": "RENT",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "Y"
+      },
+      {
+        "person_age": 27,
+        "person_income": 56000,
+        "person_emp_length": 5.0,
+        "loan_amnt": 20000,
+        "cb_person_cred_hist_length": 10,
+        "person_home_ownership": "RENT",
+        "loan_intent": "HOMEIMPROVEMENT",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 27,
+        "person_income": 40000,
+        "person_emp_length": 0.0,
+        "loan_amnt": 1200,
+        "cb_person_cred_hist_length": 8,
+        "person_home_ownership": "OTHER",
+        "loan_intent": "MEDICAL",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 28,
+        "person_income": 69000,
+        "person_emp_length": 9.0,
+        "loan_amnt": 15000,
+        "cb_person_cred_hist_length": 5,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "EDUCATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 22,
+        "person_income": 130920,
+        "person_emp_length": 0.0,
+        "loan_amnt": 15000,
+        "cb_person_cred_hist_length": 2,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 34,
+        "person_income": 48000,
+        "person_emp_length": 9.0,
+        "loan_amnt": 5600,
+        "cb_person_cred_hist_length": 7,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "VENTURE",
+        "cb_person_default_on_file": "Y"
+      },
+      {
+        "person_age": 26,
+        "person_income": 46000,
+        "person_emp_length": 8.0,
+        "loan_amnt": 7000,
+        "cb_person_cred_hist_length": 3,
+        "person_home_ownership": "MORTGAGE",
+        "loan_intent": "HOMEIMPROVEMENT",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 23,
+        "person_income": 39000,
+        "person_emp_length": 3.0,
+        "loan_amnt": 8000,
+        "cb_person_cred_hist_length": 3,
+        "person_home_ownership": "RENT",
+        "loan_intent": "DEBTCONSOLIDATION",
+        "cb_person_default_on_file": "N"
+      },
+      {
+        "person_age": 23,
+        "person_income": 34560,
+        "person_emp_length": 5.0,
+        "loan_amnt": 9600,
+        "cb_person_cred_hist_length": 3,
+        "person_home_ownership": "RENT",
+        "loan_intent": "DEBTCONSOLIDATION",
+        "cb_person_default_on_file": "Y"
+      }
+    ]
+  },
+  "duration_seconds": 142.45642129000043,
+  "methods": {
+    "shap": "Shapley exacto intervencional sobre las variables de entrada (fondo de train).",
+    "lime": "LIME tabular binario (600 perturbaciones, núcleo exponencial).",
+    "permutation": "Caída media de la métrica al permutar cada variable (3 repeticiones).",
+    "occlusion": "Crédito: sustitución por mediana/moda de train (método histórico del módulo)."
+  },
+  "limitations": [
+    "Las explicaciones describen el modelo, no causas del fraude o del impago.",
+    "SHAP intervencional ignora dependencias entre variables al muestrear el fondo.",
+    "PaySim es simulado; el crédito proviene de una copia pública sin semántica confirmada."
+  ],
+  "git": {
+    "commit": "ff192c87cda1f65fd8ad59b9432f58b8f402a6e4",
+    "tree_dirty": true
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "code_sha256": {
+    "src/bankshield/explain.py": "9cefda820c1a7e0eac830bf2c23694cb0881440d4b173cfbb40f42e9f0054e73",
+    "scripts/build_explainability.py": "9e8a8cae62559bcc2d0a08e5e53068add3de1a926fae46f58e5d7e6bc637bd05"
+  }
+}

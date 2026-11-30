@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$PythonExecutable = "",
     [switch]$SkipInstall,
     [string]$OutputRoot = "artifacts/reports/fraud-reproduction"

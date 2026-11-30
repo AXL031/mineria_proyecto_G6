@@ -41,12 +41,12 @@ class RegressionDashboardTests(unittest.TestCase):
     def test_form_sends_exact_fields_and_persists_prediction(self):
         app = AppTest.from_file(str(PAGE)).run()
         with patch("requests.request", side_effect=route) as request:
-            app.button[0].click().run()
+            next(b for b in app.button if b.label == "Estimar monto").click().run()
         self.assertFalse(app.exception)
         self.assertEqual(request.call_args.kwargs["json"], {"type": "TRANSFER", "oldbalanceOrg": 500.0})
         self.assertEqual([m.value for m in app.metric], ["1,234.50"])
         with patch("requests.request", side_effect=route):
-            app.button[1].click().run()
+            next(b for b in app.button if b.label == "Consultar comparación y ejemplos").click().run()
         self.assertFalse(app.exception)
         self.assertEqual(len(app.metric), 1)
         self.assertGreaterEqual(len(app.dataframe), 3)
@@ -56,7 +56,7 @@ class RegressionDashboardTests(unittest.TestCase):
             app = AppTest.from_file(str(PAGE)).run()
             options = {"side_effect": failure} if isinstance(failure, Exception) else {"return_value": failure}
             with self.subTest(failure=failure), patch("requests.request", **options):
-                app.button[0].click().run()
+                next(b for b in app.button if b.label == "Estimar monto").click().run()
             self.assertFalse(app.exception)
             self.assertEqual(len(app.error), 1)
             self.assertEqual(len(app.metric), 0)

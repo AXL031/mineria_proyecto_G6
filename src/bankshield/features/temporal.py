@@ -303,11 +303,11 @@ def _write_markdown(report: dict, plots: dict[str, str], path: Path) -> None:
         ]
     lines += [
         "",
-        "## Decisiones pendientes",
+        "## Decisiones tomadas",
         "",
-        "1. Confirmar el periodo de evaluación principal y el horizonte inicial.",
-        "2. Comparar Naive con Naive estacional de 24 steps.",
-        "3. Mantener el tramo final como caso separado para monitoreo.",
+        "1. Periodo de evaluación 1–718 y horizonte de 24 steps (protocolo-evaluacion.md).",
+        "2. Naive, Naive estacional, Holt-Winters y ARIMA/SARIMA comparados con backtesting.",
+        "3. El tramo final se monitorea por separado.",
     ]
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")

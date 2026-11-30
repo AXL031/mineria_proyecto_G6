@@ -24,14 +24,14 @@ class FraudDashboardTests(unittest.TestCase):
                   "score_is_calibrated": False, "simulation_data": True, "model_id": "fixture"}
         app = AppTest.from_file(str(PAGE)).run()
         with patch("requests.request", return_value=response(200, result)) as request:
-            app.button[0].click().run()
+            next(b for b in app.button if b.label == "Evaluar transacción").click().run()
         self.assertFalse(app.exception)
         self.assertEqual(request.call_args.kwargs["json"],
                          {"type": "TRANSFER", "amount": 1000.0, "oldbalanceOrg": 500.0})
         self.assertEqual(request.call_args.kwargs["timeout"], 20)
         self.assertEqual([metric.value for metric in app.metric], ["0.250000", "0.100000", "Sí"])
         with patch("requests.request", return_value=response(200, {"model_id": "fixture", "test": {}})):
-            app.button[1].click().run()
+            next(b for b in app.button if b.label == "Consultar métricas y versión").click().run()
         self.assertFalse(app.exception)
         self.assertEqual(len(app.metric), 3)
 
@@ -40,7 +40,7 @@ class FraudDashboardTests(unittest.TestCase):
             app = AppTest.from_file(str(PAGE)).run()
             options = {"side_effect": failure} if isinstance(failure, Exception) else {"return_value": failure}
             with self.subTest(failure=failure), patch("requests.request", **options):
-                app.button[0].click().run()
+                next(b for b in app.button if b.label == "Evaluar transacción").click().run()
             self.assertFalse(app.exception)
             self.assertEqual(len(app.error), 1)
             self.assertEqual(len(app.metric), 0)

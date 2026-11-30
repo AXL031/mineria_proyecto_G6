@@ -4,7 +4,7 @@ Complementa el [perfil](perfil-credito.md), la [calidad Silver](calidad-silver.m
 
 ## Decisión que apoya el modelo
 
-Estimar la probabilidad de **impago asumido** (`loan_status = 1`) de una solicitud de préstamo en el momento de la solicitud. El significado de `loan_status` no está documentado en la fuente; hasta confirmarlo, API y página lo declaran como no confirmado.
+Estimar la probabilidad de **impago asumido** (`loan_status = 1`) de una solicitud de préstamo en el momento de la solicitud. Según el catálogo del publicador (Kaggle `laotse/credit-risk-dataset`) y su copia en OpenML (CC0), `loan_status` = 0 es sin impago y 1 es impago.
 
 ## Variables
 

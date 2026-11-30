@@ -27,7 +27,7 @@ class CreditDashboardTests(unittest.TestCase):
     def test_form_sends_application_and_shows_metrics(self):
         app = AppTest.from_file(str(PAGE)).run()
         with patch("requests.request", return_value=response(200, RESULT)) as request:
-            app.button[0].click().run()
+            next(b for b in app.button if b.label == "Evaluar solicitud").click().run()
         self.assertFalse(app.exception)
         sent = request.call_args.kwargs["json"]
         self.assertEqual(sent["person_age"], 30)
@@ -36,7 +36,7 @@ class CreditDashboardTests(unittest.TestCase):
         self.assertNotIn("loan_int_rate", sent)
         self.assertEqual([m.value for m in app.metric], ["30.0%", "15.0%", "Alto riesgo"])
         with patch("requests.request", return_value=response(200, {"model_id": "fixture", "test": {}})):
-            app.button[1].click().run()
+            next(b for b in app.button if b.label == "Consultar métricas y versión").click().run()
         self.assertFalse(app.exception)
         self.assertEqual(len(app.metric), 3)
 
@@ -44,7 +44,7 @@ class CreditDashboardTests(unittest.TestCase):
         app = AppTest.from_file(str(PAGE)).run()
         app.checkbox[0].check()
         with patch("requests.request", return_value=response(200, RESULT)) as request:
-            app.button[0].click().run()
+            next(b for b in app.button if b.label == "Evaluar solicitud").click().run()
         self.assertIsNone(request.call_args.kwargs["json"]["person_emp_length"])
 
     def test_api_failures_show_errors_without_scores(self):
@@ -52,7 +52,7 @@ class CreditDashboardTests(unittest.TestCase):
             app = AppTest.from_file(str(PAGE)).run()
             options = {"side_effect": failure} if isinstance(failure, Exception) else {"return_value": failure}
             with self.subTest(failure=failure), patch("requests.request", **options):
-                app.button[0].click().run()
+                next(b for b in app.button if b.label == "Evaluar solicitud").click().run()
             self.assertFalse(app.exception)
             self.assertEqual(len(app.error), 1)
             self.assertEqual(len(app.metric), 0)

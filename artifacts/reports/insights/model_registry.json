@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "name": "model_registry",
+  "description": "Inventario versionado de modelos y reportes con huellas SHA-256.",
+  "generated_at_utc": "2026-11-29T21:40:54.300344+00:00",
+  "models": [
+    {
+      "module": "complaints",
+      "artifact": "artifacts/models/complaints/model.joblib",
+      "model_id": "bb79ad90945c9e3eba5943bf4b55afefbc1f97c2467bea0909df2d9504709d35",
+      "bytes": 9716895,
+      "modified_utc": "2026-11-29T18:41:16.050269+00:00",
+      "metrics": {
+        "schema_version": 1,
+        "test_metrics": {}
+      }
+    },
+    {
+      "module": "credit",
+      "artifact": "artifacts/models/credit/model.joblib",
+      "model_id": "651866be9c42d68b43cd74fb02643a1daec875d1cc37a43a61a5b0b6ba97f827",
+      "bytes": 140116,
+      "modified_utc": "2026-11-29T18:41:15.741269+00:00",
+      "metrics": {
+        "schema_version": 1,
+        "test_metrics": {}
+      }
+    },
+    {
+      "module": "fraud-silver",
+      "artifact": "artifacts/models/fraud-silver/model.joblib",
+      "model_id": "aefb4d706822bd57b9ef09ef0197f172e950918e4067c6e26f8ef252228eefbb",
+      "bytes": 57214,
+      "modified_utc": "2026-11-29T18:41:15.837269+00:00",
+      "metrics": {
+        "schema_version": 1,
+        "test_metrics": {}
+      }
+    },
+    {
+      "module": "regression",
+      "artifact": "artifacts/models/regression/model.joblib",
+      "model_id": "8de017212ad2068146ed39e798c68a28ac3ebb7f6d57343623c1c6ee4bd385ca",
+      "bytes": 8332,
+      "modified_utc": "2026-11-29T21:16:56.830915+00:00",
+      "metrics": {
+        "selected_model": "reference",
+        "model_id": "8de017212ad2068146ed39e798c68a28ac3ebb7f6d57343623c1c6ee4bd385ca"
+      }
+    }
+  ],
+  "reports": [
+    {
+      "artifact": "artifacts/models/associations/rules.json",
+      "sha256": "6fc8ef4fdc643b57674055e7818c5c198f7bb939b962f3bd0906747db2dac440",
+      "bytes": 37141
+    },
+    {
+      "artifact": "artifacts/models/fraud-silver/patterns.json",
+      "sha256": "10cff36b57eae032dc540c0c29277f4abafc00d0fafb3cf1779736f54790b9a6",
+      "bytes": 7386
+    },
+    {
+      "artifact": "artifacts/models/regression/examples.json",
+      "sha256": "74378a26e93f04b34d15ab2c6ed91f84ba3a5432b5c84c47b026c712f632e8fa",
+      "bytes": 74061
+    }
+  ],
+  "versioning": "model_id = SHA-256 del archivo; cualquier reentrenamiento produce una versión nueva y trazable.",
+  "git": {
+    "commit": "ff192c87cda1f65fd8ad59b9432f58b8f402a6e4",
+    "tree_dirty": true
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "code_sha256": {
+    "src/bankshield/governance.py": "52d270bac7dbe4064fa2a247a3bc3702a661b0b12d1fac4e2051b1149c99910f"
+  }
+}

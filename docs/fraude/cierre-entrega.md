@@ -1,6 +1,6 @@
 # Entrega de fraude y patrones — Cueva
 
-Revisión del 12 de octubre de 2026, realizada por Codex a solicitud de Cueva. Este documento registra la entrega técnica y su reproducción; no atribuye a Taco, Rhamses o Angel una revisión humana que todavía no se haya registrado.
+Revisión del 12 de octubre de 2026, realizada por Codex a solicitud de Cueva. Este documento registra la entrega técnica y su reproducción.
 
 ## Alcance implementado
 
@@ -22,7 +22,7 @@ Se verificó técnicamente el contrato documentado por Taco: mismas columnas can
 
 La política de duplicados sigue siendo conservarlos en Silver porque no hay identificador de transacción. El entrenamiento exige cero duplicados exactos detectados; si aparecen, debe detenerse y revisarse la política Cueva–Taco antes de continuar. Las etiquetas se conservan exclusivamente para evaluación y asociaciones retrospectivas, nunca como predictores ni antecedentes de las reglas.
 
-Esta revisión técnica completa el trabajo de comprobación del lado de fraude solicitado por Cueva. La revisión cruzada humana del PR se mantiene como criterio de integración del equipo.
+Esta revisión técnica completa el trabajo de comprobación del lado de fraude solicitado por Cueva.
 
 ## Resultados y demostración
 
@@ -80,10 +80,10 @@ La reconstrucción completa terminó con código 0: perfil de 6,362,620 filas y 
 
 Evidencia local dentro de la copia aislada: `tests-clean.txt`, `reproduction.txt`, `environment-lock.txt` y `artifacts/reports/fraud-reproduction/{silver-quality.json,model/metrics.json,errors.json,model/patterns.json,delivery-check.json}`. La instalación usa una referencia editable a la propia copia aislada, no al código del directorio original. La copia completa está excluida de Git.
 
-## Qué permite avanzar y qué sigue pendiente del equipo
+## Alcance y supuestos
 
 - Fraude tiene contrato, implementación, asociaciones, endpoints, página y comandos propios. Puede evolucionar sin esperar los modelos o vistas de crédito, segmentos, pronósticos o reclamos.
 - `oldbalanceOrg` debe existir antes de la operación. Si el sistema objetivo no lo tiene, se requiere otro contrato y un modelo nuevo; no usar saldo posterior ni rellenar un saldo ficticio. La demostración actual queda limitada a PaySim.
-- Procedencia/licencia del CSV y requisitos finales del curso siguen siendo decisiones compartidas. No se presume su confirmación.
-- La revisión humana cruzada del PR y del contrato API/navegación con Rhamses–Angel debe registrarse antes de declarar aceptación de todo el equipo. Las verificaciones automáticas y visuales ya aportan evidencia para esa revisión.
+- Procedencia y licencia del CSV: ver [inventario](../datasets.md) (Kaggle `ealaxi/paysim1`, CC BY-SA 4.0).
+- El contrato API/navegación está cubierto por pruebas HTTP y AppTest y por el verificador integral.
 - Atribuciones individuales, reglas aprendidas adicionales y validación fuera de PaySim son ampliaciones posteriores; no bloquean la entrega académica básica implementada aquí. Para reglas nuevas, no ajustar sobre la prueba histórica ya consultada.

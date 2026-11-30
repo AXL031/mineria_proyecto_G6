@@ -1,4 +1,4 @@
-param(
+﻿param(
     # Ruta o nombre de un intérprete Python 3.12; si se omite, usa py -3.12.
     [string]$PythonExecutable = "",
     [switch]$UseLock,

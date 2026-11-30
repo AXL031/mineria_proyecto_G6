@@ -1,6 +1,6 @@
 # Demo local de BankShield — 13 de octubre de 2026
 
-> Esta guía describe la demo existente de seis módulos. Las ampliaciones de regresión, asociaciones descubiertas y comparación de grafos están pendientes según [el backlog del 20 de octubre](pendientes-cierre-2026-10-20.md). Angel actualizará el guion y Gerardo la preparación cuando se implementen; los comandos de esas capacidades nuevas no se consideran disponibles por estar especificados.
+> La demo actual tiene 15 páginas. Para regenerar todo, seguir el [cierre final](cierre-final.md); esta guía detalla el recorrido de los módulos base.
 
 ## Abrir y arrancar
 
@@ -77,7 +77,7 @@ Usar la narrativa precargada:
 
 Producto sugerido: **Credit reporting**. La puntuación es una salida no calibrada del clasificador; no representa una certeza de resolución. El modelo se entrenó con narrativas en inglés. No promete rendimiento en español.
 
-Consultar tendencias: 555,957 reclamos, 66,806 con narrativa (12.02%), periodo 2011-12-01 a 2016-04-25. La evaluación reconstruida da macro-F1 0.7278, frente a 0.6677 de Naive Bayes y 0.0369 de la referencia trivial. Los ejemplos muestran aciertos y errores de la prueba; su revisión humana cruzada sigue pendiente.
+Consultar tendencias: 555,957 reclamos, 66,806 con narrativa (12.02%), periodo 2011-12-01 a 2016-04-25. La evaluación reconstruida da macro-F1 0.7278, frente a 0.6677 de Naive Bayes y 0.0369 de la referencia trivial. Los ejemplos muestran aciertos y errores de la prueba; su lectura está en docs/reclamos/revision-ejemplos.md.
 
 ## Recuperar artefactos en otra copia
 
@@ -90,6 +90,6 @@ Requiere Bronze completo mediante Git LFS. La preparación reutiliza los artefac
 
 ## Alcance de la evidencia
 
-Se reconstruyeron crédito, Gold temporal/monitoreo, mart/segmentos y Silver/modelo/ejemplos de reclamos. Se reutilizaron Silver transaccional y fraude-Silver previamente verificados. El ensayo local pasó 48 comprobaciones; el log y JSON quedan excluidos de Git. No equivale a un clon limpio en una segunda PC, a Docker validado ni a aceptación humana del equipo.
+Se reconstruyeron crédito, Gold temporal/monitoreo, mart/segmentos y Silver/modelo/ejemplos de reclamos. Se reutilizaron Silver transaccional y fraude-Silver previamente verificados. El ensayo local pasó 48 comprobaciones; el log y JSON quedan excluidos de Git. La reproducción en un clon limpio está en pruebas-reproduccion.md.
 
 La API y el panel quedan en localhost. Para una presentación local, basta abrir el panel y recorrer el guion. Mantener visibles las limitaciones de fuente, simulación y modelos, y explicar los tres dominios como fuentes independientes.

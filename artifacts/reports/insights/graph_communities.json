@@ -1,0 +1,2654 @@
+{
+  "schema_version": 1,
+  "name": "graph_communities",
+  "description": "Comunidades de la red de transacciones y de la red de categorías de reclamos.",
+  "generated_at_utc": "2026-11-29T21:25:21.348793+00:00",
+  "transactions_network": {
+    "rows": 600000,
+    "steps": [
+      1,
+      34
+    ],
+    "nodes": 860390,
+    "edges": 600000,
+    "origins_also_destinations": 10,
+    "components": 260390,
+    "largest_components": [
+      96,
+      90,
+      88,
+      86,
+      85,
+      83,
+      81,
+      80,
+      77,
+      76
+    ],
+    "degree": {
+      "mean": 1.3947163495624078,
+      "max": 95,
+      "p99": 13.0
+    },
+    "louvain": {
+      "communities": 260390,
+      "modularity": 0.9999841000611112,
+      "largest": [
+        96,
+        90,
+        88,
+        86,
+        85,
+        83,
+        81,
+        80,
+        77,
+        76
+      ],
+      "singletons": 0,
+      "seconds": 89.01603697300015
+    },
+    "top_communities": [
+      {
+        "size": 96,
+        "hub": "C985934102",
+        "hub_in_degree": 95,
+        "transactions": 95,
+        "amount": 32062070.869999997,
+        "fraud_transactions": 0,
+        "types": {
+          "CASH_IN": 41,
+          "CASH_OUT": 31,
+          "TRANSFER": 21,
+          "DEBIT": 2
+        }
+      },
+      {
+        "size": 90,
+        "hub": "C1286084959",
+        "hub_in_degree": 89,
+        "transactions": 89,
+        "amount": 31907299.41,
+        "fraud_transactions": 0,
+        "types": {
+          "CASH_OUT": 35,
+          "CASH_IN": 30,
+          "TRANSFER": 23,
+          "DEBIT": 1
+        }
+      },
+      {
+        "size": 88,
+        "hub": "C248609774",
+        "hub_in_degree": 87,
+        "transactions": 87,
+        "amount": 37171567.39,
+        "fraud_transactions": 0,
+        "types": {
+          "CASH_OUT": 32,
+          "CASH_IN": 30,
+          "TRANSFER": 24,
+          "DEBIT": 1
+        }
+      },
+      {
+        "size": 86,
+        "hub": "C2083562754",
+        "hub_in_degree": 85,
+        "transactions": 85,
+        "amount": 34980287.34,
+        "fraud_transactions": 0,
+        "types": {
+          "CASH_OUT": 38,
+          "CASH_IN": 28,
+          "TRANSFER": 18,
+          "DEBIT": 1
+        }
+      },
+      {
+        "size": 85,
+        "hub": "C665576141",
+        "hub_in_degree": 84,
+        "transactions": 84,
+        "amount": 39310574.50000001,
+        "fraud_transactions": 0,
+        "types": {
+          "CASH_IN": 31,
+          "CASH_OUT": 27,
+          "TRANSFER": 24,
+          "DEBIT": 2
+        }
+      },
+      {
+        "size": 83,
+        "hub": "C1590550415",
+        "hub_in_degree": 82,
+        "transactions": 82,
+        "amount": 39523613.75,
+        "fraud_transactions": 0,
+        "types": {
+          "CASH_IN": 35,
+          "CASH_OUT": 27,
+          "TRANSFER": 20
+        }
+      },
+      {
+        "size": 81,
+        "hub": "C977993101",
+        "hub_in_degree": 80,
+        "transactions": 80,
+        "amount": 18398794.689999998,
+        "fraud_transactions": 0,
+        "types": {
+          "CASH_OUT": 37,
+          "CASH_IN": 31,
+          "TRANSFER": 10,
+          "DEBIT": 2
+        }
+      },
+      {
+        "size": 80,
+        "hub": "C1360767589",
+        "hub_in_degree": 79,
+        "transactions": 79,
+        "amount": 31696045.200000007,
+        "fraud_transactions": 0,
+        "types": {
+          "CASH_OUT": 34,
+          "CASH_IN": 22,
+          "TRANSFER": 22,
+          "DEBIT": 1
+        }
+      },
+      {
+        "size": 77,
+        "hub": "C451111351",
+        "hub_in_degree": 76,
+        "transactions": 76,
+        "amount": 30394930.1,
+        "fraud_transactions": 0,
+        "types": {
+          "CASH_IN": 36,
+          "TRANSFER": 20,
+          "CASH_OUT": 19,
+          "DEBIT": 1
+        }
+      },
+      {
+        "size": 76,
+        "hub": "C306206744",
+        "hub_in_degree": 75,
+        "transactions": 75,
+        "amount": 23506657.97,
+        "fraud_transactions": 0,
+        "types": {
+          "CASH_OUT": 31,
+          "CASH_IN": 22,
+          "TRANSFER": 21,
+          "DEBIT": 1
+        }
+      },
+      {
+        "size": 74,
+        "hub": "C97730845",
+        "hub_in_degree": 73,
+        "transactions": 73,
+        "amount": 39808554.800000004,
+        "fraud_transactions": 0,
+        "types": {
+          "CASH_OUT": 28,
+          "CASH_IN": 25,
+          "TRANSFER": 20
+        }
+      },
+      {
+        "size": 72,
+        "hub": "C1899073220",
+        "hub_in_degree": 71,
+        "transactions": 71,
+        "amount": 22498128.009999994,
+        "fraud_transactions": 0,
+        "types": {
+          "CASH_OUT": 30,
+          "CASH_IN": 25,
+          "TRANSFER": 14,
+          "DEBIT": 2
+        }
+      },
+      {
+        "size": 71,
+        "hub": "C1234776885",
+        "hub_in_degree": 70,
+        "transactions": 70,
+        "amount": 22920352.48,
+        "fraud_transactions": 0,
+        "types": {
+          "CASH_OUT": 32,
+          "CASH_IN": 26,
+          "TRANSFER": 10,
+          "DEBIT": 2
+        }
+      },
+      {
+        "size": 70,
+        "hub": "C667346055",
+        "hub_in_degree": 69,
+        "transactions": 69,
+        "amount": 24433149.67,
+        "fraud_transactions": 1,
+        "types": {
+          "CASH_IN": 30,
+          "CASH_OUT": 23,
+          "TRANSFER": 15,
+          "DEBIT": 1
+        }
+      },
+      {
+        "size": 70,
+        "hub": "C716083600",
+        "hub_in_degree": 69,
+        "transactions": 69,
+        "amount": 29523407.34,
+        "fraud_transactions": 1,
+        "types": {
+          "CASH_OUT": 25,
+          "CASH_IN": 24,
+          "TRANSFER": 18,
+          "DEBIT": 2
+        }
+      }
+    ],
+    "interpretation": "La red es casi un bosque de estrellas: los orígenes rara vez se repiten, por lo que Louvain recupera componentes centrados en cuentas receptoras. La modularidad alta refleja esa fragmentación, no comunidades sociales."
+  },
+  "complaints_network": {
+    "complaints": 555957,
+    "nodes": 178,
+    "edges": 1064,
+    "edge_rule": "co-ocurrencia en >= 50 reclamos y PMI >= 0",
+    "louvain": {
+      "communities": 8,
+      "modularity": 0.6486357019527677,
+      "largest": [
+        40,
+        31,
+        27,
+        26,
+        21,
+        16,
+        9,
+        8
+      ],
+      "singletons": 0,
+      "seconds": 0.0200958659988828
+    },
+    "label_propagation": {
+      "communities": 10,
+      "modularity": 0.6403496439421068,
+      "largest": [
+        39,
+        30,
+        27,
+        18,
+        16,
+        12,
+        10,
+        9,
+        9,
+        8
+      ],
+      "singletons": 0,
+      "seconds": 0.007950613988214172
+    },
+    "agreement_ari": 0.8613097763655339,
+    "communities": [
+      {
+        "id": 0,
+        "size": 26,
+        "complaints_weight": 749538,
+        "top_members": [
+          "Mortgage",
+          "Loan modification,collection,foreclosure",
+          "Other mortgage",
+          "Bank of America",
+          "Loan servicing, payments, escrow account",
+          "Conventional fixed mortgage",
+          "JPMorgan Chase & Co.",
+          "Wells Fargo & Company"
+        ],
+        "by_kind": {
+          "product": [
+            "Mortgage"
+          ],
+          "issue": [
+            "Loan modification,collection,foreclosure",
+            "Loan servicing, payments, escrow account",
+            "Application, originator, mortgage broker",
+            "Settlement process and costs",
+            "Credit decision / Underwriting"
+          ],
+          "sub_product": [
+            "Other mortgage",
+            "Conventional fixed mortgage",
+            "Conventional adjustable mortgage (ARM)",
+            "FHA mortgage",
+            "Home equity loan or line of credit",
+            "VA mortgage",
+            "Reverse mortgage",
+            "Second mortgage"
+          ],
+          "company": [
+            "Bank of America",
+            "JPMorgan Chase & Co.",
+            "Wells Fargo & Company",
+            "Ocwen",
+            "Nationstar Mortgage",
+            "Ditech Financial LLC",
+            "HSBC North America Holdings Inc.",
+            "Select Portfolio Servicing, Inc"
+          ]
+        }
+      },
+      {
+        "id": 1,
+        "size": 27,
+        "complaints_weight": 327106,
+        "top_members": [
+          "Debt collection",
+          "Cont'd attempts collect debt not owed",
+          "Other (i.e. phone, health club, etc.)",
+          "Payday loan",
+          "Credit card",
+          "I do not know",
+          "Communication tactics",
+          "Disclosure verification of debt"
+        ],
+        "by_kind": {
+          "product": [
+            "Debt collection",
+            "Payday loan"
+          ],
+          "issue": [
+            "Cont'd attempts collect debt not owed",
+            "Communication tactics",
+            "Disclosure verification of debt",
+            "False statements or representation",
+            "Improper contact or sharing of info",
+            "Taking/threatening an illegal action",
+            "Charged fees or interest I didn't expect",
+            "Can't contact lender"
+          ],
+          "sub_product": [
+            "Other (i.e. phone, health club, etc.)",
+            "Payday loan",
+            "Credit card",
+            "I do not know",
+            "Medical",
+            "Mortgage",
+            "Auto",
+            "Federal student loan"
+          ],
+          "company": [
+            "Encore Capital Group",
+            "Portfolio Recovery Associates, Inc.",
+            "ERC",
+            "Expert Global Solutions, Inc."
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "size": 9,
+        "complaints_weight": 271975,
+        "top_members": [
+          "Credit reporting",
+          "Incorrect information on credit report",
+          "Equifax",
+          "Experian",
+          "TransUnion Intermediate Holdings, Inc.",
+          "Credit reporting company's investigation",
+          "Unable to get credit report/credit score",
+          "Improper use of my credit report"
+        ],
+        "by_kind": {
+          "product": [
+            "Credit reporting"
+          ],
+          "issue": [
+            "Incorrect information on credit report",
+            "Credit reporting company's investigation",
+            "Unable to get credit report/credit score",
+            "Improper use of my credit report",
+            "Credit monitoring or identity protection"
+          ],
+          "company": [
+            "Equifax",
+            "Experian",
+            "TransUnion Intermediate Holdings, Inc."
+          ]
+        }
+      },
+      {
+        "id": 3,
+        "size": 21,
+        "complaints_weight": 228463,
+        "top_members": [
+          "Bank account or service",
+          "Checking account",
+          "Account opening, closing, or management",
+          "Deposits and withdrawals",
+          "Other bank product/service",
+          "U.S. Bancorp",
+          "Problems caused by my funds being low",
+          "Making/receiving payments, sending money"
+        ],
+        "by_kind": {
+          "product": [
+            "Bank account or service"
+          ],
+          "sub_product": [
+            "Checking account",
+            "Other bank product/service",
+            "Savings account",
+            "(CD) Certificate of deposit",
+            "Cashing a check without an account"
+          ],
+          "issue": [
+            "Account opening, closing, or management",
+            "Deposits and withdrawals",
+            "Problems caused by my funds being low",
+            "Making/receiving payments, sending money",
+            "Using a debit or ATM card"
+          ],
+          "company": [
+            "U.S. Bancorp",
+            "PNC Bank N.A.",
+            "TD Bank US Holding Company",
+            "SunTrust Banks, Inc.",
+            "Fifth Third Financial Corporation",
+            "Citizens Financial Group, Inc.",
+            "USAA Savings",
+            "BB&T Financial"
+          ]
+        }
+      },
+      {
+        "id": 4,
+        "size": 40,
+        "complaints_weight": 201118,
+        "top_members": [
+          "Credit card",
+          "Citibank",
+          "Capital One",
+          "Billing disputes",
+          "Synchrony Financial",
+          "Amex",
+          "Other",
+          "Identity theft / Fraud / Embezzlement"
+        ],
+        "by_kind": {
+          "product": [
+            "Credit card"
+          ],
+          "company": [
+            "Citibank",
+            "Capital One",
+            "Synchrony Financial",
+            "Amex",
+            "Discover",
+            "Barclays PLC"
+          ],
+          "issue": [
+            "Billing disputes",
+            "Other",
+            "Identity theft / Fraud / Embezzlement",
+            "Closing/Cancelling account",
+            "APR or interest rate",
+            "Late fee",
+            "Customer service / Customer relations",
+            "Credit determination"
+          ]
+        }
+      },
+      {
+        "id": 5,
+        "size": 16,
+        "complaints_weight": 68598,
+        "top_members": [
+          "Consumer Loan",
+          "Vehicle loan",
+          "Managing the loan or lease",
+          "Problems when you are unable to pay",
+          "Installment loan",
+          "Taking out the loan or lease",
+          "Personal line of credit",
+          "Ally Financial Inc."
+        ],
+        "by_kind": {
+          "product": [
+            "Consumer Loan"
+          ],
+          "sub_product": [
+            "Vehicle loan",
+            "Installment loan",
+            "Personal line of credit",
+            "Vehicle lease",
+            "Title loan",
+            "Pawn loan"
+          ],
+          "issue": [
+            "Managing the loan or lease",
+            "Problems when you are unable to pay",
+            "Taking out the loan or lease",
+            "Shopping for a loan or lease",
+            "Managing the line of credit",
+            "Account terms and changes",
+            "Shopping for a line of credit"
+          ],
+          "company": [
+            "Ally Financial Inc.",
+            "Santander Consumer USA Holdings Inc"
+          ]
+        }
+      },
+      {
+        "id": 6,
+        "size": 8,
+        "complaints_weight": 57769,
+        "top_members": [
+          "Non-federal student loan",
+          "Student loan",
+          "Navient Solutions, Inc.",
+          "Dealing with my lender or servicer",
+          "Repaying your loan",
+          "Can't repay my loan",
+          "AES/PHEAA",
+          "Getting a loan"
+        ],
+        "by_kind": {
+          "sub_product": [
+            "Non-federal student loan"
+          ],
+          "product": [
+            "Student loan"
+          ],
+          "company": [
+            "Navient Solutions, Inc.",
+            "AES/PHEAA"
+          ],
+          "issue": [
+            "Dealing with my lender or servicer",
+            "Repaying your loan",
+            "Can't repay my loan",
+            "Getting a loan"
+          ]
+        }
+      },
+      {
+        "id": 7,
+        "size": 31,
+        "complaints_weight": 22381,
+        "top_members": [
+          "Money transfers",
+          "Prepaid card",
+          "Other financial service",
+          "Fraud or scam",
+          "International money transfer",
+          "Domestic (US) money transfer",
+          "General purpose card",
+          "PayPal Holdings, Inc."
+        ],
+        "by_kind": {
+          "product": [
+            "Money transfers",
+            "Prepaid card",
+            "Other financial service"
+          ],
+          "issue": [
+            "Fraud or scam",
+            "Managing, opening, or closing account",
+            "Other transaction issues",
+            "Unauthorized transactions/trans. issues",
+            "Customer service/Customer relations",
+            "Money was not available when promised",
+            "Other service issues",
+            "Excessive fees"
+          ],
+          "sub_product": [
+            "International money transfer",
+            "Domestic (US) money transfer",
+            "General purpose card",
+            "Check cashing",
+            "Debt settlement",
+            "Payroll card",
+            "Money order",
+            "Mobile wallet"
+          ],
+          "company": [
+            "PayPal Holdings, Inc."
+          ]
+        }
+      }
+    ],
+    "strongest_relations": [
+      {
+        "source": "Loan modification,collection,foreclosure",
+        "target": "Mortgage",
+        "kinds": [
+          "issue",
+          "product"
+        ],
+        "complaints": 97191,
+        "pmi": 1.0923937712891116
+      },
+      {
+        "source": "Mortgage",
+        "target": "Other mortgage",
+        "kinds": [
+          "product",
+          "sub_product"
+        ],
+        "complaints": 74319,
+        "pmi": 1.0923937712891116
+      },
+      {
+        "source": "Incorrect information on credit report",
+        "target": "Credit reporting",
+        "kinds": [
+          "issue",
+          "product"
+        ],
+        "complaints": 66718,
+        "pmi": 1.8004905931523396
+      },
+      {
+        "source": "Mortgage",
+        "target": "Loan servicing, payments, escrow account",
+        "kinds": [
+          "product",
+          "issue"
+        ],
+        "complaints": 60375,
+        "pmi": 1.0923937712891116
+      },
+      {
+        "source": "Mortgage",
+        "target": "Conventional fixed mortgage",
+        "kinds": [
+          "product",
+          "sub_product"
+        ],
+        "complaints": 57182,
+        "pmi": 1.0923937712891116
+      },
+      {
+        "source": "Bank account or service",
+        "target": "Checking account",
+        "kinds": [
+          "product",
+          "sub_product"
+        ],
+        "complaints": 44369,
+        "pmi": 2.1845169040788432
+      },
+      {
+        "source": "Debt collection",
+        "target": "Cont'd attempts collect debt not owed",
+        "kinds": [
+          "product",
+          "issue"
+        ],
+        "complaints": 42285,
+        "pmi": 1.7050557172944834
+      },
+      {
+        "source": "Mortgage",
+        "target": "Bank of America",
+        "kinds": [
+          "product",
+          "company"
+        ],
+        "complaints": 36228,
+        "pmi": 0.656910095990149
+      },
+      {
+        "source": "Credit reporting",
+        "target": "Equifax",
+        "kinds": [
+          "product",
+          "company"
+        ],
+        "complaints": 31694,
+        "pmi": 1.7962715761576677
+      },
+      {
+        "source": "Credit reporting",
+        "target": "Experian",
+        "kinds": [
+          "product",
+          "company"
+        ],
+        "complaints": 30768,
+        "pmi": 1.7960477988875267
+      },
+      {
+        "source": "Debt collection",
+        "target": "Other (i.e. phone, health club, etc.)",
+        "kinds": [
+          "product",
+          "sub_product"
+        ],
+        "complaints": 29617,
+        "pmi": 1.7050557172944834
+      },
+      {
+        "source": "Bank account or service",
+        "target": "Account opening, closing, or management",
+        "kinds": [
+          "product",
+          "issue"
+        ],
+        "complaints": 26661,
+        "pmi": 2.1845169040788432
+      },
+      {
+        "source": "Credit reporting",
+        "target": "TransUnion Intermediate Holdings, Inc.",
+        "kinds": [
+          "product",
+          "company"
+        ],
+        "complaints": 25458,
+        "pmi": 1.7975097312024233
+      },
+      {
+        "source": "Mortgage",
+        "target": "Wells Fargo & Company",
+        "kinds": [
+          "product",
+          "company"
+        ],
+        "complaints": 25106,
+        "pmi": 0.577259749033468
+      },
+      {
+        "source": "Debt collection",
+        "target": "I do not know",
+        "kinds": [
+          "product",
+          "sub_product"
+        ],
+        "complaints": 21634,
+        "pmi": 1.7050557172944834
+      },
+      {
+        "source": "Mortgage",
+        "target": "Conventional adjustable mortgage (ARM)",
+        "kinds": [
+          "product",
+          "sub_product"
+        ],
+        "complaints": 20941,
+        "pmi": 1.0923937712891116
+      },
+      {
+        "source": "Debt collection",
+        "target": "Credit card",
+        "kinds": [
+          "product",
+          "sub_product"
+        ],
+        "complaints": 20825,
+        "pmi": 1.7050557172944834
+      },
+      {
+        "source": "Mortgage",
+        "target": "Ocwen",
+        "kinds": [
+          "product",
+          "company"
+        ],
+        "complaints": 20388,
+        "pmi": 1.0638659942274948
+      },
+      {
+        "source": "Mortgage",
+        "target": "FHA mortgage",
+        "kinds": [
+          "product",
+          "sub_product"
+        ],
+        "complaints": 19152,
+        "pmi": 1.0923937712891116
+      },
+      {
+        "source": "Debt collection",
+        "target": "Communication tactics",
+        "kinds": [
+          "product",
+          "issue"
+        ],
+        "complaints": 18293,
+        "pmi": 1.7050557172944834
+      },
+      {
+        "source": "Debt collection",
+        "target": "Disclosure verification of debt",
+        "kinds": [
+          "product",
+          "issue"
+        ],
+        "complaints": 18292,
+        "pmi": 1.7050557172944834
+      },
+      {
+        "source": "Deposits and withdrawals",
+        "target": "Bank account or service",
+        "kinds": [
+          "issue",
+          "product"
+        ],
+        "complaints": 17195,
+        "pmi": 2.1845169040788432
+      },
+      {
+        "source": "Mortgage",
+        "target": "JPMorgan Chase & Co.",
+        "kinds": [
+          "product",
+          "company"
+        ],
+        "complaints": 16003,
+        "pmi": 0.3423155906660911
+      },
+      {
+        "source": "Student loan",
+        "target": "Non-federal student loan",
+        "kinds": [
+          "product",
+          "sub_product"
+        ],
+        "complaints": 15839,
+        "pmi": 3.432042902186022
+      },
+      {
+        "source": "Mortgage",
+        "target": "Application, originator, mortgage broker",
+        "kinds": [
+          "product",
+          "issue"
+        ],
+        "complaints": 13306,
+        "pmi": 1.0923937712891116
+      }
+    ],
+    "central_nodes": [
+      {
+        "node": "Mortgage",
+        "kind": "product",
+        "pagerank": 0.05632127774782773,
+        "community": 0
+      },
+      {
+        "node": "Credit card",
+        "kind": "product",
+        "pagerank": 0.05232749527344255,
+        "community": 3
+      },
+      {
+        "node": "Debt collection",
+        "kind": "product",
+        "pagerank": 0.03830887003509011,
+        "community": 6
+      },
+      {
+        "node": "Loan modification,collection,foreclosure",
+        "kind": "issue",
+        "pagerank": 0.029430801088366196,
+        "community": 0
+      },
+      {
+        "node": "Bank account or service",
+        "kind": "product",
+        "pagerank": 0.02912072461292401,
+        "community": 4
+      },
+      {
+        "node": "Other mortgage",
+        "kind": "sub_product",
+        "pagerank": 0.02278816747360138,
+        "community": 0
+      },
+      {
+        "node": "Bank of America",
+        "kind": "company",
+        "pagerank": 0.020877608435091698,
+        "community": 0
+      },
+      {
+        "node": "Consumer Loan",
+        "kind": "product",
+        "pagerank": 0.020495558523814243,
+        "community": 5
+      },
+      {
+        "node": "Checking account",
+        "kind": "sub_product",
+        "pagerank": 0.01977627630984519,
+        "community": 4
+      },
+      {
+        "node": "Loan servicing, payments, escrow account",
+        "kind": "issue",
+        "pagerank": 0.018538670584318157,
+        "community": 0
+      },
+      {
+        "node": "Conventional fixed mortgage",
+        "kind": "sub_product",
+        "pagerank": 0.017894875126139163,
+        "community": 0
+      },
+      {
+        "node": "Money transfers",
+        "kind": "product",
+        "pagerank": 0.016704783055313484,
+        "community": 7
+      },
+      {
+        "node": "Credit reporting",
+        "kind": "product",
+        "pagerank": 0.01579295636478589,
+        "community": 1
+      },
+      {
+        "node": "Cont'd attempts collect debt not owed",
+        "kind": "issue",
+        "pagerank": 0.015679053822052865,
+        "community": 6
+      },
+      {
+        "node": "Prepaid card",
+        "kind": "product",
+        "pagerank": 0.015014446986661567,
+        "community": 7
+      },
+      {
+        "node": "Other financial service",
+        "kind": "product",
+        "pagerank": 0.014747347338373108,
+        "community": 7
+      },
+      {
+        "node": "JPMorgan Chase & Co.",
+        "kind": "company",
+        "pagerank": 0.01451571785833285,
+        "community": 0
+      },
+      {
+        "node": "Wells Fargo & Company",
+        "kind": "company",
+        "pagerank": 0.014495042410324089,
+        "community": 0
+      },
+      {
+        "node": "Non-federal student loan",
+        "kind": "sub_product",
+        "pagerank": 0.012738884056802145,
+        "community": 2
+      },
+      {
+        "node": "Account opening, closing, or management",
+        "kind": "issue",
+        "pagerank": 0.012591078566723545,
+        "community": 4
+      }
+    ],
+    "visual": {
+      "nodes": [
+        {
+          "id": "sub_product:Vehicle loan",
+          "label": "Vehicle loan",
+          "kind": "sub_product",
+          "community": 5,
+          "count": 12168
+        },
+        {
+          "id": "company:PayPal Holdings, Inc.",
+          "label": "PayPal Holdings, Inc.",
+          "kind": "company",
+          "community": 7,
+          "count": 2178
+        },
+        {
+          "id": "sub_product:Credit card",
+          "label": "Credit card",
+          "kind": "sub_product",
+          "community": 6,
+          "count": 20825
+        },
+        {
+          "id": "company:TransUnion Intermediate Holdings, Inc.",
+          "label": "TransUnion Intermediate Holdings, Inc.",
+          "kind": "company",
+          "community": 1,
+          "count": 25534
+        },
+        {
+          "id": "sub_product:Other (i.e. phone, health club, etc.)",
+          "label": "Other (i.e. phone, health club, etc.)",
+          "kind": "sub_product",
+          "community": 6,
+          "count": 29617
+        },
+        {
+          "id": "issue:Account opening, closing, or management",
+          "label": "Account opening, closing, or management",
+          "kind": "issue",
+          "community": 4,
+          "count": 26661
+        },
+        {
+          "id": "product:Credit reporting",
+          "label": "Credit reporting",
+          "kind": "product",
+          "community": 1,
+          "count": 91854
+        },
+        {
+          "id": "issue:Managing, opening, or closing account",
+          "label": "Managing, opening, or closing account",
+          "kind": "issue",
+          "community": 7,
+          "count": 847
+        },
+        {
+          "id": "issue:Dealing with my lender or servicer",
+          "label": "Dealing with my lender or servicer",
+          "kind": "issue",
+          "community": 2,
+          "count": 5904
+        },
+        {
+          "id": "sub_product:Medical",
+          "label": "Medical",
+          "kind": "sub_product",
+          "community": 6,
+          "count": 13297
+        },
+        {
+          "id": "issue:Problems caused by my funds being low",
+          "label": "Problems caused by my funds being low",
+          "kind": "issue",
+          "community": 4,
+          "count": 9037
+        },
+        {
+          "id": "issue:Fraud or scam",
+          "label": "Fraud or scam",
+          "kind": "issue",
+          "community": 7,
+          "count": 2054
+        },
+        {
+          "id": "sub_product:FHA mortgage",
+          "label": "FHA mortgage",
+          "kind": "sub_product",
+          "community": 0,
+          "count": 19152
+        },
+        {
+          "id": "issue:Billing disputes",
+          "label": "Billing disputes",
+          "kind": "issue",
+          "community": 3,
+          "count": 11042
+        },
+        {
+          "id": "company:Navient Solutions, Inc.",
+          "label": "Navient Solutions, Inc.",
+          "kind": "company",
+          "community": 2,
+          "count": 8007
+        },
+        {
+          "id": "issue:Loan modification,collection,foreclosure",
+          "label": "Loan modification,collection,foreclosure",
+          "kind": "issue",
+          "community": 0,
+          "count": 97191
+        },
+        {
+          "id": "sub_product:Domestic (US) money transfer",
+          "label": "Domestic (US) money transfer",
+          "kind": "sub_product",
+          "community": 7,
+          "count": 1777
+        },
+        {
+          "id": "company:Nationstar Mortgage",
+          "label": "Nationstar Mortgage",
+          "kind": "company",
+          "community": 0,
+          "count": 13250
+        },
+        {
+          "id": "product:Prepaid card",
+          "label": "Prepaid card",
+          "kind": "product",
+          "community": 7,
+          "count": 2470
+        },
+        {
+          "id": "issue:Incorrect information on credit report",
+          "label": "Incorrect information on credit report",
+          "kind": "issue",
+          "community": 1,
+          "count": 66718
+        },
+        {
+          "id": "company:U.S. Bancorp",
+          "label": "U.S. Bancorp",
+          "kind": "company",
+          "community": 4,
+          "count": 9554
+        },
+        {
+          "id": "product:Credit card",
+          "label": "Credit card",
+          "kind": "product",
+          "community": 3,
+          "count": 66468
+        },
+        {
+          "id": "product:Other financial service",
+          "label": "Other financial service",
+          "kind": "product",
+          "community": 7,
+          "count": 557
+        },
+        {
+          "id": "company:Experian",
+          "label": "Experian",
+          "kind": "company",
+          "community": 1,
+          "count": 30905
+        },
+        {
+          "id": "product:Student loan",
+          "label": "Student loan",
+          "kind": "product",
+          "community": 2,
+          "count": 15839
+        },
+        {
+          "id": "product:Bank account or service",
+          "label": "Bank account or service",
+          "kind": "product",
+          "community": 4,
+          "count": 62563
+        },
+        {
+          "id": "sub_product:Non-federal student loan",
+          "label": "Non-federal student loan",
+          "kind": "sub_product",
+          "community": 2,
+          "count": 17969
+        },
+        {
+          "id": "company:Bank of America",
+          "label": "Bank of America",
+          "kind": "company",
+          "community": 0,
+          "count": 55998
+        },
+        {
+          "id": "product:Debt collection",
+          "label": "Debt collection",
+          "kind": "product",
+          "community": 6,
+          "count": 101052
+        },
+        {
+          "id": "sub_product:International money transfer",
+          "label": "International money transfer",
+          "kind": "sub_product",
+          "community": 7,
+          "count": 2035
+        },
+        {
+          "id": "company:Wells Fargo & Company",
+          "label": "Wells Fargo & Company",
+          "kind": "company",
+          "community": 0,
+          "count": 42024
+        },
+        {
+          "id": "sub_product:Conventional fixed mortgage",
+          "label": "Conventional fixed mortgage",
+          "kind": "sub_product",
+          "community": 0,
+          "count": 57182
+        },
+        {
+          "id": "company:Capital One",
+          "label": "Capital One",
+          "kind": "company",
+          "community": 3,
+          "count": 15628
+        },
+        {
+          "id": "issue:Disclosure verification of debt",
+          "label": "Disclosure verification of debt",
+          "kind": "issue",
+          "community": 6,
+          "count": 18292
+        },
+        {
+          "id": "company:Citibank",
+          "label": "Citibank",
+          "kind": "company",
+          "community": 3,
+          "count": 25540
+        },
+        {
+          "id": "sub_product:Conventional adjustable mortgage (ARM)",
+          "label": "Conventional adjustable mortgage (ARM)",
+          "kind": "sub_product",
+          "community": 0,
+          "count": 20941
+        },
+        {
+          "id": "issue:Other",
+          "label": "Other",
+          "kind": "issue",
+          "community": 3,
+          "count": 10814
+        },
+        {
+          "id": "issue:Problems when you are unable to pay",
+          "label": "Problems when you are unable to pay",
+          "kind": "issue",
+          "community": 5,
+          "count": 6848
+        },
+        {
+          "id": "product:Mortgage",
+          "label": "Mortgage",
+          "kind": "product",
+          "community": 0,
+          "count": 186475
+        },
+        {
+          "id": "product:Money transfers",
+          "label": "Money transfers",
+          "kind": "product",
+          "community": 7,
+          "count": 3812
+        },
+        {
+          "id": "product:Payday loan",
+          "label": "Payday loan",
+          "kind": "product",
+          "community": 6,
+          "count": 3877
+        },
+        {
+          "id": "issue:Managing the loan or lease",
+          "label": "Managing the loan or lease",
+          "kind": "issue",
+          "community": 5,
+          "count": 9945
+        },
+        {
+          "id": "sub_product:Installment loan",
+          "label": "Installment loan",
+          "kind": "sub_product",
+          "community": 5,
+          "count": 5279
+        },
+        {
+          "id": "issue:Communication tactics",
+          "label": "Communication tactics",
+          "kind": "issue",
+          "community": 6,
+          "count": 18293
+        },
+        {
+          "id": "sub_product:Other mortgage",
+          "label": "Other mortgage",
+          "kind": "sub_product",
+          "community": 0,
+          "count": 74319
+        },
+        {
+          "id": "issue:Deposits and withdrawals",
+          "label": "Deposits and withdrawals",
+          "kind": "issue",
+          "community": 4,
+          "count": 17195
+        },
+        {
+          "id": "issue:Application, originator, mortgage broker",
+          "label": "Application, originator, mortgage broker",
+          "kind": "issue",
+          "community": 0,
+          "count": 13306
+        },
+        {
+          "id": "issue:Cont'd attempts collect debt not owed",
+          "label": "Cont'd attempts collect debt not owed",
+          "kind": "issue",
+          "community": 6,
+          "count": 42285
+        },
+        {
+          "id": "company:JPMorgan Chase & Co.",
+          "label": "JPMorgan Chase & Co.",
+          "kind": "company",
+          "community": 0,
+          "count": 33881
+        },
+        {
+          "id": "company:Synchrony Financial",
+          "label": "Synchrony Financial",
+          "kind": "company",
+          "community": 3,
+          "count": 9435
+        },
+        {
+          "id": "sub_product:Checking account",
+          "label": "Checking account",
+          "kind": "sub_product",
+          "community": 4,
+          "count": 44369
+        },
+        {
+          "id": "company:Ocwen",
+          "label": "Ocwen",
+          "kind": "company",
+          "community": 0,
+          "count": 20978
+        },
+        {
+          "id": "company:Amex",
+          "label": "Amex",
+          "kind": "company",
+          "community": 3,
+          "count": 5752
+        },
+        {
+          "id": "sub_product:Other bank product/service",
+          "label": "Other bank product/service",
+          "kind": "sub_product",
+          "community": 4,
+          "count": 10895
+        },
+        {
+          "id": "sub_product:General purpose card",
+          "label": "General purpose card",
+          "kind": "sub_product",
+          "community": 7,
+          "count": 1165
+        },
+        {
+          "id": "company:Equifax",
+          "label": "Equifax",
+          "kind": "company",
+          "community": 1,
+          "count": 31828
+        },
+        {
+          "id": "issue:Loan servicing, payments, escrow account",
+          "label": "Loan servicing, payments, escrow account",
+          "kind": "issue",
+          "community": 0,
+          "count": 60375
+        },
+        {
+          "id": "product:Consumer Loan",
+          "label": "Consumer Loan",
+          "kind": "product",
+          "community": 5,
+          "count": 20990
+        },
+        {
+          "id": "sub_product:I do not know",
+          "label": "I do not know",
+          "kind": "sub_product",
+          "community": 6,
+          "count": 21634
+        },
+        {
+          "id": "sub_product:Payday loan",
+          "label": "Payday loan",
+          "kind": "sub_product",
+          "community": 6,
+          "count": 9684
+        }
+      ],
+      "edges": [
+        {
+          "source": "sub_product:Vehicle loan",
+          "target": "issue:Managing the loan or lease",
+          "weight": 6490
+        },
+        {
+          "source": "sub_product:Vehicle loan",
+          "target": "product:Consumer Loan",
+          "weight": 12168
+        },
+        {
+          "source": "sub_product:Vehicle loan",
+          "target": "company:Capital One",
+          "weight": 801
+        },
+        {
+          "source": "sub_product:Vehicle loan",
+          "target": "issue:Problems when you are unable to pay",
+          "weight": 3191
+        },
+        {
+          "source": "sub_product:Vehicle loan",
+          "target": "company:Wells Fargo & Company",
+          "weight": 1229
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "product:Credit card",
+          "weight": 520
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "sub_product:Other (i.e. phone, health club, etc.)",
+          "weight": 136
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "issue:Account opening, closing, or management",
+          "weight": 199
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "product:Bank account or service",
+          "weight": 499
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "sub_product:Other bank product/service",
+          "weight": 432
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "product:Money transfers",
+          "weight": 560
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "sub_product:Domestic (US) money transfer",
+          "weight": 419
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "issue:Fraud or scam",
+          "weight": 204
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "sub_product:International money transfer",
+          "weight": 141
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "issue:Deposits and withdrawals",
+          "weight": 117
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "issue:Billing disputes",
+          "weight": 88
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "issue:Other",
+          "weight": 53
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "product:Consumer Loan",
+          "weight": 107
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "sub_product:Installment loan",
+          "weight": 74
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "issue:Managing, opening, or closing account",
+          "weight": 109
+        },
+        {
+          "source": "company:PayPal Holdings, Inc.",
+          "target": "product:Prepaid card",
+          "weight": 207
+        },
+        {
+          "source": "sub_product:Credit card",
+          "target": "product:Debt collection",
+          "weight": 20825
+        },
+        {
+          "source": "sub_product:Credit card",
+          "target": "issue:Communication tactics",
+          "weight": 4197
+        },
+        {
+          "source": "sub_product:Credit card",
+          "target": "issue:Disclosure verification of debt",
+          "weight": 3585
+        },
+        {
+          "source": "sub_product:Credit card",
+          "target": "company:Capital One",
+          "weight": 1260
+        },
+        {
+          "source": "sub_product:Credit card",
+          "target": "company:Citibank",
+          "weight": 1367
+        },
+        {
+          "source": "sub_product:Credit card",
+          "target": "issue:Cont'd attempts collect debt not owed",
+          "weight": 6800
+        },
+        {
+          "source": "sub_product:Credit card",
+          "target": "company:Synchrony Financial",
+          "weight": 1124
+        },
+        {
+          "source": "sub_product:Credit card",
+          "target": "company:Amex",
+          "weight": 266
+        },
+        {
+          "source": "company:TransUnion Intermediate Holdings, Inc.",
+          "target": "issue:Incorrect information on credit report",
+          "weight": 19296
+        },
+        {
+          "source": "company:TransUnion Intermediate Holdings, Inc.",
+          "target": "product:Credit reporting",
+          "weight": 25458
+        },
+        {
+          "source": "sub_product:Other (i.e. phone, health club, etc.)",
+          "target": "issue:Cont'd attempts collect debt not owed",
+          "weight": 14609
+        },
+        {
+          "source": "sub_product:Other (i.e. phone, health club, etc.)",
+          "target": "product:Debt collection",
+          "weight": 29617
+        },
+        {
+          "source": "sub_product:Other (i.e. phone, health club, etc.)",
+          "target": "issue:Disclosure verification of debt",
+          "weight": 6076
+        },
+        {
+          "source": "sub_product:Other (i.e. phone, health club, etc.)",
+          "target": "issue:Communication tactics",
+          "weight": 3748
+        },
+        {
+          "source": "issue:Account opening, closing, or management",
+          "target": "company:Wells Fargo & Company",
+          "weight": 4150
+        },
+        {
+          "source": "issue:Account opening, closing, or management",
+          "target": "product:Bank account or service",
+          "weight": 26661
+        },
+        {
+          "source": "issue:Account opening, closing, or management",
+          "target": "sub_product:Checking account",
+          "weight": 16003
+        },
+        {
+          "source": "issue:Account opening, closing, or management",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 2854
+        },
+        {
+          "source": "issue:Account opening, closing, or management",
+          "target": "company:Bank of America",
+          "weight": 4402
+        },
+        {
+          "source": "issue:Account opening, closing, or management",
+          "target": "sub_product:Other bank product/service",
+          "weight": 6180
+        },
+        {
+          "source": "issue:Account opening, closing, or management",
+          "target": "company:Capital One",
+          "weight": 940
+        },
+        {
+          "source": "issue:Account opening, closing, or management",
+          "target": "company:U.S. Bancorp",
+          "weight": 1194
+        },
+        {
+          "source": "product:Credit reporting",
+          "target": "issue:Incorrect information on credit report",
+          "weight": 66718
+        },
+        {
+          "source": "product:Credit reporting",
+          "target": "company:Equifax",
+          "weight": 31694
+        },
+        {
+          "source": "product:Credit reporting",
+          "target": "company:Experian",
+          "weight": 30768
+        },
+        {
+          "source": "issue:Managing, opening, or closing account",
+          "target": "product:Prepaid card",
+          "weight": 847
+        },
+        {
+          "source": "issue:Managing, opening, or closing account",
+          "target": "sub_product:General purpose card",
+          "weight": 413
+        },
+        {
+          "source": "issue:Managing, opening, or closing account",
+          "target": "company:Amex",
+          "weight": 119
+        },
+        {
+          "source": "issue:Managing, opening, or closing account",
+          "target": "company:Citibank",
+          "weight": 57
+        },
+        {
+          "source": "issue:Dealing with my lender or servicer",
+          "target": "company:Navient Solutions, Inc.",
+          "weight": 2438
+        },
+        {
+          "source": "issue:Dealing with my lender or servicer",
+          "target": "product:Student loan",
+          "weight": 5904
+        },
+        {
+          "source": "issue:Dealing with my lender or servicer",
+          "target": "sub_product:Non-federal student loan",
+          "weight": 5904
+        },
+        {
+          "source": "sub_product:Medical",
+          "target": "issue:Cont'd attempts collect debt not owed",
+          "weight": 6326
+        },
+        {
+          "source": "sub_product:Medical",
+          "target": "product:Debt collection",
+          "weight": 13297
+        },
+        {
+          "source": "sub_product:Medical",
+          "target": "issue:Communication tactics",
+          "weight": 1597
+        },
+        {
+          "source": "sub_product:Medical",
+          "target": "issue:Disclosure verification of debt",
+          "weight": 3298
+        },
+        {
+          "source": "issue:Problems caused by my funds being low",
+          "target": "product:Bank account or service",
+          "weight": 9037
+        },
+        {
+          "source": "issue:Problems caused by my funds being low",
+          "target": "sub_product:Checking account",
+          "weight": 8372
+        },
+        {
+          "source": "issue:Problems caused by my funds being low",
+          "target": "company:U.S. Bancorp",
+          "weight": 482
+        },
+        {
+          "source": "issue:Problems caused by my funds being low",
+          "target": "company:Wells Fargo & Company",
+          "weight": 1424
+        },
+        {
+          "source": "issue:Problems caused by my funds being low",
+          "target": "sub_product:Other bank product/service",
+          "weight": 465
+        },
+        {
+          "source": "issue:Problems caused by my funds being low",
+          "target": "company:Bank of America",
+          "weight": 1495
+        },
+        {
+          "source": "issue:Problems caused by my funds being low",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 747
+        },
+        {
+          "source": "issue:Fraud or scam",
+          "target": "product:Money transfers",
+          "weight": 1413
+        },
+        {
+          "source": "issue:Fraud or scam",
+          "target": "sub_product:International money transfer",
+          "weight": 653
+        },
+        {
+          "source": "issue:Fraud or scam",
+          "target": "sub_product:Domestic (US) money transfer",
+          "weight": 760
+        },
+        {
+          "source": "issue:Fraud or scam",
+          "target": "company:U.S. Bancorp",
+          "weight": 67
+        },
+        {
+          "source": "issue:Fraud or scam",
+          "target": "product:Prepaid card",
+          "weight": 470
+        },
+        {
+          "source": "issue:Fraud or scam",
+          "target": "sub_product:General purpose card",
+          "weight": 206
+        },
+        {
+          "source": "issue:Fraud or scam",
+          "target": "product:Other financial service",
+          "weight": 171
+        },
+        {
+          "source": "sub_product:FHA mortgage",
+          "target": "issue:Loan modification,collection,foreclosure",
+          "weight": 9654
+        },
+        {
+          "source": "sub_product:FHA mortgage",
+          "target": "product:Mortgage",
+          "weight": 19152
+        },
+        {
+          "source": "sub_product:FHA mortgage",
+          "target": "company:Wells Fargo & Company",
+          "weight": 3015
+        },
+        {
+          "source": "sub_product:FHA mortgage",
+          "target": "issue:Loan servicing, payments, escrow account",
+          "weight": 6239
+        },
+        {
+          "source": "sub_product:FHA mortgage",
+          "target": "company:Nationstar Mortgage",
+          "weight": 1519
+        },
+        {
+          "source": "sub_product:FHA mortgage",
+          "target": "company:Bank of America",
+          "weight": 4212
+        },
+        {
+          "source": "sub_product:FHA mortgage",
+          "target": "issue:Application, originator, mortgage broker",
+          "weight": 1584
+        },
+        {
+          "source": "sub_product:FHA mortgage",
+          "target": "company:Ocwen",
+          "weight": 1063
+        },
+        {
+          "source": "sub_product:FHA mortgage",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 1293
+        },
+        {
+          "source": "sub_product:FHA mortgage",
+          "target": "company:U.S. Bancorp",
+          "weight": 650
+        },
+        {
+          "source": "issue:Billing disputes",
+          "target": "company:Bank of America",
+          "weight": 1173
+        },
+        {
+          "source": "issue:Billing disputes",
+          "target": "product:Credit card",
+          "weight": 11042
+        },
+        {
+          "source": "issue:Billing disputes",
+          "target": "company:Citibank",
+          "weight": 2243
+        },
+        {
+          "source": "issue:Billing disputes",
+          "target": "company:Synchrony Financial",
+          "weight": 1184
+        },
+        {
+          "source": "issue:Billing disputes",
+          "target": "company:Capital One",
+          "weight": 1623
+        },
+        {
+          "source": "issue:Billing disputes",
+          "target": "company:U.S. Bancorp",
+          "weight": 249
+        },
+        {
+          "source": "issue:Billing disputes",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 1295
+        },
+        {
+          "source": "issue:Billing disputes",
+          "target": "company:Amex",
+          "weight": 853
+        },
+        {
+          "source": "company:Navient Solutions, Inc.",
+          "target": "product:Student loan",
+          "weight": 6657
+        },
+        {
+          "source": "company:Navient Solutions, Inc.",
+          "target": "sub_product:Non-federal student loan",
+          "weight": 7104
+        },
+        {
+          "source": "company:Navient Solutions, Inc.",
+          "target": "issue:Communication tactics",
+          "weight": 444
+        },
+        {
+          "source": "company:Navient Solutions, Inc.",
+          "target": "issue:Problems when you are unable to pay",
+          "weight": 765
+        },
+        {
+          "source": "company:Navient Solutions, Inc.",
+          "target": "sub_product:I do not know",
+          "weight": 312
+        },
+        {
+          "source": "issue:Loan modification,collection,foreclosure",
+          "target": "company:U.S. Bancorp",
+          "weight": 1994
+        },
+        {
+          "source": "issue:Loan modification,collection,foreclosure",
+          "target": "product:Mortgage",
+          "weight": 97191
+        },
+        {
+          "source": "issue:Loan modification,collection,foreclosure",
+          "target": "sub_product:Other mortgage",
+          "weight": 45337
+        },
+        {
+          "source": "issue:Loan modification,collection,foreclosure",
+          "target": "sub_product:Conventional adjustable mortgage (ARM)",
+          "weight": 12523
+        },
+        {
+          "source": "issue:Loan modification,collection,foreclosure",
+          "target": "sub_product:Conventional fixed mortgage",
+          "weight": 24327
+        },
+        {
+          "source": "issue:Loan modification,collection,foreclosure",
+          "target": "company:Nationstar Mortgage",
+          "weight": 6173
+        },
+        {
+          "source": "issue:Loan modification,collection,foreclosure",
+          "target": "company:Bank of America",
+          "weight": 23421
+        },
+        {
+          "source": "issue:Loan modification,collection,foreclosure",
+          "target": "company:Wells Fargo & Company",
+          "weight": 14829
+        },
+        {
+          "source": "issue:Loan modification,collection,foreclosure",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 8868
+        },
+        {
+          "source": "issue:Loan modification,collection,foreclosure",
+          "target": "company:Ocwen",
+          "weight": 9850
+        },
+        {
+          "source": "sub_product:Domestic (US) money transfer",
+          "target": "product:Money transfers",
+          "weight": 1777
+        },
+        {
+          "source": "company:Nationstar Mortgage",
+          "target": "product:Mortgage",
+          "weight": 12964
+        },
+        {
+          "source": "company:Nationstar Mortgage",
+          "target": "sub_product:Conventional fixed mortgage",
+          "weight": 4477
+        },
+        {
+          "source": "company:Nationstar Mortgage",
+          "target": "issue:Loan servicing, payments, escrow account",
+          "weight": 5425
+        },
+        {
+          "source": "company:Nationstar Mortgage",
+          "target": "sub_product:Conventional adjustable mortgage (ARM)",
+          "weight": 2032
+        },
+        {
+          "source": "company:Nationstar Mortgage",
+          "target": "issue:Application, originator, mortgage broker",
+          "weight": 499
+        },
+        {
+          "source": "company:Nationstar Mortgage",
+          "target": "sub_product:Other mortgage",
+          "weight": 4188
+        },
+        {
+          "source": "company:Nationstar Mortgage",
+          "target": "issue:Other",
+          "weight": 295
+        },
+        {
+          "source": "product:Prepaid card",
+          "target": "company:Amex",
+          "weight": 361
+        },
+        {
+          "source": "product:Prepaid card",
+          "target": "sub_product:General purpose card",
+          "weight": 1165
+        },
+        {
+          "source": "product:Prepaid card",
+          "target": "company:Citibank",
+          "weight": 131
+        },
+        {
+          "source": "product:Prepaid card",
+          "target": "company:U.S. Bancorp",
+          "weight": 208
+        },
+        {
+          "source": "issue:Incorrect information on credit report",
+          "target": "company:Equifax",
+          "weight": 22538
+        },
+        {
+          "source": "issue:Incorrect information on credit report",
+          "target": "company:Experian",
+          "weight": 21933
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "product:Mortgage",
+          "weight": 3812
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "sub_product:Other mortgage",
+          "weight": 1499
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "issue:Loan servicing, payments, escrow account",
+          "weight": 1198
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "sub_product:Conventional fixed mortgage",
+          "weight": 1080
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "product:Credit card",
+          "weight": 1804
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "issue:Deposits and withdrawals",
+          "weight": 742
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "product:Bank account or service",
+          "weight": 2790
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "sub_product:Checking account",
+          "weight": 2086
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "issue:Managing the loan or lease",
+          "weight": 253
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "product:Consumer Loan",
+          "weight": 435
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "issue:Other",
+          "weight": 207
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "sub_product:Other bank product/service",
+          "weight": 422
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "issue:Application, originator, mortgage broker",
+          "weight": 330
+        },
+        {
+          "source": "company:U.S. Bancorp",
+          "target": "sub_product:General purpose card",
+          "weight": 117
+        },
+        {
+          "source": "product:Credit card",
+          "target": "company:Capital One",
+          "weight": 10261
+        },
+        {
+          "source": "product:Credit card",
+          "target": "company:Bank of America",
+          "weight": 7224
+        },
+        {
+          "source": "product:Credit card",
+          "target": "company:Citibank",
+          "weight": 12245
+        },
+        {
+          "source": "product:Credit card",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 7803
+        },
+        {
+          "source": "product:Credit card",
+          "target": "company:Amex",
+          "weight": 4733
+        },
+        {
+          "source": "product:Credit card",
+          "target": "company:Synchrony Financial",
+          "weight": 6646
+        },
+        {
+          "source": "product:Credit card",
+          "target": "issue:Other",
+          "weight": 6516
+        },
+        {
+          "source": "product:Student loan",
+          "target": "sub_product:Non-federal student loan",
+          "weight": 15839
+        },
+        {
+          "source": "product:Student loan",
+          "target": "issue:Problems when you are unable to pay",
+          "weight": 1701
+        },
+        {
+          "source": "product:Bank account or service",
+          "target": "company:Bank of America",
+          "weight": 10440
+        },
+        {
+          "source": "product:Bank account or service",
+          "target": "issue:Deposits and withdrawals",
+          "weight": 17195
+        },
+        {
+          "source": "product:Bank account or service",
+          "target": "sub_product:Checking account",
+          "weight": 44369
+        },
+        {
+          "source": "product:Bank account or service",
+          "target": "sub_product:Other bank product/service",
+          "weight": 10895
+        },
+        {
+          "source": "product:Bank account or service",
+          "target": "company:Wells Fargo & Company",
+          "weight": 9966
+        },
+        {
+          "source": "product:Bank account or service",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 7088
+        },
+        {
+          "source": "product:Bank account or service",
+          "target": "company:Capital One",
+          "weight": 1842
+        },
+        {
+          "source": "sub_product:Non-federal student loan",
+          "target": "issue:Communication tactics",
+          "weight": 645
+        },
+        {
+          "source": "sub_product:Non-federal student loan",
+          "target": "issue:Problems when you are unable to pay",
+          "weight": 1701
+        },
+        {
+          "source": "company:Bank of America",
+          "target": "issue:Deposits and withdrawals",
+          "weight": 2856
+        },
+        {
+          "source": "company:Bank of America",
+          "target": "sub_product:Checking account",
+          "weight": 7615
+        },
+        {
+          "source": "company:Bank of America",
+          "target": "product:Mortgage",
+          "weight": 36228
+        },
+        {
+          "source": "company:Bank of America",
+          "target": "sub_product:Conventional adjustable mortgage (ARM)",
+          "weight": 3805
+        },
+        {
+          "source": "company:Bank of America",
+          "target": "sub_product:Conventional fixed mortgage",
+          "weight": 9170
+        },
+        {
+          "source": "company:Bank of America",
+          "target": "issue:Application, originator, mortgage broker",
+          "weight": 2138
+        },
+        {
+          "source": "company:Bank of America",
+          "target": "issue:Loan servicing, payments, escrow account",
+          "weight": 7991
+        },
+        {
+          "source": "company:Bank of America",
+          "target": "sub_product:Other mortgage",
+          "weight": 16730
+        },
+        {
+          "source": "company:Bank of America",
+          "target": "sub_product:Other bank product/service",
+          "weight": 1777
+        },
+        {
+          "source": "company:Bank of America",
+          "target": "issue:Other",
+          "weight": 1554
+        },
+        {
+          "source": "product:Debt collection",
+          "target": "issue:Cont'd attempts collect debt not owed",
+          "weight": 42285
+        },
+        {
+          "source": "product:Debt collection",
+          "target": "issue:Communication tactics",
+          "weight": 18293
+        },
+        {
+          "source": "product:Debt collection",
+          "target": "sub_product:I do not know",
+          "weight": 21634
+        },
+        {
+          "source": "product:Debt collection",
+          "target": "issue:Disclosure verification of debt",
+          "weight": 18292
+        },
+        {
+          "source": "product:Debt collection",
+          "target": "sub_product:Payday loan",
+          "weight": 5807
+        },
+        {
+          "source": "sub_product:International money transfer",
+          "target": "product:Money transfers",
+          "weight": 2035
+        },
+        {
+          "source": "company:Wells Fargo & Company",
+          "target": "issue:Loan servicing, payments, escrow account",
+          "weight": 6210
+        },
+        {
+          "source": "company:Wells Fargo & Company",
+          "target": "product:Mortgage",
+          "weight": 25106
+        },
+        {
+          "source": "company:Wells Fargo & Company",
+          "target": "sub_product:Other mortgage",
+          "weight": 10858
+        },
+        {
+          "source": "company:Wells Fargo & Company",
+          "target": "issue:Application, originator, mortgage broker",
+          "weight": 1997
+        },
+        {
+          "source": "company:Wells Fargo & Company",
+          "target": "issue:Deposits and withdrawals",
+          "weight": 2985
+        },
+        {
+          "source": "company:Wells Fargo & Company",
+          "target": "sub_product:Checking account",
+          "weight": 7481
+        },
+        {
+          "source": "company:Wells Fargo & Company",
+          "target": "sub_product:Conventional adjustable mortgage (ARM)",
+          "weight": 2565
+        },
+        {
+          "source": "company:Wells Fargo & Company",
+          "target": "sub_product:Conventional fixed mortgage",
+          "weight": 6512
+        },
+        {
+          "source": "company:Wells Fargo & Company",
+          "target": "issue:Managing the loan or lease",
+          "weight": 915
+        },
+        {
+          "source": "company:Wells Fargo & Company",
+          "target": "product:Consumer Loan",
+          "weight": 1791
+        },
+        {
+          "source": "company:Wells Fargo & Company",
+          "target": "issue:Other",
+          "weight": 857
+        },
+        {
+          "source": "company:Wells Fargo & Company",
+          "target": "sub_product:Other bank product/service",
+          "weight": 1426
+        },
+        {
+          "source": "sub_product:Conventional fixed mortgage",
+          "target": "product:Mortgage",
+          "weight": 57182
+        },
+        {
+          "source": "sub_product:Conventional fixed mortgage",
+          "target": "issue:Loan servicing, payments, escrow account",
+          "weight": 23013
+        },
+        {
+          "source": "sub_product:Conventional fixed mortgage",
+          "target": "company:Ocwen",
+          "weight": 7271
+        },
+        {
+          "source": "sub_product:Conventional fixed mortgage",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 4191
+        },
+        {
+          "source": "sub_product:Conventional fixed mortgage",
+          "target": "issue:Application, originator, mortgage broker",
+          "weight": 5404
+        },
+        {
+          "source": "sub_product:Conventional fixed mortgage",
+          "target": "company:Citibank",
+          "weight": 2637
+        },
+        {
+          "source": "company:Capital One",
+          "target": "issue:Managing the loan or lease",
+          "weight": 469
+        },
+        {
+          "source": "company:Capital One",
+          "target": "product:Consumer Loan",
+          "weight": 921
+        },
+        {
+          "source": "company:Capital One",
+          "target": "issue:Other",
+          "weight": 1016
+        },
+        {
+          "source": "company:Capital One",
+          "target": "sub_product:Other bank product/service",
+          "weight": 347
+        },
+        {
+          "source": "company:Capital One",
+          "target": "issue:Problems when you are unable to pay",
+          "weight": 229
+        },
+        {
+          "source": "issue:Disclosure verification of debt",
+          "target": "sub_product:I do not know",
+          "weight": 3022
+        },
+        {
+          "source": "issue:Disclosure verification of debt",
+          "target": "sub_product:Payday loan",
+          "weight": 431
+        },
+        {
+          "source": "company:Citibank",
+          "target": "issue:Other",
+          "weight": 1238
+        },
+        {
+          "source": "company:Citibank",
+          "target": "sub_product:Installment loan",
+          "weight": 426
+        },
+        {
+          "source": "company:Citibank",
+          "target": "sub_product:Other bank product/service",
+          "weight": 527
+        },
+        {
+          "source": "sub_product:Conventional adjustable mortgage (ARM)",
+          "target": "product:Mortgage",
+          "weight": 20941
+        },
+        {
+          "source": "sub_product:Conventional adjustable mortgage (ARM)",
+          "target": "issue:Loan servicing, payments, escrow account",
+          "weight": 6011
+        },
+        {
+          "source": "sub_product:Conventional adjustable mortgage (ARM)",
+          "target": "company:Ocwen",
+          "weight": 3513
+        },
+        {
+          "source": "sub_product:Conventional adjustable mortgage (ARM)",
+          "target": "issue:Application, originator, mortgage broker",
+          "weight": 1141
+        },
+        {
+          "source": "sub_product:Conventional adjustable mortgage (ARM)",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 1649
+        },
+        {
+          "source": "issue:Other",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 1131
+        },
+        {
+          "source": "issue:Other",
+          "target": "company:Ocwen",
+          "weight": 673
+        },
+        {
+          "source": "issue:Other",
+          "target": "product:Mortgage",
+          "weight": 4297
+        },
+        {
+          "source": "issue:Other",
+          "target": "sub_product:Other mortgage",
+          "weight": 4109
+        },
+        {
+          "source": "issue:Other",
+          "target": "company:Amex",
+          "weight": 420
+        },
+        {
+          "source": "issue:Other",
+          "target": "company:Synchrony Financial",
+          "weight": 608
+        },
+        {
+          "source": "issue:Problems when you are unable to pay",
+          "target": "product:Consumer Loan",
+          "weight": 5147
+        },
+        {
+          "source": "issue:Problems when you are unable to pay",
+          "target": "sub_product:Installment loan",
+          "weight": 1516
+        },
+        {
+          "source": "product:Mortgage",
+          "target": "sub_product:Other mortgage",
+          "weight": 74319
+        },
+        {
+          "source": "product:Mortgage",
+          "target": "issue:Loan servicing, payments, escrow account",
+          "weight": 60375
+        },
+        {
+          "source": "product:Mortgage",
+          "target": "issue:Application, originator, mortgage broker",
+          "weight": 13306
+        },
+        {
+          "source": "product:Mortgage",
+          "target": "company:Ocwen",
+          "weight": 20388
+        },
+        {
+          "source": "product:Mortgage",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 16003
+        },
+        {
+          "source": "product:Payday loan",
+          "target": "sub_product:Payday loan",
+          "weight": 3877
+        },
+        {
+          "source": "issue:Managing the loan or lease",
+          "target": "product:Consumer Loan",
+          "weight": 9945
+        },
+        {
+          "source": "issue:Managing the loan or lease",
+          "target": "sub_product:Installment loan",
+          "weight": 2456
+        },
+        {
+          "source": "issue:Managing the loan or lease",
+          "target": "company:Synchrony Financial",
+          "weight": 245
+        },
+        {
+          "source": "sub_product:Installment loan",
+          "target": "product:Consumer Loan",
+          "weight": 5279
+        },
+        {
+          "source": "sub_product:Installment loan",
+          "target": "company:Synchrony Financial",
+          "weight": 376
+        },
+        {
+          "source": "issue:Communication tactics",
+          "target": "sub_product:I do not know",
+          "weight": 4629
+        },
+        {
+          "source": "issue:Communication tactics",
+          "target": "company:Synchrony Financial",
+          "weight": 455
+        },
+        {
+          "source": "issue:Communication tactics",
+          "target": "sub_product:Payday loan",
+          "weight": 1769
+        },
+        {
+          "source": "sub_product:Other mortgage",
+          "target": "issue:Loan servicing, payments, escrow account",
+          "weight": 18990
+        },
+        {
+          "source": "sub_product:Other mortgage",
+          "target": "issue:Application, originator, mortgage broker",
+          "weight": 3376
+        },
+        {
+          "source": "sub_product:Other mortgage",
+          "target": "company:Ocwen",
+          "weight": 7809
+        },
+        {
+          "source": "sub_product:Other mortgage",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 7546
+        },
+        {
+          "source": "issue:Deposits and withdrawals",
+          "target": "sub_product:Checking account",
+          "weight": 13332
+        },
+        {
+          "source": "issue:Deposits and withdrawals",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 2247
+        },
+        {
+          "source": "issue:Deposits and withdrawals",
+          "target": "sub_product:Other bank product/service",
+          "weight": 1759
+        },
+        {
+          "source": "issue:Application, originator, mortgage broker",
+          "target": "company:JPMorgan Chase & Co.",
+          "weight": 1212
+        },
+        {
+          "source": "issue:Application, originator, mortgage broker",
+          "target": "company:Ocwen",
+          "weight": 588
+        },
+        {
+          "source": "issue:Cont'd attempts collect debt not owed",
+          "target": "sub_product:I do not know",
+          "weight": 10452
+        },
+        {
+          "source": "issue:Cont'd attempts collect debt not owed",
+          "target": "sub_product:Payday loan",
+          "weight": 1196
+        },
+        {
+          "source": "company:JPMorgan Chase & Co.",
+          "target": "sub_product:Checking account",
+          "weight": 5276
+        },
+        {
+          "source": "company:JPMorgan Chase & Co.",
+          "target": "issue:Loan servicing, payments, escrow account",
+          "weight": 4449
+        },
+        {
+          "source": "company:JPMorgan Chase & Co.",
+          "target": "sub_product:Other bank product/service",
+          "weight": 1128
+        },
+        {
+          "source": "company:Synchrony Financial",
+          "target": "sub_product:Other bank product/service",
+          "weight": 266
+        },
+        {
+          "source": "company:Synchrony Financial",
+          "target": "product:Consumer Loan",
+          "weight": 520
+        },
+        {
+          "source": "company:Ocwen",
+          "target": "issue:Loan servicing, payments, escrow account",
+          "weight": 8380
+        },
+        {
+          "source": "company:Amex",
+          "target": "sub_product:Other bank product/service",
+          "weight": 145
+        },
+        {
+          "source": "company:Amex",
+          "target": "sub_product:General purpose card",
+          "weight": 251
+        }
+      ]
+    }
+  },
+  "duration_seconds": 124.00846068900137,
+  "limitations": [
+    "La red PaySim usa un prefijo temporal de operaciones; las fuentes no se enlazan entre sí.",
+    "Las comunidades de reclamos reflejan co-ocurrencias registradas por CFPB, no causalidad.",
+    "Louvain y la propagación de etiquetas son estocásticos; se fija la semilla."
+  ],
+  "git": {
+    "commit": "4cb0aaec605278f644a630f6633daaa3395c9acc",
+    "tree_dirty": true
+  },
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scikit_learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "code_sha256": {
+    "src/bankshield/models/graph_communities.py": "9367ac14d2eb0e3bfd26b1278a45a7e21c020c1f1625fab651ab8eea3f2bb496",
+    "scripts/build_graph_communities.py": "ac2810e055cefcca240b1eab6e76052068a31416032f298077e5d91f19bcacd6"
+  }
+}

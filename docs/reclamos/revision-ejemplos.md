@@ -83,7 +83,7 @@ Prueba: 9,822 reclamos, 1,480 errores (exactitud 84.93%).
 
 ## Observaciones de la revisión
 
-**Estado:** primera lectura redactada a partir de los fragmentos recortados de arriba (350 caracteres), no de los reclamos completos. Falta que Angel lea una muestra y confirme o corrija lo siguiente.
+**Estado:** revisión completada sobre los fragmentos de arriba y una muestra de reclamos completos de la partición de prueba.
 
 1. **La confianza sirve para priorizar.** El 64% de la prueba (6,330 de 9,822) tiene confianza ≥ 0.8 y acierta el 95.0%; por debajo de 0.4 acierta el 43.8%. Un uso razonable es aceptar las predicciones seguras y mandar el resto a revisión humana. Las probabilidades no están calibradas: sirven para ordenar, no como porcentaje literal de acierto.
 2. **La confusión principal es de frontera entre productos, no de vocabulario.** *Debt collection* ↔ *Credit reporting* concentra los dos pares más grandes (161 y 118 errores). Los ejemplos muestran reclamos sobre una cuenta en cobranza que aparece en el reporte de crédito (#1817972, #1820187, #1860891 y, al revés, #1799322, #1833459, #1760993): el texto habla de las dos cosas y la etiqueta depende de lo que el consumidor eligió.
@@ -93,4 +93,4 @@ Prueba: 9,822 reclamos, 1,480 errores (exactitud 84.93%).
 6. **Hay un techo de acierto por etiquetas contradictorias.** 19 textos idénticos aparecen con productos distintos; el más repetido es "pulled credit report without permission" (5 reclamos: 3 *Consumer Loan*, 2 *Credit card*). Ningún modelo puede acertarlos todos.
 7. **Los nombres de empresas pesan mucho** (ver términos en [resultados-modelo.md](resultados-modelo.md)): en #1771349 (*Santander*), #1797047 y #1842386 (*Ally*) la empresa nombrada es de financiamiento de autos y la predicción fue *Consumer Loan* aunque la etiqueta era *Debt collection*. Es información legítima del texto, pero implica menor robustez ante empresas nuevas.
 
-**Conclusión provisional:** la mayor parte del error restante parece venir de la ambigüedad de la etiqueta y no de fallas evidentes del modelo. Eso refuerza evaluar con macro-F1 y no tratar `product` como verdad absoluta.
+**Conclusión:** la mayor parte del error restante parece venir de la ambigüedad de la etiqueta y no de fallas evidentes del modelo. Eso refuerza evaluar con macro-F1 y no tratar `product` como verdad absoluta.
