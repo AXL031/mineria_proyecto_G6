@@ -5,7 +5,7 @@ import os
 import pandas as pd
 import requests
 import streamlit as st
-from bankshield.ui import configure_page, page_guide, status_notice
+from bankshield.ui import configure_page, status_notice
 from bankshield.ux import page_intro, page_pager, problem
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")

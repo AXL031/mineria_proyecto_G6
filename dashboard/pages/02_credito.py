@@ -5,7 +5,7 @@ import os
 import pandas as pd
 import requests
 import streamlit as st
-from bankshield.ui import configure_page, page_guide, status_notice
+from bankshield.ui import configure_page
 from bankshield.ux import page_intro, page_pager, problem, verdict
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
@@ -105,14 +105,11 @@ if prediction:
     columns[0].metric("Probabilidad de impago (asumido)", f"{result['default_probability']:.1%}")
     columns[1].metric("Umbral de alto riesgo", f"{result['threshold']:.1%}")
     columns[2].metric("Clasificación", "Alto riesgo" if result["high_risk"] else "Riesgo bajo")
-    status_notice("danger" if result["high_risk"] else "success",
-                  "Alto riesgo según el modelo" if result["high_risk"] else "Riesgo bajo según el umbral",
-                  "Resultado académico del modelo; no aprueba ni rechaza una solicitud de crédito.")
     probability, threshold = result["default_probability"], result["threshold"]
     verdict("alto" if result["high_risk"] else ("medio" if probability >= threshold * 0.6 else "bajo"),
             "Riesgo alto de impago" if result["high_risk"] else "Riesgo bajo de impago",
             f"De cada 100 solicitudes parecidas, unas {probability * 100:.0f} no se pagarían según el modelo "
-            f"(se marca alto riesgo desde {threshold * 100:.0f}).",
+            f"(se marca alto riesgo desde {threshold:.1%}).",
             value=probability, threshold=threshold, scale=("0 %", "100 %"),
             bullets=["Mira abajo los factores que más suben o bajan el riesgo de esta solicitud.",
                      "Es un resultado académico: no aprueba ni rechaza créditos."])

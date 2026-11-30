@@ -5,7 +5,7 @@ import os
 import pandas as pd
 import requests
 import streamlit as st
-from bankshield.ui import configure_page, page_guide, status_notice
+from bankshield.ui import configure_page
 from bankshield.ux import page_intro, page_pager, problem, verdict
 
 API_URL = os.environ.get("BANKSHIELD_API_URL", "http://127.0.0.1:8000").rstrip("/")
@@ -80,15 +80,12 @@ if prediction:
     columns[0].metric("Score", f"{result['score']:.6f}")
     columns[1].metric("Umbral", f"{result['threshold']:.6f}")
     columns[2].metric("Alerta", "Sí" if result["alert"] else "No")
-    status_notice("danger" if result["alert"] else "success",
-                  "Alerta según el modelo" if result["alert"] else "Sin alerta según el umbral",
-                  "Revisar la operación: el score supera o iguala el umbral." if result["alert"] else
-                  "El score está por debajo del umbral. Esto no garantiza que la operación esté libre de fraude.")
     ratio = result["score"] / result["threshold"] if result["threshold"] else 0
     level = "alto" if result["alert"] else ("medio" if ratio >= 0.5 else "bajo")
     verdict(level,
             "Operación sospechosa: revísala" if result["alert"] else ("Cerca del umbral: vigílala" if level == "medio" else "Operación sin señales de fraude"),
-            f"El modelo le da un score de {result['score']:.3f}; la alerta salta desde {result['threshold']:.3f}.",
+            f"El modelo le da un score de {result['score']:.3f}; la alerta salta desde {result['threshold']:.3f}. "
+            + ("" if result["alert"] else "Esto no garantiza que la operación esté libre de fraude."),
             value=result["score"], threshold=result["threshold"], scale=("0 · sin señales", "1 · muy sospechosa"),
             bullets=["El score ordena operaciones por sospecha; no es una probabilidad.",
                      "Para ver qué variables lo explican, abre la página Explicabilidad con los mismos datos."])

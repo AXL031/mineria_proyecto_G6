@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, table
-from bankshield.ui import configure_page, page_guide
+from bankshield.ui import configure_page
 from bankshield.ux import page_intro, page_pager, problem
 
 configure_page(page_title="Valor y clustering | BankShield", page_icon=":material/diamond:", layout="wide")

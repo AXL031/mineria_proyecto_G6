@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, request_json
-from bankshield.ui import configure_page, page_guide, status_notice
+from bankshield.ui import configure_page, status_notice
 from bankshield.ux import page_intro, page_pager, problem
 
 configure_page(page_title="Monitoreo | BankShield", page_icon=":material/monitoring:", layout="wide")

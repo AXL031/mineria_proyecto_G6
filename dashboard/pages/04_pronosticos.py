@@ -6,7 +6,7 @@ import altair as alt
 import pandas as pd
 import requests
 import streamlit as st
-from bankshield.ui import configure_page, page_guide
+from bankshield.ui import configure_page
 from bankshield.ux import page_intro, page_pager, problem
 
 

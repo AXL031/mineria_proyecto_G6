@@ -57,7 +57,7 @@ p, li { max-width: 80ch; }
 
 /* ===================== Menú lateral por etapas ===================== */
 [data-testid='stSidebar'] { background: var(--color-superficie); border-right: 1px solid var(--color-borde); }
-[data-testid='stSidebarNav'], [data-testid='stSidebarNavItems'] { counter-reset: etapa; }
+[data-testid='stSidebarNav'], [data-testid='stSidebarNavItems'] { counter-reset: etapa 1; }
 [data-testid='stNavSectionHeader'] { display: flex; align-items: center; gap: 8px; }
 [data-testid='stNavSectionHeader']::before {
   counter-increment: etapa; content: counter(etapa); flex: none; width: 22px; height: 22px; border-radius: 50%;

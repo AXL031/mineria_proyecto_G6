@@ -5,7 +5,7 @@ import pandas as pd
 import streamlit as st
 
 from bankshield.dashboard_api import generated_caption, insight, request_json
-from bankshield.ui import configure_page, page_guide
+from bankshield.ui import configure_page
 from bankshield.ux import page_intro, page_pager, problem, verdict
 
 configure_page(page_title="Explicabilidad | BankShield", page_icon=":material/psychology:", layout="wide")
