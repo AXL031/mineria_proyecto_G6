@@ -61,9 +61,10 @@ estricto en `artifacts/reports/insights/` que la API sirve en `GET /api/insights
 
 | Verificación | Resultado |
 | --- | --- |
-| Suite completa (`python -m unittest discover -s tests/unit`) | 414 pruebas aprobadas (29 de noviembre de 2026) |
-| Reportes de cierre con datos reales | 9 de 9 generados (`scripts/build_insights.py`) |
-| Recorrido de páginas contra la API real | 16 páginas sin excepciones (`test_insight_pages`, `verify_demo.py`) |
+| Suite completa (`python -m unittest discover -s tests/unit`) | 419 pruebas aprobadas en Windows / Python 3.12 (30 de noviembre de 2026) |
+| Preparación desde los tres CSV de Bronze | 21 etapas completadas. La síntesis vigente genera 9 KPIs y 30 comparaciones. |
+| Reportes de cierre con datos reales | 9 de 9 regenerados (`scripts/build_insights.py`) |
+| Recorrido contra la API real | 116 comprobaciones, con apertura de las 16 vistas y verificación de regresión, Naive/SARIMA, explicabilidad y auditoría. |
 | Reproducción en otro entorno | Linux / Python 3.12, mismas huellas y métricas ([detalle](pruebas-reproduccion.md)) |
 
 ## Resultados principales

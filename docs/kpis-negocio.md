@@ -1,6 +1,6 @@
 # KPIs, indicadores descriptivos y métricas de evaluación
 
-Generado desde los artefactos reales: 2026-11-09T15:42:22.363632+00:00.
+Generado desde los artefactos reales: 2026-11-30T19:43:00.553931+00:00.
 
 No se midieron beneficios económicos reales. Cada indicador tiene población propia; las fuentes no se unen por cliente.
 Las metas de negocio no están validadas. Las métricas técnicas no se presentan como ahorro o impacto causal.
@@ -89,7 +89,7 @@ Las metas de negocio no están validadas. Las métricas técnicas no se presenta
 - Fórmula: `sum(abs(prediction-actual)) / n`.
 - Unidad: unidad monetaria no verificada.
 - Población/periodo: Test D1 379–718 completo.
-- Valor observado: **109,127.824624**.
+- Valor observado: **109,132.801463**.
 - Evidencia: `artifacts/models/regression/metrics.json`.
 - Meta: Sin meta de negocio validada; resultado académico descriptivo.
 

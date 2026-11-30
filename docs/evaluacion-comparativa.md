@@ -1,6 +1,6 @@
 # Evaluación comparativa por técnica — semana 13
 
-Generación UTC: 2026-11-09T15:42:22.363632+00:00.
+Generación UTC: 2026-11-30T19:43:00.553931+00:00.
 
 Cada comparación se realiza dentro de una tarea. No se comparan MAE, silueta o F1 entre problemas distintos.
 
@@ -24,18 +24,18 @@ Cada comparación se realiza dentro de una tarea. No se comparan MAE, silueta o 
 | grafos/k=50 | volume_reference | prefijo 10000 filas, universo compartido | account_precision=0.180000; fraud_coverage=0.102941 | Comparación retrospectiva a igual k; sin selección por etiquetas |
 | grafos/k=100 | network_indicators | prefijo 10000 filas, universo compartido | account_precision=0.070000; fraud_coverage=0.102941 | Comparación retrospectiva a igual k; sin selección por etiquetas |
 | grafos/k=100 | volume_reference | prefijo 10000 filas, universo compartido | account_precision=0.130000; fraud_coverage=0.132353 | Comparación retrospectiva a igual k; sin selección por etiquetas |
-| regresion/validation | median_by_type | [324, 378] | n=980416; mae=146,150.549331; rmse=624,706.821533; r2=0.119311; mean_bias=-87,434.154003 | median_by_type elegido solo por MAE validation |
-| regresion/validation | ridge_alpha_1 | [324, 378] | n=980416; mae=149,224.200261; rmse=632,102.256124; r2=0.098336; mean_bias=-109,059.451136 | median_by_type elegido solo por MAE validation |
-| regresion/validation | ridge_alpha_10 | [324, 378] | n=980416; mae=149,239.382016; rmse=632,162.148067; r2=0.098165; mean_bias=-109,112.818494 | median_by_type elegido solo por MAE validation |
-| regresion/validation | hist_gradient_boosting | [324, 378] | n=980416; mae=149,239.220915; rmse=632,188.204590; r2=0.098091; mean_bias=-109,309.387922 | median_by_type elegido solo por MAE validation |
-| regresion/test | median_by_type | [379, 718] | n=918321; mae=109,127.824624; rmse=354,977.957211; r2=0.199430; mean_bias=-43,564.158654 | median_by_type elegido solo por MAE validation |
-| regresion/test | ridge_alpha_1 | [379, 718] | n=918321; mae=110,486.347246; rmse=361,670.651562; r2=0.168958; mean_bias=-64,846.434441 | median_by_type elegido solo por MAE validation |
-| regresion/test | ridge_alpha_10 | [379, 718] | n=918321; mae=110,491.757118; rmse=361,716.040274; r2=0.168749; mean_bias=-64,900.960016 | median_by_type elegido solo por MAE validation |
-| regresion/test | hist_gradient_boosting | [379, 718] | n=918321; mae=110,097.125425; rmse=356,578.309688; r2=0.192195; mean_bias=-64,708.075566 | median_by_type elegido solo por MAE validation |
-| regresion/stress | median_by_type | [719, 743] | n=296; mae=1,463,877.905642; rmse=3,045,245.931524; r2=-0.214586; mean_bias=-1,279,901.721081 | median_by_type elegido solo por MAE validation |
-| regresion/stress | ridge_alpha_1 | [719, 743] | n=296; mae=1,473,977.281309; rmse=3,076,895.222281; r2=-0.239963; mean_bias=-1,326,179.656601 | median_by_type elegido solo por MAE validation |
-| regresion/stress | ridge_alpha_10 | [719, 743] | n=296; mae=1,473,948.897110; rmse=3,076,955.405452; r2=-0.240012; mean_bias=-1,326,429.609389 | median_by_type elegido solo por MAE validation |
-| regresion/stress | hist_gradient_boosting | [719, 743] | n=296; mae=1,371,337.008359; rmse=2,896,339.264482; r2=-0.098708; mean_bias=-1,222,933.477712 | median_by_type elegido solo por MAE validation |
+| regresion/validation | reference | 324-378 | n=980416; mae=146,063.846494; rmse=624,186.385390; mean_bias=-87,148.847038; r2=0.120778; r2_unavailable_reason=N/D | reference elegido solo por MAE validation |
+| regresion/validation | ridge_alpha_1 | 324-378 | n=980416; mae=149,215.237078; rmse=631,834.627479; mean_bias=-109,078.190653; r2=0.099099; r2_unavailable_reason=N/D | reference elegido solo por MAE validation |
+| regresion/validation | ridge_alpha_10 | 324-378 | n=980416; mae=149,230.373655; rmse=631,894.745822; mean_bias=-109,131.577967; r2=0.098928; r2_unavailable_reason=N/D | reference elegido solo por MAE validation |
+| regresion/validation | hist_gradient_boosting | 324-378 | n=980416; mae=149,182.090034; rmse=631,474.178748; mean_bias=-109,287.510980; r2=0.100127; r2_unavailable_reason=N/D | reference elegido solo por MAE validation |
+| regresion/test | reference | 379-718 | n=918321; mae=109,132.801463; rmse=354,622.454951; mean_bias=-43,267.926686; r2=0.201033; r2_unavailable_reason=N/D | reference elegido solo por MAE validation |
+| regresion/test | ridge_alpha_1 | 379-718 | n=918321; mae=110,515.417817; rmse=361,486.728554; mean_bias=-64,862.192556; r2=0.169803; r2_unavailable_reason=N/D | reference elegido solo por MAE validation |
+| regresion/test | ridge_alpha_10 | 379-718 | n=918321; mae=110,520.681146; rmse=361,532.129050; mean_bias=-64,916.757688; r2=0.169594; r2_unavailable_reason=N/D | reference elegido solo por MAE validation |
+| regresion/test | hist_gradient_boosting | 379-718 | n=918321; mae=109,531.020725; rmse=349,728.557298; mean_bias=-64,179.580438; r2=0.222933; r2_unavailable_reason=N/D | reference elegido solo por MAE validation |
+| regresion/stress | reference | 719-743 | n=296; mae=1,464,176.436250; rmse=3,044,300.252653; mean_bias=-1,277,497.106081; r2=-0.213831; r2_unavailable_reason=N/D | reference elegido solo por MAE validation |
+| regresion/stress | ridge_alpha_1 | 719-743 | n=296; mae=1,474,026.254701; rmse=3,076,672.427439; mean_bias=-1,325,023.577887; r2=-0.239784; r2_unavailable_reason=N/D | reference elegido solo por MAE validation |
+| regresion/stress | ridge_alpha_10 | 719-743 | n=296; mae=1,473,998.183285; rmse=3,076,733.600533; mean_bias=-1,325,276.460750; r2=-0.239833; r2_unavailable_reason=N/D | reference elegido solo por MAE validation |
+| regresion/stress | hist_gradient_boosting | 719-743 | n=296; mae=1,234,236.478995; rmse=2,669,035.161607; mean_bias=-1,081,751.069237; r2=0.066978; r2_unavailable_reason=N/D | reference elegido solo por MAE validation |
 
 ## Asociaciones de semana 10
 
@@ -48,4 +48,4 @@ La búsqueda se hace en train, se filtra en validation y se congelan las reglas 
 - Series: los errores relativos son elevados; ganar a los candidatos no significa precisión suficiente para operación real.
 - Grafos: prefijo no aleatorio y evaluación retrospectiva; no es detección predictiva temporal.
 - Regresión: stress se mantiene aparte; la referencia ganadora permanece seleccionada.
-- Estado y evidencia de cierre en cierre-final.md.
+- Estado y evidencia de cierre en docs/cierre-final.md.
