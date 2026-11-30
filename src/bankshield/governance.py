@@ -17,7 +17,6 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from scipy.stats import ks_2samp
 
 ROOT = Path(__file__).resolve().parents[2]
 PSI_STABLE, PSI_SIGNIFICANT = 0.10, 0.25
@@ -53,6 +52,7 @@ def drift_level(psi):
 
 
 def compare_frames(reference, current, numeric, categorical, sample=200_000, seed=42):
+    from scipy.stats import ks_2samp  # import diferido: la API no lo necesita al arrancar
     rng = np.random.default_rng(seed)
 
     def take(frame):
