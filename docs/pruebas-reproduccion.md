@@ -10,7 +10,7 @@ Guía para instalar, probar y reproducir BankShield de punta a punta. El estado 
 | Preparación completa (`prepare_demo.py --scope full`) | Etapas sin nombres duplicados; regresión y asociaciones regeneradas con datos reales. |
 | Reportes de cierre (`build_insights.py`) | Los nueve reportes generados con los CSV completos. |
 | Reproducción en otro entorno | Clon limpio en Linux, Python 3.12, 2 vCPU y 3 GB de RAM (29 de noviembre de 2026); huellas de D1 y métricas idénticas a las de Windows. |
-| Panel y API | Las 15 páginas se recorren contra la API real; sin excepciones ni errores en pantalla. |
+| Panel y API | `verify_local_delivery.py` abre las 16 vistas con AppTest contra una API real en localhost. También verifica predicciones, Naive/SARIMA, reportes analíticos, explicabilidad y auditoría. |
 
 ## Reproducción en un entorno distinto (29 de noviembre de 2026)
 
@@ -86,6 +86,15 @@ Después, ejecutar el recorrido completo. Estos comandos regeneran los reportes 
 
 Aceptar cuando Silver conserva 6,362,620 filas para esta fuente, no hay rechazos y pasan sus controles; Gold temporal tiene 743 filas, conserva cantidad/monto/fraudes y no tiene nulos. Comparar con los reportes versionados. Los métodos temporales ya están evaluados; para reconstruir monitoreo y comparación, consultar `scripts/README.md`.
 
+El siguiente recorrido verifica la entrega sobre los archivos de Git LFS. Ejecutarlo desde la raíz.
+
+```powershell
+.venv-pruebas/Scripts/python.exe scripts/prepare_demo.py --scope full
+.venv-pruebas/Scripts/python.exe scripts/verify_local_delivery.py
+```
+
+El primer comando guarda el manifiesto en `artifacts/reports/demo/preparation-manifest.json` y la síntesis en `artifacts/reports/academic/`. El segundo levanta API y panel en puertos libres, registra cada comprobación en `artifacts/reports/cierre-delivery-check.json` y detiene sus procesos. En GitHub Actions, ejecutar manualmente **Pruebas Python** con la opción `demo` habilitada para repetir este recorrido y conservar los reportes de la corrida.
+
 El mart transaccional y la segmentación requieren Silver completo y se reconstruyen así:
 
 ```powershell
@@ -153,7 +162,7 @@ Invoke-RestMethod 'http://127.0.0.1:8000/api/graphs/top?top_n=5'
 
 Abrir Swagger en `http://127.0.0.1:8000/docs` y panel en `http://localhost:8501`. Usar una cuenta devuelta por el ranking para consultar cuenta/subgrafo. Confirmar respuesta de error para una cuenta inexistente. La caché actual respeta el límite solicitado; usar el mismo `limit` en resumen, ranking, cuenta, subgrafo y patrones para comparar el mismo universo.
 
-En redes, comprobar KPIs, ranking, subgrafo y filtros de patrones mediante el recorrido HTTP actual. El endpoint raíz por sí solo no acredita artefactos disponibles. La comparación nueva de RHA-01 se incorpora a este recorrido únicamente cuando esté implementada y preparada.
+En redes, comprobar KPIs, ranking, subgrafo y filtros de patrones. El verificador integral consulta también `/api/graphs/evaluation?limit=10000` y comprueba que red y referencia operen con el mismo presupuesto de cuentas.
 
 ## Qué compartir por Git y cómo trabajar en equipo
 

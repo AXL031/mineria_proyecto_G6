@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 import requests
 from streamlit.testing.v1 import AppTest
+from scripts.verify_demo import verify_page
 
 PAGE = Path(__file__).resolve().parents[2] / "dashboard/pages/07_regresion.py"
 
@@ -38,6 +39,15 @@ def route(method, url, **kwargs):
 
 
 class RegressionDashboardTests(unittest.TestCase):
+    def test_delivery_verifier_exercises_regression_with_current_controls(self):
+        def check(name, condition):
+            self.assertTrue(condition, name)
+
+        with patch("requests.request", side_effect=route) as request:
+            verify_page(PAGE, check, "full")
+        self.assertEqual([call.args[1].rsplit("/", 1)[-1] for call in request.call_args_list],
+                         ["predict", "model", "examples"])
+
     def test_form_sends_exact_fields_and_persists_prediction(self):
         app = AppTest.from_file(str(PAGE)).run()
         with patch("requests.request", side_effect=route) as request:

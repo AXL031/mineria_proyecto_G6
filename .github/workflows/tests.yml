@@ -3,6 +3,12 @@ name: Pruebas Python
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: Reconstruir y verificar la demo con los datos de Git LFS
+        type: boolean
+        default: false
 
 jobs:
   locked:
@@ -35,3 +41,34 @@ jobs:
         run: python -m pip check
       - name: Ejecutar pruebas
         run: python -m unittest discover -s tests/unit -v
+  demo:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.demo }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements/lock-py312-windows.txt
+      - name: Instalar el entorno fijado
+        shell: powershell
+        run: ./scripts/setup_env.ps1 -UseLock -SkipTests
+      - name: Reconstruir modelos y evidencia académica
+        run: ./.venv-pruebas/Scripts/python.exe scripts/prepare_demo.py --scope full
+      - name: Actualizar explicabilidad y registro de los modelos reconstruidos
+        run: ./.venv-pruebas/Scripts/python.exe scripts/build_insights.py --only explainability --only drift
+      - name: Verificar API y panel con los artefactos reales
+        run: ./.venv-pruebas/Scripts/python.exe scripts/verify_local_delivery.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: evidencia-demo
+          path: |
+            artifacts/reports/demo/preparation-manifest.json
+            artifacts/reports/demo/runs/
+            artifacts/reports/academic/
+            artifacts/reports/cierre-*

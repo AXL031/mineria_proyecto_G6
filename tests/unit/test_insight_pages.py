@@ -1,6 +1,7 @@
 """Las siete páginas de cierre se dibujan con reportes sintéticos servidos por la API real."""
 
 from collections import Counter
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -89,6 +90,27 @@ class InsightPagesTests(unittest.TestCase):
                 at = AppTest.from_file(str(ROOT / "dashboard/pages" / page), default_timeout=60).run()
                 self.assertFalse(at.exception, f"{page}: {at.exception}")
                 self.assertFalse([e.value for e in at.error], f"{page}: {[e.value for e in at.error]}")
+
+    def test_explanation_displays_numeric_and_categorical_features_together(self):
+        def request(method, url, **kwargs):
+            if "/api/explain/" not in url:
+                return self.fake_request(method, url, **kwargs)
+            response = requests.Response()
+            response.status_code = 200
+            response._content = json.dumps({
+                "shap": [{"feature": "amount", "value": 125.0, "effect": 0.12},
+                         {"feature": "type", "value": "TRANSFER", "effect": -0.02}],
+                "lime": [{"feature": "amount", "effect": 0.10}],
+                "prediction": 0.25, "base_value": 0.15, "label": "Bajo riesgo",
+            }).encode("utf-8")
+            return response
+
+        with patch("requests.request", side_effect=request):
+            with self.assertNoLogs("streamlit.dataframe_util", level="INFO"):
+                at = AppTest.from_file(str(ROOT / "dashboard/pages/13_explicabilidad.py")).run()
+        self.assertFalse(at.exception)
+        self.assertFalse(at.error)
+        self.assertEqual(len(at.metric), 6)
 
     def test_every_page_has_usage_guide(self):
         from bankshield.ui import PAGE_GUIDES

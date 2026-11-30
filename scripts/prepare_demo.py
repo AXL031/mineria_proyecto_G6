@@ -113,6 +113,7 @@ def stages_for(root=ROOT, scope="current"):
         outputs=("artifacts/models/regression/model.joblib", "artifacts/models/regression/metrics.json",
                  "artifacts/models/regression/predictions.parquet", "artifacts/models/regression/examples.json"),
         sources=("src/bankshield/models/regression.py", "src/bankshield/features/regression.py", "src/bankshield/analytics_contract.py"))
+    stages[-1] = replace(stages[-1], json_versions={path: 2 for path in stages[-1].json_versions})
     add("graph-comparison", "evaluate_graph_alerts.py", arguments=("--limit", "10000",
         "--output", f"{REPORTS}/graph-alert-evaluation.json", "--comparison-output", "artifacts/reports/graph/comparison.json",
         "--comparison-markdown", f"{REPORTS}/graph-comparison.md"), inputs=(BRONZE,),

@@ -29,6 +29,7 @@ from bankshield.features.regression import (
     FEATURE_COLUMNS, INPUT_FIELDS, NUMERIC_COLUMNS, TYPES, frame_from_dataset)
 
 ARTIFACT_VERSION = 1
+REPORT_SCHEMA_VERSION = 2
 EVALUATED = ("validation", "test", "stress")
 READ_COLUMNS = ["row_id", "step", "partition", "type", "amount", "oldbalanceOrg"]
 LIMITATIONS = [
@@ -257,7 +258,8 @@ def build_examples(predictions_path, model_id, count, seed):
     table = table.sort_values("row_id").reset_index(drop=True)
     if len(table) > count:
         table = table.iloc[np.sort(np.random.default_rng(seed).choice(len(table), size=count, replace=False))]
-    return {"model_id": model_id, "partition": "test", "seed": seed, "total": int(len(table)),
+    return {"schema_version": REPORT_SCHEMA_VERSION,
+            "model_id": model_id, "partition": "test", "seed": seed, "total": int(len(table)),
             "note": "Ejemplos aleatorios de test; no son toda la evaluación ni solo aciertos.",
             "rows": json.loads(table.to_json(orient="records"))}
 
@@ -317,7 +319,8 @@ def train_regression(config, input_path, dataset_report, output_dir):
     (output_dir / "examples.json").write_text(json.dumps(
         build_examples(predictions_path, model_id, config.examples_rows, config.random_state),
         ensure_ascii=False, allow_nan=False), encoding="utf-8")
-    query = {"model_id": model_id, "model_sha256": model_id, **{k: v for k, v in metadata.items()
+    query = {"schema_version": REPORT_SCHEMA_VERSION,
+             "model_id": model_id, "model_sha256": model_id, **{k: v for k, v in metadata.items()
                                                                  if k != "config"},
              "predictions_rows": rows,
              "run": {"seconds": round(time.time() - started, 1),

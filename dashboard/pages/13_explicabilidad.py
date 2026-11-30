@@ -15,8 +15,15 @@ st.caption("No solo qué predice el modelo, sino por qué. Las explicaciones des
 report = insight("explainability")
 
 
-def effect_chart(rows, title):
+def effects_frame(rows):
     frame = pd.DataFrame(rows)
+    if "value" in frame:
+        frame["value"] = frame["value"].astype("string")
+    return frame
+
+
+def effect_chart(rows, title):
+    frame = effects_frame(rows)
     frame["Dirección"] = frame["effect"].map(lambda v: "Sube el riesgo" if v > 0 else "Baja el riesgo")
     return alt.Chart(frame).mark_bar().encode(
         x=alt.X("effect:Q", title=title), y=alt.Y("feature:N", sort=alt.EncodingSortField("effect", op="max", order="descending"), title=None),
@@ -104,7 +111,7 @@ with tab_global:
             for example in section["examples"]:
                 with st.expander(f"Ejemplo: {example['case']} — predicción {example['prediction']:.4f} ({example.get('label', '')})"):
                     st.json(example["input"])
-                    st.dataframe(pd.DataFrame(example["shap"]).round(5), hide_index=True)
+                    st.dataframe(effects_frame(example["shap"]).round(5), hide_index=True)
         with st.expander("Métodos y limitaciones"):
             for key, value in report["methods"].items():
                 st.markdown(f"- **{key}:** {value}")

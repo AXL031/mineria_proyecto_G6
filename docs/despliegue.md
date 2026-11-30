@@ -19,6 +19,7 @@ en React/Next.js consumiendo la API, lo que no es necesario para la entrega.
 1. Preparar artefactos en una PC con los datos (`git lfs pull`, `prepare_demo.py --scope full`,
    `build_insights.py`).
 2. Empaquetarlos: `python scripts/build_deploy_bundle.py`. Crea `deploy/bundle/` (no versionado).
+   Si falta un artefacto necesario, el comando devuelve un error y conserva el paquete anterior.
 3. Construir la imagen en esa PC y publicarla en un registro, porque el paquete no está en Git:
    `docker build -t ghcr.io/<usuario>/bankshield:demo .` y `docker push ghcr.io/<usuario>/bankshield:demo`.
    En Railway, crear el servicio con *Deploy from Docker image*. (Desplegar desde GitHub construiría

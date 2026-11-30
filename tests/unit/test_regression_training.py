@@ -13,6 +13,9 @@ import pyarrow.parquet as pq
 from bankshield.features.regression import build_regression_feature_frame
 from bankshield.models.regression import (
     Accumulator, MedianByType, RegressionConfig, choose_model, select_train_sample, summarize, train_regression)
+from bankshield.preparation import Preparation
+from scripts.build_academic_evidence import regression_evaluation
+from scripts.prepare_demo import stages_for
 
 TYPES = ["PAYMENT", "TRANSFER", "CASH_OUT", "DEBIT", "CASH_IN"]
 
@@ -45,7 +48,7 @@ class RegressionTrainingTests(unittest.TestCase):
         cls.root = Path(cls.work.name)
         cls.path, cls.report, cls.frame = synthetic_d1(cls.root)
         cls.config = RegressionConfig(max_train_rows=1500)
-        cls.out = cls.root / "model"
+        cls.out = cls.root / "artifacts/models/regression"
         cls.result = train_regression(cls.config, cls.path, cls.report, cls.out)
 
     @classmethod
@@ -133,6 +136,20 @@ class RegressionTrainingTests(unittest.TestCase):
         bad.write_text(json.dumps({"source": {"sha256": "a" * 64}, "output": {"sha256": "b" * 64}}), encoding="utf-8")
         with self.assertRaises(ValueError):
             train_regression(self.config, self.path, bad, self.root / "x")
+
+    def test_preparer_accepts_generated_artifacts(self):
+        stage = next(stage for stage in stages_for(scope="full") if stage.name == "regression")
+        self.assertEqual(Preparation(self.root).validate_outputs(stage).keys(), set(stage.outputs))
+
+    def test_generated_metrics_feed_academic_evaluation(self):
+        report = json.loads((self.out / "metrics.json").read_text(encoding="utf-8"))
+        evaluation, partitions = regression_evaluation(report)
+        selected = report["selected_model"]
+        self.assertEqual(partitions["test"], "379-718")
+        self.assertEqual(set(evaluation), {"validation", "test", "stress"})
+        self.assertEqual(evaluation["test"][selected]["overall"], report["comparison"][selected]["test"])
+        historical = {"evaluation": evaluation, "dataset": {"partitions": partitions}}
+        self.assertEqual(regression_evaluation(historical), (evaluation, partitions))
 
 
 if __name__ == "__main__":

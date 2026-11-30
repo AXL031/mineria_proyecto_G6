@@ -48,3 +48,16 @@ class DeliveryContractTests(unittest.TestCase):
             self.assertEqual(report["profile"], "full")
             self.assertEqual(report["optional"]["model_performance_monitoring"], "skipped_optional")
             self.assertIn("error", report)
+
+    def test_packaging_with_missing_inputs_preserves_previous_output(self):
+        from scripts.build_deploy_bundle import build_bundle
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            bundle = root / "bundle"
+            bundle.mkdir()
+            marker = bundle / "previous-report.json"
+            marker.write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Faltan artefactos"):
+                build_bundle(root, bundle, 10000)
+            self.assertEqual(marker.read_text(encoding="utf-8"), "{}")

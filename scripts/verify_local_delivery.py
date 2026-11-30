@@ -71,7 +71,8 @@ def main():
                                            stdout=log, stderr=subprocess.STDOUT,
                                            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
                 children.append(process)
-                deadline = time.monotonic() + 60
+                startup_timeout = 150
+                deadline = time.monotonic() + startup_timeout
                 while time.monotonic() < deadline:
                     if process.poll() is not None:
                         raise RuntimeError(f"{name} terminó antes de estar disponible; consultar su log")
@@ -82,7 +83,7 @@ def main():
                         pass
                     time.sleep(.2)
                 else:
-                    raise RuntimeError(f"{name} no quedó disponible en 60 segundos")
+                    raise RuntimeError(f"{name} no quedó disponible en {startup_timeout} segundos")
             print(f"Verificando demo aislada: {url}", flush=True)
             verify(url, args.output, pages=not args.skip_pages, profile="full")
         finally:
